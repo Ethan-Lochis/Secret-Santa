@@ -1,11 +1,12 @@
 import { motion } from 'motion/react'
 import brandIcon from '../assets/figma/8b13b.svg'
+import zeroSpoilerIcon from '../assets/figma/46a9a.svg'
 
 /**
  * En-tête commun de l'application Secret Santa.
- * Affiche le logo festif.
+ * Affiche le logo festif et, hors accueil, le badge « Zéro spoiler ».
  */
-export default function Header({ onLogoClick }) {
+export default function Header({ onLogoClick, showZeroSpoiler = false }) {
   return (
     <motion.header
       initial={{ opacity: 0, y: -12 }}
@@ -36,6 +37,22 @@ export default function Header({ onLogoClick }) {
           Secret <span className="text-cranberry">Santa</span>
         </span>
       </button>
+
+      {showZeroSpoiler && (
+        <div className="flex items-center gap-2">
+          <img
+            src={zeroSpoilerIcon}
+            alt=""
+            aria-hidden="true"
+            width={16}
+            height={16}
+            className="size-4 shrink-0"
+          />
+          <span className="text-xs font-bold uppercase tracking-eyebrow text-pine/70">
+            Zéro spoiler
+          </span>
+        </div>
+      )}
     </motion.header>
   )
 }
