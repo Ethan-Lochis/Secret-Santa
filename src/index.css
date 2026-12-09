@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-snow: #faf8f5;
+  --color-pine: #13382c;
+  --color-pine-light: #1e5240;
+  --color-cranberry: #c83232;
+  --color-cranberry-dark: #a32222;
+  --color-gold: #e5a93b;
+  --color-ink: #1c1917;
+  --color-muted: #6b6560;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-snow);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
