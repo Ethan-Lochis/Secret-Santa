@@ -1,19 +1,87 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
+  /* Palette festive & hivernale */
   --color-cream: #f7f2e8;
   --color-snow: #f7f2e8;
+  --color-surface: #ffffff;
   --color-pine: #173d34;
   --color-pine-light: #1e5240;
   --color-cranberry: #b8292f;
+  --color-cranberry-hover: #c52d34;
   --color-cranberry-dark: #861c22;
   --color-gold: #e5b64b;
   --color-sand: #d9cdbb;
   --color-ink: #173d34;
   --color-muted: rgba(23, 61, 52, 0.7);
+  --color-snow-flake: rgba(217, 205, 187, 0.65);
+  --color-scrollbar-hover: rgba(23, 61, 52, 0.35);
 
+  /* Typographie */
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Tailles Hero */
+  --text-hero-sm: 3.25rem;
+  --text-hero-md: 4.75rem;
+  --text-hero-lg: 5.5rem;
+  --text-hero-xl: 6rem;
+
+  /* Interlignages & approches */
+  --leading-hero: 0.94;
+  --tracking-eyebrow: 0.16em;
+  --tracking-eyebrow-wide: 0.18em;
+  --tracking-brand: -0.03em;
+  --tracking-hero: -0.04em;
+
+  /* Rayons de bordure */
+  --radius-card: 1.75rem;
+  --radius-card-lg: 2rem;
+  --radius-badge: 1.25rem;
+  --radius-badge-lg: 1.5rem;
+
+  /* Largeurs & dimensions personnalisées */
+  --container-subtitle: 33.75rem;
+}
+
+/* Utilitaires personnalisés basés sur les tokens */
+@utility font-display-wonk {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+@utility shadow-card-sand {
+  box-shadow: 10px 12px 0 0 var(--color-sand);
+}
+
+@utility shadow-card-sand-lg {
+  box-shadow: 14px 16px 0 0 var(--color-sand);
+}
+
+@utility shadow-cta {
+  box-shadow: 0 7px 0 0 var(--color-cranberry-dark);
+}
+
+@utility shadow-cta-pressed {
+  box-shadow: 0 2px 0 0 var(--color-cranberry-dark);
+}
+
+@utility drop-shadow-brand {
+  filter: drop-shadow(0 5px 0 var(--color-cranberry-dark));
+}
+
+@utility drop-shadow-badge {
+  filter: drop-shadow(6px 7px 0 var(--color-pine));
+}
+
+@utility grid-cols-hero {
+  grid-template-columns: 1.35fr 1fr;
+}
+
+@utility min-h-hero {
+  min-height: calc(100svh - 5.5rem);
 }
 
 @layer base {
@@ -50,13 +118,8 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(23, 61, 52, 0.35);
+    background: var(--color-scrollbar-hover);
   }
-}
-
-.font-display-wonk {
-  font-family: var(--font-display);
-  font-variation-settings: "SOFT" 0, "WONK" 1;
 }
 
 /* Neige CSS-only en arrière-plan basée sur /public/snow-svgrepo-com.svg */
@@ -71,7 +134,7 @@
 .snowflake {
   position: absolute;
   top: -40px;
-  background-color: rgba(217, 205, 187, 0.65);
+  background-color: var(--color-snow-flake);
   -webkit-mask-image: var(--snow-svg);
   mask-image: var(--snow-svg);
   -webkit-mask-size: contain;

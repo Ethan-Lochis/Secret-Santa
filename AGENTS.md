@@ -8,7 +8,15 @@ Ces règles s'appliquent à tout développement dans ce dépôt.
 
 ## 1. Stack & Contraintes Techniques
 - **Framework** : React initialisé avec Vite.
-- **Styling** : Utiliser exclusivement **Tailwind CSS** (thème personnalisé) ou **StyleX** (architecture atomique, tokens/thèmes). Privilégier une approche **mobile-first** adaptée aux écrans mobile et tablette (mode Pass & Play).
+- **Styling** : Utiliser exclusivement **Tailwind CSS v4** (thème personnalisé) ou **StyleX** (architecture atomique, tokens/thèmes). Privilégier une approche **mobile-first** adaptée aux écrans mobile et tablette (mode Pass & Play).
+- **Aucune valeur en dur (Zéro hardcoding)** :
+  - Interdiction stricte d'utiliser des valeurs en dur dans les composants ou le CSS hors du bloc de configuration du thème (pas de valeurs arbitraires Tailwind `bg-[#...]`, `text-[13px]`, pas de couleurs hex/rgb/hsl en dur dans le JSX, pas de styles inline).
+  - Centraliser **tous** les tokens visuels (couleurs sémantiques, variantes light/dark, polices, tailles de base, etc.) dans le fichier CSS global avec l'architecture Tailwind CSS v4 :
+    - `@import "tailwindcss";`
+    - `@custom-variant dark (&:where(.dark, .dark *));` (pour le support du mode sombre via classe `.dark`)
+    - `@theme { ... }` pour définir les tokens (`--font-*`, `--color-*`, etc.) et les consommer uniquement via les classes utilitaires générées (`bg-...`, `text-...`, `font-...`).
+    - `@utility ...` pour les utilitaires complexes ou dégradés personnalisés (`linear-gradient(...)`).
+    - Référencer les tokens via `var(--...)` dans les règles CSS de base (ex. `body { font-family: var(--font-sans), sans-serif; }`).
 - **Animations** : Les animations clés (transitions d'écrans, ajout/suppression dans la liste, révélation du tirage, éléments décoratifs d'accueil) **doivent** être pilotées par **Motion (`motion/react`)**, **GSAP** ou **Anime.js**. Ne pas se limiter à de simples transitions CSS.
 - **Persistance (Bonus)** : Sauvegarder la liste des participants, le tirage et l'état de progression dans `localStorage` pour conserver la session après rechargement.
 - **Livrable Git** : Ne jamais commiter `node_modules` (maintenir un `.gitignore` propre) et garder le build compatible avec un déploiement GitHub Pages ou Vercel.

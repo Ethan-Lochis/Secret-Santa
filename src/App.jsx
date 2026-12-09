@@ -43,10 +43,10 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto flex w-full max-w-[768px] flex-1 flex-col items-center justify-center px-5 py-12 text-center"
+              className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-5 py-12 text-center"
             >
-              <div className="w-full rounded-[28px] border-2 border-pine bg-white p-8 shadow-[10px_12px_0px_0px_#d9cdbb]">
-                <p className="text-[12px] font-bold uppercase tracking-[1.92px] text-cranberry">
+              <div className="w-full rounded-card border-2 border-pine bg-surface p-8 shadow-card-sand">
+                <p className="text-xs font-bold uppercase tracking-eyebrow text-cranberry">
                   Étape suivante
                 </p>
                 <h2 className="font-display-wonk mt-2 text-3xl font-bold text-pine sm:text-4xl">
@@ -60,7 +60,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setScreen('landing')}
-                  className="mt-6 inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-xl border-2 border-pine px-6 text-sm font-bold text-pine transition-colors hover:bg-pine hover:text-white"
+                  className="mt-6 inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 border-pine px-6 text-sm font-bold text-pine transition-colors hover:bg-pine hover:text-surface"
                 >
                   Retour à l&apos;accueil
                 </button>

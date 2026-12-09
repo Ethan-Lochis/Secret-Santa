@@ -125,7 +125,7 @@ export default function Landing({ onStart }) {
       <div
         ref={decoLeftRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -left-14 top-6 size-[140px] rotate-[7.48deg] opacity-90 sm:-left-10 sm:top-8 sm:size-[180px]"
+        className="pointer-events-none absolute -left-14 top-6 size-36 rotate-6 opacity-90 sm:-left-10 sm:top-8 sm:size-44"
       >
         <img src={decoTopLeft} alt="" className="size-full object-contain" />
       </div>
@@ -133,25 +133,25 @@ export default function Landing({ onStart }) {
       <div
         ref={decoRightRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-12 -right-12 size-[160px] -rotate-[6.16deg] opacity-90 sm:-bottom-8 sm:right-4 sm:size-[220px]"
+        className="pointer-events-none absolute -bottom-12 -right-12 size-40 -rotate-6 opacity-90 sm:-bottom-8 sm:right-4 sm:size-56"
       >
         <img src={decoBottomRight} alt="" className="size-full object-contain" />
       </div>
 
       {/* Contenu principal */}
-      <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-12 px-5 pb-16 pt-6 sm:px-8 sm:pt-10 md:px-12 lg:min-h-[calc(100svh-88px)] lg:grid-cols-[1.35fr_1fr] lg:gap-12 lg:py-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 pb-16 pt-6 sm:px-8 sm:pt-10 md:px-12 lg:min-h-hero lg:grid-cols-hero lg:gap-12 lg:py-12">
         {/* Colonne gauche : Hero */}
         <motion.div
           variants={heroContainerVariants}
           initial="hidden"
           animate="visible"
-          className="flex max-w-[768px] flex-col items-start"
+          className="flex max-w-3xl flex-col items-start"
         >
           {/* Titre principal */}
           <motion.h1
             id="landing-title"
             variants={heroItemVariants}
-            className="font-display-wonk text-balance text-[52px] font-black leading-[0.94] tracking-[-0.04em] text-pine sm:text-[76px] lg:text-[88px] xl:text-[96px]"
+            className="font-display-wonk text-balance text-hero-sm font-black leading-hero tracking-hero text-pine sm:text-hero-md lg:text-hero-lg xl:text-hero-xl"
           >
             <span className="block">Qui gâte</span>
             <span className="block text-cranberry">qui ?</span>
@@ -160,7 +160,7 @@ export default function Landing({ onStart }) {
           {/* Sous-titre */}
           <motion.p
             variants={heroItemVariants}
-            className="mt-6 max-w-[540px] text-pretty text-[17px] leading-[1.6] text-pine/80 sm:mt-7 sm:text-[20px] sm:leading-[32px]"
+            className="mt-6 max-w-subtitle text-pretty text-lg leading-relaxed text-pine/80 sm:mt-7 sm:text-xl sm:leading-8"
           >
             Organisez votre Secret Santa sur un seul écran. Un tirage discret,
             des révélations privées, et aucun papier perdu sous le sapin.
@@ -177,7 +177,7 @@ export default function Landing({ onStart }) {
               whileHover={{ y: -2 }}
               whileTap={{ y: 4 }}
               transition={{ type: 'spring', stiffness: 450, damping: 26 }}
-              className="inline-flex min-h-[56px] w-full cursor-pointer items-center justify-center gap-3 rounded-2xl bg-cranberry px-7 text-[16px] font-bold text-white shadow-[0px_7px_0px_#861c22] transition-colors hover:bg-[#c52d34] active:shadow-[0px_2px_0px_#861c22] focus:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:w-auto"
+              className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-2xl bg-cranberry px-7 text-base font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:w-auto"
             >
               <span>Lancer le tirage</span>
               <img
@@ -186,7 +186,7 @@ export default function Landing({ onStart }) {
                 aria-hidden="true"
                 width={19}
                 height={19}
-                className="size-[19px] shrink-0"
+                className="size-5 shrink-0"
               />
             </motion.button>
 
@@ -199,7 +199,7 @@ export default function Landing({ onStart }) {
                 height={16}
                 className="size-4 shrink-0"
               />
-              <span className="text-[14px] font-semibold text-pine/80">
+              <span className="text-sm font-semibold text-pine/80">
                 Rien ne quitte cet appareil
               </span>
             </div>
@@ -207,10 +207,10 @@ export default function Landing({ onStart }) {
         </motion.div>
 
         {/* Colonne droite : Carte Mode d'emploi */}
-        <div className="relative mx-auto w-full max-w-[448px] pb-6 pt-4 lg:pb-0 lg:pt-0">
+        <div className="relative mx-auto w-full max-w-md pb-6 pt-4 lg:pb-0 lg:pt-0">
           <div
             ref={cardRef}
-            className="relative rotate-[2.04deg]"
+            className="relative rotate-2"
           >
             {/* Pastille dorée en haut à gauche */}
             <div
@@ -220,9 +220,9 @@ export default function Landing({ onStart }) {
             />
 
             {/* Carte principale vert sapin */}
-            <div className="relative z-10 overflow-hidden rounded-[28px] border-2 border-pine bg-pine p-7 shadow-[10px_12px_0px_0px_#d9cdbb] sm:rounded-[32px] sm:p-9 sm:shadow-[14px_16px_0px_0px_#d9cdbb]">
+            <div className="relative z-10 overflow-hidden rounded-card border-2 border-pine bg-pine p-7 shadow-card-sand sm:rounded-card-lg sm:p-9 sm:shadow-card-sand-lg">
               <div className="flex items-center justify-between">
-                <span className="text-[12px] font-bold uppercase tracking-[2.15px] text-gold">
+                <span className="text-xs font-bold uppercase tracking-eyebrow-wide text-gold">
                   Mode d&apos;emploi
                 </span>
                 <img
@@ -241,14 +241,14 @@ export default function Landing({ onStart }) {
                     key={step.number}
                     className={`guide-step-row flex items-center gap-5 ${
                       index < GUIDE_STEPS.length - 1
-                        ? 'border-b border-white/15 pb-6'
+                        ? 'border-b border-surface/15 pb-6'
                         : ''
                     }`}
                   >
-                    <span className="font-display-wonk tabular-nums text-[26px] font-bold leading-none text-gold sm:text-[30px]">
+                    <span className="font-display-wonk tabular-nums text-2xl font-bold leading-none text-gold sm:text-3xl">
                       {step.number}
                     </span>
-                    <span className="font-display-wonk text-[18px] font-semibold leading-snug text-white sm:text-[20px]">
+                    <span className="font-display-wonk text-lg font-semibold leading-snug text-surface sm:text-xl">
                       {step.label}
                     </span>
                   </li>
@@ -260,14 +260,14 @@ export default function Landing({ onStart }) {
             <div
               ref={cardBadgeRef}
               aria-hidden="true"
-              className="absolute -bottom-5 -right-3 z-20 grid size-20 -rotate-[7.12deg] place-items-center rounded-[20px] border-2 border-pine bg-gold drop-shadow-[6px_7px_0px_#173d34] sm:-bottom-6 sm:-right-4 sm:size-24 sm:rounded-[24px]"
+              className="absolute -bottom-5 -right-3 z-20 grid size-20 -rotate-6 place-items-center rounded-badge border-2 border-pine bg-gold drop-shadow-badge sm:-bottom-6 sm:-right-4 sm:size-24 sm:rounded-badge-lg"
             >
               <img
                 src={cardBadgeIcon}
                 alt=""
                 width={43}
                 height={43}
-                className="size-9 sm:size-[43px]"
+                className="size-9 sm:size-11"
               />
             </div>
           </div>
