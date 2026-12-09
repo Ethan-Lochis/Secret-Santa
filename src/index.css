@@ -1,22 +1,123 @@
 @import "tailwindcss";
 
 @theme {
-  --color-snow: #faf8f5;
-  --color-pine: #13382c;
+  --color-cream: #f7f2e8;
+  --color-snow: #f7f2e8;
+  --color-pine: #173d34;
   --color-pine-light: #1e5240;
-  --color-cranberry: #c83232;
-  --color-cranberry-dark: #a32222;
-  --color-gold: #e5a93b;
-  --color-ink: #1c1917;
-  --color-muted: #6b6560;
+  --color-cranberry: #b8292f;
+  --color-cranberry-dark: #861c22;
+  --color-gold: #e5b64b;
+  --color-sand: #d9cdbb;
+  --color-ink: #173d34;
+  --color-muted: rgba(23, 61, 52, 0.7);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html,
   body {
-    background-color: var(--color-snow);
-    color: var(--color-ink);
+    background-color: var(--color-cream);
+    color: var(--color-pine);
+    font-family: var(--font-sans);
+    caret-color: var(--color-cranberry);
+    scrollbar-color: var(--color-sand) var(--color-cream);
+    scrollbar-width: thin;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-pine);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-sand);
+    border-radius: 9999px;
+    border: 2px solid var(--color-cream);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(23, 61, 52, 0.35);
+  }
+}
+
+.font-display-wonk {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+/* Neige CSS-only en arrière-plan basée sur /public/snow-svgrepo-com.svg */
+.snow-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -40px;
+  background-color: rgba(217, 205, 187, 0.65);
+  -webkit-mask-image: var(--snow-svg);
+  mask-image: var(--snow-svg);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  will-change: transform;
+  animation: snow-fall linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 4%; width: 18px; height: 18px; opacity: 0.55; animation-duration: 14s; animation-delay: -2s; }
+.snowflake:nth-child(2) { left: 10%; width: 24px; height: 24px; opacity: 0.75; animation-duration: 11s; animation-delay: -7s; }
+.snowflake:nth-child(3) { left: 17%; width: 14px; height: 14px; opacity: 0.45; animation-duration: 16s; animation-delay: -4s; }
+.snowflake:nth-child(4) { left: 24%; width: 22px; height: 22px; opacity: 0.65; animation-duration: 12s; animation-delay: -10s; }
+.snowflake:nth-child(5) { left: 31%; width: 16px; height: 16px; opacity: 0.5; animation-duration: 15s; animation-delay: -1s; }
+.snowflake:nth-child(6) { left: 38%; width: 26px; height: 26px; opacity: 0.7; animation-duration: 10s; animation-delay: -6s; }
+.snowflake:nth-child(7) { left: 45%; width: 15px; height: 15px; opacity: 0.45; animation-duration: 17s; animation-delay: -12s; }
+.snowflake:nth-child(8) { left: 52%; width: 20px; height: 20px; opacity: 0.6; animation-duration: 13s; animation-delay: -3s; }
+.snowflake:nth-child(9) { left: 59%; width: 24px; height: 24px; opacity: 0.75; animation-duration: 11.5s; animation-delay: -9s; }
+.snowflake:nth-child(10) { left: 66%; width: 14px; height: 14px; opacity: 0.45; animation-duration: 16.5s; animation-delay: -5s; }
+.snowflake:nth-child(11) { left: 73%; width: 22px; height: 22px; opacity: 0.65; animation-duration: 12.5s; animation-delay: -11s; }
+.snowflake:nth-child(12) { left: 80%; width: 18px; height: 18px; opacity: 0.55; animation-duration: 14.5s; animation-delay: -2.5s; }
+.snowflake:nth-child(13) { left: 87%; width: 25px; height: 25px; opacity: 0.7; animation-duration: 10.5s; animation-delay: -8s; }
+.snowflake:nth-child(14) { left: 94%; width: 16px; height: 16px; opacity: 0.5; animation-duration: 15.5s; animation-delay: -13s; }
+.snowflake:nth-child(15) { left: 14%; width: 20px; height: 20px; opacity: 0.6; animation-duration: 13.5s; animation-delay: -14s; }
+.snowflake:nth-child(16) { left: 49%; width: 26px; height: 26px; opacity: 0.65; animation-duration: 11s; animation-delay: -5.5s; }
+.snowflake:nth-child(17) { left: 77%; width: 15px; height: 15px; opacity: 0.45; animation-duration: 17.5s; animation-delay: -9.5s; }
+.snowflake:nth-child(18) { left: 90%; width: 21px; height: 21px; opacity: 0.6; animation-duration: 12s; animation-delay: -4.5s; }
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(20px, 52vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-16px, calc(100vh + 60px), 0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    display: none;
   }
 }
