@@ -3,90 +3,97 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Palette festive & hivernale */
-  --color-cream: #f7f2e8;
-  --color-cream-deep: #efe6d5;
-  --color-snow: #f7f2e8;
+  /* Palette Secret Brainrot — Italian Brainrot Edition */
+  --color-cream: #f8f6ee;
+  --color-cream-deep: #ede9da;
   --color-surface: #ffffff;
-  --color-pine: #173d34;
-  --color-pine-light: #1e5240;
-  --color-pine-tint: rgba(23, 61, 52, 0.08);
-  --color-cranberry: #b8292f;
-  --color-cranberry-hover: #c52d34;
-  --color-cranberry-dark: #861c22;
-  --color-gold: #e5b64b;
-  --color-gold-tint: rgba(229, 182, 75, 0.22);
-  --color-sand: #d9cdbb;
-  --color-ink: #173d34;
-  --color-muted: rgba(23, 61, 52, 0.7);
-  --color-backdrop: rgba(23, 61, 52, 0.55);
-  --color-soft-shadow: rgba(23, 61, 52, 0.07);
-  --color-snow-flake: rgba(217, 205, 187, 0.65);
-  --color-scrollbar-hover: rgba(23, 61, 52, 0.35);
+  --color-ink: #18181b;
+  --color-ink-light: #27272a;
+  --color-ink-tint: rgba(24, 24, 27, 0.08);
+  --color-pink: #ff2e63;
+  --color-pink-hover: #ff4778;
+  --color-pink-dark: #c91445;
+  --color-pink-tint: rgba(255, 46, 99, 0.12);
+  --color-lime: #d4ff00;
+  --color-lime-dark: #a6cc00;
+  --color-lime-tint: rgba(212, 255, 0, 0.28);
+  --color-sand: #e2dfd2;
+  --color-muted: rgba(24, 24, 27, 0.68);
+  --color-backdrop: rgba(24, 24, 27, 0.6);
+  --color-soft-shadow: rgba(24, 24, 27, 0.08);
+  --color-snow-flake: rgba(255, 46, 99, 0.14);
+  --color-scrollbar-hover: rgba(24, 24, 27, 0.35);
 
   /* Typographie */
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Rubik", "DM Sans", system-ui, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 
   /* Tailles Hero */
   --text-hero-sm: 3.25rem;
-  --text-hero-md: 4.75rem;
-  --text-hero-lg: 5.5rem;
-  --text-hero-xl: 6rem;
+  --text-hero-md: 4.5rem;
+  --text-hero-lg: 5.25rem;
+  --text-hero-xl: 5.75rem;
 
   /* Interlignages & approches */
-  --leading-hero: 0.94;
-  --tracking-eyebrow: 0.16em;
-  --tracking-eyebrow-wide: 0.18em;
+  --leading-hero: 0.92;
+  --tracking-eyebrow: 0.14em;
+  --tracking-eyebrow-wide: 0.16em;
   --tracking-brand: -0.03em;
   --tracking-hero: -0.04em;
 
   /* Rayons de bordure */
-  --radius-card: 1.75rem;
+  --radius-card: 1.5rem;
   --radius-card-lg: 2rem;
-  --radius-badge: 1.25rem;
-  --radius-badge-lg: 1.5rem;
+  --radius-badge: 1.125rem;
+  --radius-badge-lg: 1.375rem;
 
   /* Largeurs & dimensions personnalisées */
   --container-subtitle: 33.75rem;
 }
 
 /* Utilitaires personnalisés basés sur les tokens */
-@utility font-display-wonk {
+@utility font-display-brainrot {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" 0, "WONK" 1;
 }
 
-@utility shadow-card-sand {
-  box-shadow: 10px 12px 0 0 var(--color-sand);
+@utility shadow-card-ink {
+  box-shadow: 8px 10px 0 0 var(--color-ink);
 }
 
-@utility shadow-card-sand-lg {
-  box-shadow: 14px 16px 0 0 var(--color-sand);
+@utility shadow-card-ink-lg {
+  box-shadow: 12px 14px 0 0 var(--color-ink);
+}
+
+@utility shadow-sticker {
+  box-shadow: 4px 5px 0 0 var(--color-ink);
 }
 
 @utility shadow-card-soft {
-  box-shadow: 0 12px 40px 0 var(--color-soft-shadow);
+  box-shadow: 0 12px 32px 0 var(--color-soft-shadow);
 }
 
 @utility shadow-cta {
-  box-shadow: 0 7px 0 0 var(--color-cranberry-dark);
+  box-shadow: 0 6px 0 0 var(--color-pink-dark);
 }
 
 @utility shadow-cta-pressed {
-  box-shadow: 0 2px 0 0 var(--color-cranberry-dark);
+  box-shadow: 0 2px 0 0 var(--color-pink-dark);
+}
+
+@utility shadow-cta-lime {
+  box-shadow: 0 5px 0 0 var(--color-ink);
+}
+
+@utility shadow-cta-lime-pressed {
+  box-shadow: 0 2px 0 0 var(--color-ink);
 }
 
 @utility drop-shadow-brand {
-  filter: drop-shadow(0 5px 0 var(--color-cranberry-dark));
-}
-
-@utility drop-shadow-badge {
-  filter: drop-shadow(6px 7px 0 var(--color-pine));
+  filter: drop-shadow(0 4px 0 var(--color-pink-dark));
 }
 
 @utility grid-cols-hero {
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1.25fr 1fr;
 }
 
 @utility min-h-hero {
@@ -117,9 +124,9 @@
   html,
   body {
     background-color: var(--color-cream);
-    color: var(--color-pine);
+    color: var(--color-ink);
     font-family: var(--font-sans);
-    caret-color: var(--color-cranberry);
+    caret-color: var(--color-pink);
     scrollbar-color: var(--color-sand) var(--color-cream);
     scrollbar-width: thin;
     -webkit-font-smoothing: antialiased;
@@ -127,8 +134,8 @@
   }
 
   ::selection {
-    background-color: var(--color-gold);
-    color: var(--color-pine);
+    background-color: var(--color-lime);
+    color: var(--color-ink);
   }
 
   ::-webkit-scrollbar {

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import gsap from 'gsap'
+import { BRAINROT_CREW } from '../logic/brainrotCrew'
 
 /**
- * Parcours de révélation individuel anti-spoiler (Pass & Play) :
+ * Parcours de révélation individuel anti-spoiler (Pass & Play — Secret Brainrot) :
  * 1. Demande à la personne de prendre le téléphone et de valider son identité.
- * 2. Fait apparaître une enveloppe festive qui s'ouvre pour révéler le destinataire.
+ * 2. Fait apparaître une enveloppe animée qui s'ouvre pour révéler le destinataire.
  * 3. Permet de refermer/masquer le résultat avant de passer l'appareil au suivant.
  */
 export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }) {
@@ -89,39 +90,32 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -14, scale: 0.97 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-card-lg border-2 border-pine bg-surface p-6 text-center shadow-card-sand-lg sm:p-10"
+            className="rounded-card-lg border-3 border-ink bg-surface p-6 text-center shadow-card-ink-lg sm:p-10"
           >
-            <div className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl border-2 border-pine bg-gold-tint text-pine">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="size-8"
-              >
-                <rect x="6" y="2" width="12" height="20" rx="3" />
-                <path d="M10 18h4" />
-              </svg>
+            <div className="mx-auto mb-5 grid size-20 place-items-center overflow-hidden rounded-2xl border-2 border-ink bg-lime shadow-sticker">
+              <img
+                src={BRAINROT_CREW[1].image}
+                alt={BRAINROT_CREW[1].name}
+                width={80}
+                height={80}
+                className="size-full object-cover"
+              />
             </div>
 
-            <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-              Passage du téléphone
+            <p className="text-xs font-extrabold uppercase tracking-eyebrow-wide text-pink">
+              Ballerina garde le secret
             </p>
 
             <h1
               id="reveal-step-title"
-              className="font-display-wonk mt-2 text-3xl font-black tracking-hero text-pine sm:text-4xl"
+              className="font-display-brainrot mt-2 text-3xl font-black uppercase tracking-hero text-ink sm:text-4xl"
             >
-              Passez le téléphone à{' '}
-              <span className="text-cranberry">{giver}</span>
+              Passe le tel à <span className="text-pink">{giver}</span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-pine/75">
-              Assure-toi que personne d&apos;autre ne regarde l&apos;écran, puis
-              valide ton identité pour découvrir à qui tu offres un cadeau.
+            <p className="mx-auto mt-4 max-w-md text-base font-medium leading-relaxed text-muted">
+              Vérifie que personne ne regarde l&apos;écran en douce, puis
+              valide ton identité pour découvrir ta cible secrète.
             </p>
 
             <div className="mt-8 flex flex-col gap-3">
@@ -130,15 +124,15 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                 whileHover={{ y: -2 }}
                 whileTap={{ y: 2 }}
                 onClick={handleConfirmIdentity}
-                className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-cranberry px-6 py-3.5 text-base font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-pink px-6 py-3.5 text-base font-bold text-surface shadow-cta transition-colors hover:bg-pink-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
-                <span>Je suis {giver}, ouvrir mon enveloppe</span>
+                <span>Je suis {giver}, ouvrir mon dossier secret</span>
               </motion.button>
 
               <button
                 type="button"
                 onClick={onCancel}
-                className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-bold text-pine/70 transition-colors hover:bg-pine-tint hover:text-pine focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-bold text-muted transition-colors hover:bg-ink-tint hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-pink focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 Ce n&apos;est pas moi · Retour à la liste
               </button>
@@ -157,9 +151,9 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
           >
             <h1
               id="reveal-step-title"
-              className="mb-4 text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry"
+              className="mb-4 text-xs font-extrabold uppercase tracking-eyebrow-wide text-pink"
             >
-              Enveloppe secrète de {giver}
+              Dossier secret de {giver}
             </h1>
 
             {/* Scène enveloppe 3D */}
@@ -168,10 +162,10 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                 {/* Dos intérieur de l'enveloppe */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 z-0 rounded-card border-2 border-pine bg-cream-deep shadow-card-sand-lg"
+                  className="absolute inset-0 z-0 rounded-card border-3 border-ink bg-cream-deep shadow-card-ink-lg"
                 />
 
-                {/* Rabat supérieur articulé en 3D : passe derrière la lettre une fois ouvert */}
+                {/* Rabat supérieur articulé en 3D */}
                 <motion.div
                   aria-hidden="true"
                   initial={{ rotateX: 0 }}
@@ -181,7 +175,7 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                     isFlapOpen ? 'z-10' : 'z-40'
                   }`}
                 >
-                  <div className="clip-envelope-flap size-full rounded-t-card bg-cranberry" />
+                  <div className="clip-envelope-flap size-full rounded-t-card bg-pink" />
                 </motion.div>
 
                 {/* Carte secrète qui glisse hors de l'enveloppe */}
@@ -198,15 +192,15 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                     duration: 0.55,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`relative mx-auto flex w-11/12 flex-col items-center rounded-card border-2 border-pine bg-surface px-6 py-6 text-center shadow-card-soft sm:px-8 sm:py-7 ${
+                  className={`relative mx-auto flex w-11/12 flex-col items-center rounded-card border-3 border-ink bg-surface px-6 py-6 text-center shadow-card-ink sm:px-8 sm:py-7 ${
                     isCardOut ? 'z-40' : 'z-20'
                   }`}
                 >
-                  {/* Étoiles festives animées par GSAP */}
+                  {/* Étoiles animées par GSAP */}
                   <div
                     ref={sparklesRef}
                     aria-hidden="true"
-                    className="mb-2 flex items-center gap-3 text-gold"
+                    className="mb-2 flex items-center gap-3 text-lime-dark"
                   >
                     <svg
                       data-sparkle
@@ -220,7 +214,7 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                       data-sparkle
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      className="size-7 text-cranberry"
+                      className="size-7 text-pink"
                     >
                       <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
                     </svg>
@@ -234,33 +228,43 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                     </svg>
                   </div>
 
-                  <p className="text-xs font-bold uppercase tracking-eyebrow text-pine/70">
-                    Tu offres un cadeau à
+                  <p className="text-xs font-extrabold uppercase tracking-eyebrow text-muted">
+                    Tu gâtes officiellement
                   </p>
 
                   <p
-                    className="font-display-wonk mt-2 break-words text-4xl font-black leading-tight tracking-hero text-cranberry sm:text-5xl"
+                    className="font-display-brainrot mt-2 break-words text-4xl font-black uppercase leading-tight tracking-hero text-pink sm:text-5xl"
                     aria-live="polite"
                   >
                     {receiver}
                   </p>
 
-                  <p className="mt-3 text-sm text-pine/70">
-                    Garde ce prénom bien secret jusqu&apos;à l&apos;échange !
-                  </p>
+                  <div className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-cream px-3 py-1">
+                    <img
+                      src={BRAINROT_CREW[2].image}
+                      alt=""
+                      aria-hidden="true"
+                      width={24}
+                      height={24}
+                      className="size-6 rounded-full border border-ink object-cover"
+                    />
+                    <span className="text-xs font-bold text-ink">
+                      Motus devant Ballerina &amp; Bombardiro !
+                    </span>
+                  </div>
                 </motion.div>
 
                 {/* Poche avant de l'enveloppe */}
                 <div
                   aria-hidden="true"
-                  className="clip-envelope-pocket pointer-events-none absolute inset-0 z-30 rounded-card border-2 border-pine bg-surface"
+                  className="clip-envelope-pocket pointer-events-none absolute inset-0 z-30 rounded-card border-3 border-ink bg-surface"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-30 rounded-card border-2 border-pine"
+                  className="pointer-events-none absolute inset-0 z-30 rounded-card border-3 border-ink"
                 />
 
-                {/* Cachet de cire doré */}
+                {/* Cachet acid-lime */}
                 <AnimatePresence>
                   {!isFlapOpen && (
                     <motion.div
@@ -269,7 +273,7 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                       animate={{ scale: 1, opacity: 1 }}
                       exit={{ scale: 1.3, opacity: 0 }}
                       transition={{ duration: 0.25 }}
-                      className="pointer-events-none absolute left-1/2 top-28 z-50 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-pine bg-gold text-pine shadow-gold-pill sm:top-32"
+                      className="pointer-events-none absolute left-1/2 top-28 z-50 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-ink bg-lime text-ink shadow-sticker sm:top-32"
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -299,7 +303,7 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                     whileHover={{ y: -2 }}
                     whileTap={{ y: 2 }}
                     onClick={onComplete}
-                    className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-pine px-6 py-3.5 text-base font-bold text-surface shadow-card-sand transition-colors hover:bg-pine-light focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                    className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-ink bg-ink px-6 py-3.5 text-base font-bold text-surface shadow-card-ink transition-colors hover:bg-ink-light focus:outline-none focus-visible:ring-2 focus-visible:ring-pink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
                   >
                     <span>J&apos;ai mémorisé, cacher et passer au suivant</span>
                   </motion.button>

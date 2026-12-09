@@ -66,16 +66,13 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative flex min-h-svh flex-col bg-cream text-pine">
+      <div className="relative flex min-h-svh flex-col bg-cream text-ink">
         <div className="snow-bg" style={snowMaskStyle} aria-hidden="true">
           {SNOWFLAKES.map((id) => (
             <span key={id} className="snowflake" />
           ))}
         </div>
-        <Header
-          onLogoClick={() => setScreen('landing')}
-          showZeroSpoiler={screen !== 'landing'}
-        />
+        <Header onLogoClick={() => setScreen('landing')} />
 
         <main className="relative z-10 flex flex-1 flex-col">
           <AnimatePresence mode="wait">

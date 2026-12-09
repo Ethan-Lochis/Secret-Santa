@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { BRAINROT_CREW } from '../logic/brainrotCrew'
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -89,41 +90,34 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-lg rounded-card-lg border-2 border-pine bg-surface p-6 shadow-card-sand-lg sm:p-8"
+            className="w-full max-w-lg rounded-card-lg border-3 border-ink bg-surface p-6 shadow-card-ink-lg sm:p-8"
           >
             {!confirmed ? (
               <div className="text-center">
-                <div className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl border-2 border-pine bg-gold-tint text-cranberry">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="size-7"
-                  >
-                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                    <line x1="12" y1="9" x2="12" y2="13" />
-                    <line x1="12" y1="17" x2="12.01" y2="17" />
-                  </svg>
+                <div className="mx-auto mb-4 grid size-20 place-items-center overflow-hidden rounded-2xl border-2 border-ink bg-lime shadow-sticker">
+                  <img
+                    src={BRAINROT_CREW[0].image}
+                    alt={BRAINROT_CREW[0].name}
+                    width={80}
+                    height={80}
+                    className="size-full object-cover"
+                  />
                 </div>
 
-                <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-                  Vue organisateur
+                <p className="text-xs font-extrabold uppercase tracking-eyebrow-wide text-pink">
+                  Tralalero te surveille
                 </p>
 
                 <h2
                   id="organizer-modal-title"
-                  className="font-display-wonk mt-2 text-2xl font-black tracking-hero text-pine sm:text-3xl"
+                  className="font-display-brainrot mt-2 text-2xl font-black uppercase tracking-hero text-ink sm:text-3xl"
                 >
                   Êtes-vous sûr ? Attention aux spoilers
                 </h2>
 
-                <p className="mt-3 text-sm leading-relaxed text-pine/75 sm:text-base">
+                <p className="mt-3 text-sm font-medium leading-relaxed text-muted sm:text-base">
                   Cette action va afficher toutes les combinaisons du tirage en
-                  clair à l&apos;écran. Assurez-vous qu&apos;aucun autre
+                  clair à l&apos;écran. Assure-toi qu&apos;aucun autre
                   participant ne regarde le téléphone.
                 </p>
 
@@ -131,14 +125,14 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
                   <button
                     type="button"
                     onClick={() => setConfirmed(true)}
-                    className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl bg-cranberry px-5 py-3 text-sm font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl bg-pink px-5 py-3 text-sm font-bold text-surface shadow-cta transition-colors hover:bg-pink-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     Oui, afficher le récapitulatif
                   </button>
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border-2 border-pine px-5 py-3 text-sm font-bold text-pine transition-colors hover:bg-pine-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border-2 border-ink px-5 py-3 text-sm font-bold text-ink transition-colors hover:bg-ink-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-pink focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     Annuler
                   </button>
@@ -148,21 +142,21 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
               <div>
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
+                    <p className="text-xs font-extrabold uppercase tracking-eyebrow-wide text-pink">
                       Récapitulatif complet
                     </p>
                     <h2
                       id="organizer-modal-title"
-                      className="font-display-wonk mt-1 text-2xl font-black tracking-hero text-pine sm:text-3xl"
+                      className="font-display-brainrot mt-1 text-2xl font-black uppercase tracking-hero text-ink sm:text-3xl"
                     >
-                      Qui gâte qui ?
+                      Qui gâte qui, fréro ?
                     </h2>
                   </div>
                   <button
                     type="button"
                     onClick={handleClose}
                     aria-label="Fermer le récapitulatif"
-                    className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border-2 border-pine text-pine transition-colors hover:bg-pine hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry"
+                    className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border-2 border-ink text-ink transition-colors hover:bg-ink hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-pink"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -182,29 +176,31 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
                   {pairs.map((pair) => (
                     <li
                       key={pair.giver}
-                      className="flex items-center justify-between gap-3 rounded-xl border-2 border-pine/15 bg-cream px-4 py-3 text-sm sm:text-base"
+                      className="flex items-center justify-between gap-3 rounded-xl border-2 border-ink bg-cream px-4 py-3 text-sm sm:text-base"
                     >
-                      <span className="font-bold text-pine">{pair.giver}</span>
+                      <span className="font-bold text-ink">{pair.giver}</span>
                       <span
                         aria-hidden="true"
-                        className="font-bold text-cranberry"
+                        className="font-black text-pink"
                       >
                         →
                       </span>
-                      <span className="font-display-wonk font-bold text-cranberry">
+                      <span className="font-display-brainrot font-black uppercase text-pink">
                         {pair.receiver}
                       </span>
                     </li>
                   ))}
                 </ul>
 
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  className="mt-6 inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-pine px-5 py-3 text-sm font-bold text-surface transition-colors hover:bg-pine-light focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                >
-                  Masquer le récapitulatif
-                </button>
+                <div className="mt-6">
+                  <button
+                    type="button"
+                    onClick={handleClose}
+                    className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl border-2 border-ink bg-lime px-5 py-3 text-sm font-black uppercase tracking-wide text-ink shadow-sticker transition-colors hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  >
+                    Refermer et masquer
+                  </button>
+                </div>
               </div>
             )}
           </motion.div>

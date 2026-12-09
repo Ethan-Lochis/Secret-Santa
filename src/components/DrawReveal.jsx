@@ -3,9 +3,10 @@ import { AnimatePresence, motion } from 'motion/react'
 import EnvelopeReveal from './EnvelopeReveal'
 import OrganizerModal from './OrganizerModal'
 import backArrowIcon from '../assets/figma/64f80.svg'
+import { getCrewMemberForIndex } from '../logic/brainrotCrew'
 
 /**
- * Écran 3 — Tirage & Révélation Anti-Spoiler (Pass & Play).
+ * Écran 3 — Tirage & Révélation Anti-Spoiler (Pass & Play — Secret Brainrot).
  * Chaque participant clique sur son prénom, valide son identité en prenant le téléphone,
  * puis découvre son destinataire dans une enveloppe animée avant de masquer le résultat.
  */
@@ -46,13 +47,13 @@ export default function DrawReveal({
       aria-labelledby={activePair ? 'reveal-step-title' : 'draw-reveal-title'}
     >
       <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-20 pt-4 sm:px-8 sm:pt-8 md:px-12">
-        {/* Barre supérieure : Retour aux participants (masqué pendant un reveal actif pour éviter toute distraction) */}
+        {/* Barre supérieure : Retour aux participants (masqué pendant un reveal actif) */}
         {!activePair && (
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
             <button
               type="button"
               onClick={onBackToParticipants}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-1 py-2 text-sm font-bold text-pine/70 transition-colors hover:text-pine focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-1 py-2 text-sm font-bold text-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-pink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               <img
                 src={backArrowIcon}
@@ -68,7 +69,7 @@ export default function DrawReveal({
             <button
               type="button"
               onClick={onRedraw}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-2 border-pine bg-surface px-4 py-2 text-xs font-bold uppercase tracking-eyebrow text-pine transition-colors hover:bg-pine hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-2 border-ink bg-surface px-4 py-2 text-xs font-extrabold uppercase tracking-eyebrow text-ink shadow-card-soft transition-colors hover:bg-ink hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-pink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               <span>Relancer le tirage</span>
             </button>
@@ -103,25 +104,33 @@ export default function DrawReveal({
               {/* En-tête + progression */}
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
+                  <p className="text-xs font-extrabold uppercase tracking-eyebrow-wide text-pink">
                     Étape 2 sur 2 · Pass &amp; Play
                   </p>
                   <h1
                     id="draw-reveal-title"
-                    className="font-display-wonk mt-2 text-4xl font-black leading-none tracking-hero text-pine sm:text-5xl md:text-6xl"
+                    className="font-display-brainrot mt-2 text-4xl font-black uppercase leading-none tracking-hero text-ink sm:text-5xl md:text-6xl"
                   >
-                    {allRevealed ? 'Tout le monde est prêt !' : 'À qui le tour ?'}
+                    {allRevealed ? (
+                      <>
+                        Tout le monde est <span className="text-pink">prêt</span> !
+                      </>
+                    ) : (
+                      <>
+                        À qui le <span className="text-pink">tour</span> ?
+                      </>
+                    )}
                   </h1>
-                  <p className="mt-3 max-w-xl text-base text-pine/75">
+                  <p className="mt-3 max-w-xl text-base font-medium text-muted">
                     {allRevealed
-                      ? 'Chaque participant a découvert son secret. Joyeux Secret Santa !'
-                      : 'Passez le téléphone autour de vous : chacun clique sur son prénom pour ouvrir son enveloppe en toute discrétion.'}
+                      ? 'Chaque brainrot a découvert sa cible secrète. Joyeux chaos !'
+                      : 'Fais tourner le téléphone : chacun clique sur son prénom pour ouvrir son dossier secret sans spoiler.'}
                   </p>
                 </div>
 
-                <div className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border-2 border-pine bg-surface px-4 py-2 text-sm font-bold text-pine shadow-card-soft sm:self-end">
-                  <span className="size-2.5 rounded-full bg-cranberry" />
-                  <span>
+                <div className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border-2 border-ink bg-lime px-4 py-2 text-sm font-black text-ink shadow-sticker sm:self-end">
+                  <span className="size-2.5 rounded-full bg-pink" />
+                  <span className="tabular-nums">
                     {revealedCount} / {totalCount} révélations
                   </span>
                 </div>
@@ -132,12 +141,12 @@ export default function DrawReveal({
                 <motion.div
                   initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="mt-6 rounded-card border-2 border-pine bg-gold-tint p-5 text-pine shadow-card-sand"
+                  className="mt-6 rounded-card border-3 border-ink bg-lime-tint p-5 text-ink shadow-card-ink"
                 >
-                  <p className="font-display-wonk text-xl font-bold">
-                    Mission accomplie, les lutins !
+                  <p className="font-display-brainrot text-xl font-black uppercase">
+                    Bombardiro Approved — Mission accomplie !
                   </p>
-                  <p className="mt-1 text-sm text-pine/80">
+                  <p className="mt-1 text-sm font-medium text-ink/85">
                     Si quelqu&apos;un a un trou de mémoire, il peut encore
                     cliquer sur son prénom ci-dessous ou l&apos;organisateur
                     peut consulter le récapitulatif protégé.
@@ -149,6 +158,7 @@ export default function DrawReveal({
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
                 {pairs.map((pair, index) => {
                   const isRevealed = revealedSet.has(pair.giver)
+                  const mascot = getCrewMemberForIndex(index)
 
                   return (
                     <motion.button
@@ -165,29 +175,41 @@ export default function DrawReveal({
                       onClick={() => setSelectedGiver(pair.giver)}
                       className={
                         isRevealed
-                          ? 'group flex min-h-24 cursor-pointer flex-col justify-between rounded-card border-2 border-pine/30 bg-cream-deep p-5 text-left transition-colors hover:border-pine hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream'
-                          : 'group flex min-h-24 cursor-pointer flex-col justify-between rounded-card border-2 border-pine bg-surface p-5 text-left shadow-card-sand transition-colors hover:border-cranberry focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream'
+                          ? 'group flex min-h-24 cursor-pointer flex-col justify-between rounded-card border-2 border-ink/35 bg-cream-deep p-5 text-left transition-colors hover:border-ink hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-pink focus-visible:ring-offset-2 focus-visible:ring-offset-cream'
+                          : 'group flex min-h-24 cursor-pointer flex-col justify-between rounded-card border-2 border-ink bg-surface p-5 text-left shadow-card-ink transition-colors hover:border-pink focus:outline-none focus-visible:ring-2 focus-visible:ring-pink focus-visible:ring-offset-2 focus-visible:ring-offset-cream'
                       }
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span
-                          className={
-                            isRevealed
-                              ? 'font-display-wonk break-words text-2xl font-bold text-pine/70 group-hover:text-pine'
-                              : 'font-display-wonk break-words text-2xl font-bold text-pine'
-                          }
-                        >
-                          {pair.giver}
-                        </span>
+                        <div className="flex min-w-0 items-center gap-3">
+                          <img
+                            src={mascot.image}
+                            alt=""
+                            aria-hidden="true"
+                            width={40}
+                            height={40}
+                            className={`size-10 shrink-0 rounded-xl border-2 border-ink object-cover ${
+                              isRevealed ? 'opacity-65 grayscale' : 'bg-cream'
+                            }`}
+                          />
+                          <span
+                            className={
+                              isRevealed
+                                ? 'font-display-brainrot break-words text-xl font-black text-muted group-hover:text-ink'
+                                : 'font-display-brainrot break-words text-xl font-black text-ink'
+                            }
+                          >
+                            {pair.giver}
+                          </span>
+                        </div>
 
                         {isRevealed ? (
-                          <span className="shrink-0 rounded-full border border-pine/25 bg-surface px-2.5 py-0.5 text-xs font-bold text-pine/75">
+                          <span className="shrink-0 rounded-full border border-ink bg-lime px-2.5 py-0.5 text-xs font-black text-ink">
                             Vu ✓
                           </span>
                         ) : (
                           <span
                             aria-hidden="true"
-                            className="grid size-8 shrink-0 place-items-center rounded-xl bg-cranberry text-surface transition-transform group-hover:scale-105"
+                            className="grid size-8 shrink-0 place-items-center rounded-xl bg-pink text-surface transition-transform group-hover:scale-105"
                           >
                             <svg
                               viewBox="0 0 24 24"
@@ -205,9 +227,9 @@ export default function DrawReveal({
                         )}
                       </div>
 
-                      <span className="mt-3 text-xs font-bold uppercase tracking-eyebrow text-cranberry">
+                      <span className="mt-3 text-xs font-extrabold uppercase tracking-eyebrow text-pink">
                         {isRevealed
-                          ? 'Revoir mon enveloppe'
+                          ? 'Revoir mon tirage'
                           : 'Découvrir mon tirage →'}
                       </span>
                     </motion.button>
@@ -216,14 +238,14 @@ export default function DrawReveal({
               </div>
 
               {/* Vue Organisateur protégée */}
-              <div className="mt-12 flex flex-col items-center border-t-2 border-pine/10 pt-8 text-center">
-                <p className="text-xs font-bold uppercase tracking-eyebrow text-pine/75">
+              <div className="mt-12 flex flex-col items-center border-t-2 border-ink/10 pt-8 text-center">
+                <p className="text-xs font-extrabold uppercase tracking-eyebrow text-muted">
                   Mode organisateur
                 </p>
                 <button
                   type="button"
                   onClick={() => setIsOrganizerOpen(true)}
-                  className="mt-3 inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-pine bg-surface px-5 py-2.5 text-sm font-bold text-pine shadow-card-soft transition-colors hover:bg-pine hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                  className="mt-3 inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-ink bg-surface px-5 py-2.5 text-sm font-bold text-ink shadow-sticker transition-colors hover:bg-ink hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-pink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
                 >
                   <span>Voir le récapitulatif complet</span>
                 </button>
