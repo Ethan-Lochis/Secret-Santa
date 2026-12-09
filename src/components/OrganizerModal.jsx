@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 /**
  * Modale Organisateur protégée par une confirmation explicite anti-spoiler.
@@ -7,25 +10,62 @@ import { AnimatePresence, motion } from 'motion/react'
  */
 export default function OrganizerModal({ isOpen, pairs, onClose }) {
   const [confirmed, setConfirmed] = useState(false)
+  const dialogRef = useRef(null)
+  const previousFocusRef = useRef(null)
 
-  function handleClose() {
+  const handleClose = useCallback(() => {
     setConfirmed(false)
     onClose()
-  }
+  }, [onClose])
 
   useEffect(() => {
     if (!isOpen) return undefined
 
+    previousFocusRef.current = document.activeElement
+
+    const focusTimer = window.setTimeout(() => {
+      const focusables = dialogRef.current?.querySelectorAll(FOCUSABLE_SELECTOR)
+      if (focusables && focusables.length > 0) {
+        focusables[0].focus()
+      } else {
+        dialogRef.current?.focus()
+      }
+    }, 20)
+
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
-        setConfirmed(false)
-        onClose()
+        handleClose()
+        return
+      }
+
+      if (event.key !== 'Tab' || !dialogRef.current) return
+
+      const focusables = Array.from(
+        dialogRef.current.querySelectorAll(FOCUSABLE_SELECTOR)
+      )
+      if (focusables.length === 0) return
+
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, onClose])
+    return () => {
+      window.clearTimeout(focusTimer)
+      window.removeEventListener('keydown', handleKeyDown)
+      if (previousFocusRef.current instanceof HTMLElement) {
+        previousFocusRef.current.focus()
+      }
+    }
+  }, [isOpen, handleClose])
 
   return (
     <AnimatePresence>
@@ -39,6 +79,8 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
           onClick={handleClose}
         >
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby="organizer-modal-title"

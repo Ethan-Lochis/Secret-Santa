@@ -43,7 +43,7 @@ export default function DrawReveal({
   return (
     <section
       className="relative flex-1 overflow-x-clip"
-      aria-labelledby="draw-reveal-title"
+      aria-labelledby={activePair ? 'reveal-step-title' : 'draw-reveal-title'}
     >
       <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-20 pt-4 sm:px-8 sm:pt-8 md:px-12">
         {/* Barre supérieure : Retour aux participants (masqué pendant un reveal actif pour éviter toute distraction) */}
@@ -217,7 +217,7 @@ export default function DrawReveal({
 
               {/* Vue Organisateur protégée */}
               <div className="mt-12 flex flex-col items-center border-t-2 border-pine/10 pt-8 text-center">
-                <p className="text-xs font-bold uppercase tracking-eyebrow text-pine/60">
+                <p className="text-xs font-bold uppercase tracking-eyebrow text-pine/75">
                   Mode organisateur
                 </p>
                 <button

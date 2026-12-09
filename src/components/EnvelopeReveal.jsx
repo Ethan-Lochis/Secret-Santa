@@ -16,6 +16,9 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
 
   useEffect(() => {
     if (step !== 'envelope') return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
 
     const openTimer = window.setTimeout(() => {
       setEnvelopePhase('opening')
@@ -32,7 +35,10 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
   }, [step])
 
   function handleConfirmIdentity() {
-    setEnvelopePhase('sealed')
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+    setEnvelopePhase(prefersReduced ? 'revealed' : 'sealed')
     setStep('envelope')
   }
 
@@ -105,10 +111,13 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
               Passage du téléphone
             </p>
 
-            <h2 className="font-display-wonk mt-2 text-3xl font-black tracking-hero text-pine sm:text-4xl">
+            <h1
+              id="reveal-step-title"
+              className="font-display-wonk mt-2 text-3xl font-black tracking-hero text-pine sm:text-4xl"
+            >
               Passez le téléphone à{' '}
               <span className="text-cranberry">{giver}</span>
-            </h2>
+            </h1>
 
             <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-pine/75">
               Assure-toi que personne d&apos;autre ne regarde l&apos;écran, puis
@@ -146,9 +155,12 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center"
           >
-            <p className="mb-4 text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
+            <h1
+              id="reveal-step-title"
+              className="mb-4 text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry"
+            >
               Enveloppe secrète de {giver}
-            </p>
+            </h1>
 
             {/* Scène enveloppe 3D */}
             <div className="perspective-envelope relative mt-28 w-full max-w-md sm:mt-32">
