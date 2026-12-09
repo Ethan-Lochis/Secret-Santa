@@ -146,34 +146,49 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center"
           >
-            <p className="mb-3 text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
+            <p className="mb-4 text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
               Enveloppe secrète de {giver}
             </p>
 
             {/* Scène enveloppe 3D */}
-            <div className="perspective-envelope relative mt-14 w-full max-w-md pt-10 sm:mt-16">
-              <div className="relative mx-auto h-64 w-full sm:h-72">
+            <div className="perspective-envelope relative mt-28 w-full max-w-md sm:mt-32">
+              <div className="relative mx-auto h-52 w-full sm:h-56">
                 {/* Dos intérieur de l'enveloppe */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-card border-2 border-pine bg-cream-deep shadow-card-sand-lg"
+                  className="absolute inset-0 z-0 rounded-card border-2 border-pine bg-cream-deep shadow-card-sand-lg"
                 />
+
+                {/* Rabat supérieur articulé en 3D : passe derrière la lettre une fois ouvert */}
+                <motion.div
+                  aria-hidden="true"
+                  initial={{ rotateX: 0 }}
+                  animate={{ rotateX: isFlapOpen ? -180 : 0 }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  className={`origin-top-flap preserve-3d pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-32 ${
+                    isFlapOpen ? 'z-10' : 'z-40'
+                  }`}
+                >
+                  <div className="clip-envelope-flap size-full rounded-t-card bg-cranberry" />
+                </motion.div>
 
                 {/* Carte secrète qui glisse hors de l'enveloppe */}
                 <motion.div
-                  initial={{ y: 20, scale: 0.94, opacity: 0 }}
+                  initial={{ y: 16, scale: 0.94, opacity: 0 }}
                   animate={
                     isCardOut
-                      ? { y: -88, scale: 1, opacity: 1 }
+                      ? { y: -96, scale: 1, opacity: 1 }
                       : isFlapOpen
-                        ? { y: -18, scale: 0.97, opacity: 1 }
-                        : { y: 20, scale: 0.94, opacity: 0 }
+                        ? { y: -24, scale: 0.97, opacity: 1 }
+                        : { y: 16, scale: 0.94, opacity: 0 }
                   }
                   transition={{
-                    duration: 0.6,
+                    duration: 0.55,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="relative z-20 mx-auto flex w-11/12 flex-col items-center rounded-card border-2 border-pine bg-surface px-6 py-7 text-center shadow-card-soft sm:px-8 sm:py-8"
+                  className={`relative mx-auto flex w-11/12 flex-col items-center rounded-card border-2 border-pine bg-surface px-6 py-6 text-center shadow-card-soft sm:px-8 sm:py-7 ${
+                    isCardOut ? 'z-40' : 'z-20'
+                  }`}
                 >
                   {/* Étoiles festives animées par GSAP */}
                   <div
@@ -233,18 +248,7 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                   className="pointer-events-none absolute inset-0 z-30 rounded-card border-2 border-pine"
                 />
 
-                {/* Rabat supérieur articulé en 3D */}
-                <motion.div
-                  aria-hidden="true"
-                  initial={{ rotateX: 0 }}
-                  animate={{ rotateX: isFlapOpen ? -175 : 0 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className="origin-top-flap preserve-3d pointer-events-none absolute inset-x-0 top-0 z-40 h-36 sm:h-40"
-                >
-                  <div className="clip-envelope-flap size-full rounded-t-card bg-cranberry" />
-                </motion.div>
-
-                {/* Cachet de cire doré/cranberry */}
+                {/* Cachet de cire doré */}
                 <AnimatePresence>
                   {!isFlapOpen && (
                     <motion.div
