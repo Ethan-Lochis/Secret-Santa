@@ -110,28 +110,6 @@ export default function Landing({ onStart }) {
           animate="visible"
           className="flex max-w-3xl flex-col items-start"
         >
-          {/* Badge édition */}
-          <motion.div
-            variants={heroItemVariants}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-sand bg-surface px-4 py-1.5 shadow-card-soft"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className="size-3.5 text-pink"
-            >
-              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
-            </svg>
-            <span className="text-xs font-extrabold uppercase tracking-eyebrow text-pink">
-              Italian Brainrot Edition
-            </span>
-          </motion.div>
-
           {/* Titre principal */}
           <motion.h1
             id="landing-title"
