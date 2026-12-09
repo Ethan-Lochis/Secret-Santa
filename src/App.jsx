@@ -1,14 +1,33 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import Header from './components/Header'
 import Landing from './components/Landing'
 import Participants from './components/Participants'
+import DrawReveal from './components/DrawReveal'
+import { generateSecretSantaDraw } from './logic/draw'
+import { loadSession, saveSession } from './logic/storage'
 
 const SNOWFLAKES = Array.from({ length: 18 }, (_, i) => i)
 
 export default function App() {
-  const [screen, setScreen] = useState('landing')
-  const [participants, setParticipants] = useState([])
+  const [initialSession] = useState(() => loadSession())
+  const [screen, setScreen] = useState(initialSession?.screen ?? 'landing')
+  const [participants, setParticipants] = useState(
+    initialSession?.participants ?? []
+  )
+  const [pairs, setPairs] = useState(initialSession?.pairs ?? [])
+  const [revealedGivers, setRevealedGivers] = useState(
+    initialSession?.revealedGivers ?? []
+  )
+
+  useEffect(() => {
+    saveSession({
+      screen,
+      participants,
+      pairs,
+      revealedGivers,
+    })
+  }, [screen, participants, pairs, revealedGivers])
 
   const snowMaskStyle = {
     '--snow-svg': `url("${import.meta.env.BASE_URL}snow-svgrepo-com.svg")`,
@@ -16,10 +35,33 @@ export default function App() {
 
   function handleAddParticipant(name) {
     setParticipants((prev) => [...prev, name])
+    setPairs([])
+    setRevealedGivers([])
   }
 
   function handleRemoveParticipant(nameToRemove) {
     setParticipants((prev) => prev.filter((name) => name !== nameToRemove))
+    setPairs([])
+    setRevealedGivers([])
+  }
+
+  function handleLaunchDraw() {
+    const newPairs = generateSecretSantaDraw(participants)
+    setPairs(newPairs)
+    setRevealedGivers([])
+    setScreen('draw')
+  }
+
+  function handleRedraw() {
+    const newPairs = generateSecretSantaDraw(participants)
+    setPairs(newPairs)
+    setRevealedGivers([])
+  }
+
+  function handleMarkRevealed(giver) {
+    setRevealedGivers((prev) =>
+      prev.includes(giver) ? prev : [...prev, giver]
+    )
   }
 
   return (
@@ -64,41 +106,28 @@ export default function App() {
                   onAddParticipant={handleAddParticipant}
                   onRemoveParticipant={handleRemoveParticipant}
                   onBack={() => setScreen('landing')}
-                  onLaunchDraw={() => setScreen('draw')}
+                  onLaunchDraw={handleLaunchDraw}
                 />
               </motion.div>
             )}
 
             {screen === 'draw' && (
-              <motion.section
+              <motion.div
                 key="draw"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -16 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-5 py-12 text-center"
+                className="flex flex-1 flex-col"
               >
-                <div className="w-full rounded-card border-2 border-pine bg-surface p-8 shadow-card-sand">
-                  <p className="text-xs font-bold uppercase tracking-eyebrow text-cranberry">
-                    Étape suivante
-                  </p>
-                  <h2 className="font-display-wonk mt-2 text-3xl font-bold text-pine sm:text-4xl">
-                    Tirage &amp; Révélation
-                  </h2>
-                  <p className="mt-3 text-base text-pine/70">
-                    {participants.length} participants prêts pour le tirage.
-                    Partage le prochain écran Figma ou dis-moi quand tu veux
-                    qu&apos;on passe à la page 3.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setScreen('participants')}
-                    className="mt-6 inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 border-pine px-6 text-sm font-bold text-pine transition-colors hover:bg-pine hover:text-surface"
-                  >
-                    Modifier les participants
-                  </button>
-                </div>
-              </motion.section>
+                <DrawReveal
+                  pairs={pairs}
+                  revealedGivers={revealedGivers}
+                  onMarkRevealed={handleMarkRevealed}
+                  onRedraw={handleRedraw}
+                  onBackToParticipants={() => setScreen('participants')}
+                />
+              </motion.div>
             )}
           </AnimatePresence>
         </main>
