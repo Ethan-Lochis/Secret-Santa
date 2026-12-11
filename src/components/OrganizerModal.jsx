@@ -89,124 +89,128 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-lg rounded-card-lg border-2 border-pine bg-surface p-6 shadow-card-sand-lg sm:p-8"
+            className="bg-baize-card shadow-speakeasy-lg w-full max-w-lg rounded-card-lg border border-brass-line-strong p-3 sm:p-4"
           >
-            {!confirmed ? (
-              <div className="text-center">
-                <div className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl border-2 border-pine bg-gold-tint text-cranberry">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="size-7"
-                  >
-                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                    <line x1="12" y1="9" x2="12" y2="13" />
-                    <line x1="12" y1="17" x2="12.01" y2="17" />
-                  </svg>
-                </div>
-
-                <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-                  Vue organisateur
-                </p>
-
-                <h2
-                  id="organizer-modal-title"
-                  className="font-display-wonk mt-2 text-2xl font-black tracking-hero text-pine sm:text-3xl"
-                >
-                  Êtes-vous sûr ? Attention aux spoilers
-                </h2>
-
-                <p className="mt-3 text-sm leading-relaxed text-pine/75 sm:text-base">
-                  Cette action va afficher toutes les combinaisons du tirage en
-                  clair à l&apos;écran. Assurez-vous qu&apos;aucun autre
-                  participant ne regarde le téléphone.
-                </p>
-
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row-reverse">
-                  <button
-                    type="button"
-                    onClick={() => setConfirmed(true)}
-                    className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl bg-cranberry px-5 py-3 text-sm font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                  >
-                    Oui, afficher le récapitulatif
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleClose}
-                    className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border-2 border-pine px-5 py-3 text-sm font-bold text-pine transition-colors hover:bg-pine-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                  >
-                    Annuler
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-                      Récapitulatif complet
-                    </p>
-                    <h2
-                      id="organizer-modal-title"
-                      className="font-display-wonk mt-1 text-2xl font-black tracking-hero text-pine sm:text-3xl"
-                    >
-                      Qui gâte qui ?
-                    </h2>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleClose}
-                    aria-label="Fermer le récapitulatif"
-                    className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border-2 border-pine text-pine transition-colors hover:bg-pine hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry"
-                  >
+            <div className="rounded-card border border-brass-line p-5 sm:p-7">
+              {!confirmed ? (
+                <div className="text-center">
+                  <div className="bg-velvet-gradient shadow-speakeasy mx-auto mb-4 grid size-14 place-items-center rounded-2xl border border-champagne/50 text-champagne">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2.4"
+                      strokeWidth="2.1"
                       strokeLinecap="round"
+                      strokeLinejoin="round"
                       aria-hidden="true"
-                      className="size-4.5"
+                      className="size-7"
                     >
-                      <path d="M18 6L6 18M6 6l12 12" />
+                      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                      <line x1="12" y1="9" x2="12" y2="13" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
                     </svg>
+                  </div>
+
+                  <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-neon-ruby">
+                    Livre du croupier · Vue organisateur
+                  </p>
+
+                  <h2
+                    id="organizer-modal-title"
+                    className="font-serif-display mt-2 text-2xl font-black tracking-hero text-ivory sm:text-3xl"
+                  >
+                    Êtes-vous sûr ? Attention aux spoilers
+                  </h2>
+
+                  <p className="mt-3 text-sm leading-relaxed text-ivory-muted sm:text-base">
+                    Cette action va dévoiler toutes les combinaisons du tirage
+                    en clair à l&apos;écran. Assurez-vous qu&apos;aucun autre
+                    joueur ne regarde l&apos;appareil.
+                  </p>
+
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row-reverse">
+                    <button
+                      type="button"
+                      onClick={() => setConfirmed(true)}
+                      className="bg-velvet-gradient shadow-velvet-cta active:shadow-velvet-cta-pressed inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border border-champagne/45 px-5 py-3 text-sm font-bold text-ivory transition-colors hover:border-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-baize"
+                    >
+                      Oui, afficher le récapitulatif
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleClose}
+                      className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border border-brass-line-strong px-5 py-3 text-sm font-bold text-ivory transition-colors hover:bg-night/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-baize"
+                    >
+                      Annuler
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-champagne">
+                        Récapitulatif complet
+                      </p>
+                      <h2
+                        id="organizer-modal-title"
+                        className="font-serif-display mt-1 text-2xl font-black tracking-hero text-ivory sm:text-3xl"
+                      >
+                        Qui offre à <span className="italic text-champagne">qui ?</span>
+                      </h2>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleClose}
+                      aria-label="Fermer le récapitulatif"
+                      className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border border-brass-line-strong text-ivory transition-colors hover:border-champagne hover:bg-night/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        aria-hidden="true"
+                        className="size-4.5"
+                      >
+                        <path d="M18 6L6 18M6 6l12 12" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <ul className="mt-5 max-h-72 space-y-2.5 overflow-y-auto pr-1">
+                    {pairs.map((pair) => (
+                      <li
+                        key={pair.giver}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-brass-line bg-night/75 px-4 py-3 text-sm sm:text-base"
+                      >
+                        <span className="font-semibold text-ivory">
+                          {pair.giver}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="font-serif-display text-champagne"
+                        >
+                          ✦ →
+                        </span>
+                        <span className="font-serif-display font-bold italic text-champagne">
+                          {pair.receiver}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button
+                    type="button"
+                    onClick={handleClose}
+                    className="bg-brass-gradient shadow-brass-pill mt-6 inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl px-5 py-3 text-sm font-bold text-night transition-all hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory focus-visible:ring-offset-2 focus-visible:ring-offset-baize"
+                  >
+                    Masquer le récapitulatif
                   </button>
                 </div>
-
-                <ul className="mt-5 max-h-72 space-y-2.5 overflow-y-auto pr-1">
-                  {pairs.map((pair) => (
-                    <li
-                      key={pair.giver}
-                      className="flex items-center justify-between gap-3 rounded-xl border-2 border-pine/15 bg-cream px-4 py-3 text-sm sm:text-base"
-                    >
-                      <span className="font-bold text-pine">{pair.giver}</span>
-                      <span
-                        aria-hidden="true"
-                        className="font-bold text-cranberry"
-                      >
-                        →
-                      </span>
-                      <span className="font-display-wonk font-bold text-cranberry">
-                        {pair.receiver}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  className="mt-6 inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-pine px-5 py-3 text-sm font-bold text-surface transition-colors hover:bg-pine-light focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                >
-                  Masquer le récapitulatif
-                </button>
-              </div>
-            )}
+              )}
+            </div>
           </motion.div>
         </motion.div>
       )}

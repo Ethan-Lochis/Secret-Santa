@@ -2,17 +2,22 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 import gsap from 'gsap'
 
-import decoTopLeft from '../assets/figma/b903d.svg'
-import decoBottomRight from '../assets/figma/55c4b.svg'
-import ctaArrowIcon from '../assets/figma/23261.svg'
-import lockIcon from '../assets/figma/dd74d.svg'
-import guideIcon from '../assets/figma/9539c.svg'
-import cardBadgeIcon from '../assets/figma/ed025.svg'
-
 const GUIDE_STEPS = [
-  { number: '01', label: 'Ajoutez vos lutins' },
-  { number: '02', label: 'On mélange les noms' },
-  { number: '03', label: 'Chacun découvre son secret' },
+  {
+    number: 'I',
+    title: 'Inscrivez les joueurs',
+    detail: 'Au moins 3 convives autour de la table',
+  },
+  {
+    number: 'II',
+    title: 'Le croupier bat les cartes',
+    detail: 'Tirage strict, impossible de se piocher',
+  },
+  {
+    number: 'III',
+    title: 'Retournez sous la table',
+    detail: 'Chacun découvre sa cible à l’abri des regards',
+  },
 ]
 
 const heroContainerVariants = {
@@ -27,7 +32,7 @@ const heroContainerVariants = {
 }
 
 const heroItemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
@@ -36,26 +41,27 @@ const heroItemVariants = {
 }
 
 /**
- * Écran 1 — Accueil (Landing) fidèle au design Figma,
- * combinant Motion (entrées séquencées & interactions) et GSAP (décors flottants & carte Mode d'emploi).
+ * Écran 1 — Accueil (Landing) « Casino Clandestin du Pôle Nord ».
+ * Ambiance speakeasy de décembre : vert billard profond, velours bordeaux,
+ * laiton doré et carte de tarot/règles animée par GSAP.
  */
 export default function Landing({ onStart }) {
-  const rootRef = useRef(null)
   const decoLeftRef = useRef(null)
   const decoRightRef = useRef(null)
-  const cardRef = useRef(null)
-  const goldDotRef = useRef(null)
-  const cardBadgeRef = useRef(null)
+  const cardDeckRef = useRef(null)
+  const cardBackLeftRef = useRef(null)
+  const cardBackRightRef = useRef(null)
+  const sealRef = useRef(null)
 
   useEffect(() => {
     const mm = gsap.matchMedia()
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Flottement doux et continu des icônes décoratives d'arrière-plan
+      // Flottement feutré des enseignes de cartes en arrière-plan
       gsap.to(decoLeftRef.current, {
         y: -14,
-        rotation: 11,
-        duration: 3.8,
+        rotation: 8,
+        duration: 4.6,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
@@ -63,49 +69,59 @@ export default function Landing({ onStart }) {
 
       gsap.to(decoRightRef.current, {
         y: 16,
-        rotation: -9.5,
-        duration: 4.4,
+        rotation: -10,
+        duration: 5.2,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
       })
 
-      // Timeline d'entrée de la carte "Mode d'emploi" et de ses 3 étapes
+      // Entrée théâtrale de la carte « Règles du Salon » et de son éventail
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
-      tl.from(cardRef.current, {
+      tl.from(cardDeckRef.current, {
         opacity: 0,
-        y: 32,
-        rotate: 5,
-        scale: 0.95,
-        duration: 0.65,
+        y: 34,
+        scale: 0.94,
+        duration: 0.7,
         clearProps: 'transform',
       })
         .from(
-          goldDotRef.current,
+          cardBackLeftRef.current,
           {
-            scale: 0,
-            duration: 0.45,
-            ease: 'back.out(1.8)',
+            rotation: 0,
+            x: 18,
+            opacity: 0,
+            duration: 0.55,
           },
-          '-=0.4'
+          '-=0.45'
+        )
+        .from(
+          cardBackRightRef.current,
+          {
+            rotation: 0,
+            x: -18,
+            opacity: 0,
+            duration: 0.55,
+          },
+          '-=0.5'
         )
         .from(
           '.guide-step-row',
           {
             opacity: 0,
-            x: 20,
-            duration: 0.4,
+            x: 16,
+            duration: 0.42,
             stagger: 0.1,
           },
-          '-=0.3'
+          '-=0.35'
         )
         .from(
-          cardBadgeRef.current,
+          sealRef.current,
           {
             scale: 0,
-            rotation: -18,
-            duration: 0.5,
+            rotation: -24,
+            duration: 0.55,
             ease: 'back.out(1.9)',
           },
           '-=0.25'
@@ -117,158 +133,188 @@ export default function Landing({ onStart }) {
 
   return (
     <section
-      ref={rootRef}
       className="relative flex-1 overflow-x-clip"
       aria-labelledby="landing-title"
     >
-      {/* Éléments décoratifs d'arrière-plan */}
+      {/* Enseignes de cartes discrètes en arrière-plan */}
       <div
         ref={decoLeftRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -left-14 top-6 size-36 rotate-6 opacity-90 sm:-left-10 sm:top-8 sm:size-44"
+        className="pointer-events-none absolute -left-8 top-12 select-none font-serif-display text-hero-xl text-brass-tint opacity-75 sm:left-4"
       >
-        <img src={decoTopLeft} alt="" className="size-full object-contain" />
+        ♠
       </div>
 
       <div
         ref={decoRightRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-12 -right-12 size-40 -rotate-6 opacity-90 sm:-bottom-8 sm:right-4 sm:size-56"
+        className="pointer-events-none absolute -bottom-6 right-4 select-none font-serif-display text-hero-xl text-velvet-tint opacity-90 sm:right-10"
       >
-        <img src={decoBottomRight} alt="" className="size-full object-contain" />
+        ♦
       </div>
 
       {/* Contenu principal */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 pb-16 pt-6 sm:px-8 sm:pt-10 md:px-12 lg:min-h-hero lg:grid-cols-hero lg:gap-12 lg:py-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 pb-16 pt-6 sm:px-8 sm:pt-10 md:px-12 lg:min-h-hero lg:grid-cols-hero lg:gap-14 lg:py-12">
         {/* Colonne gauche : Hero */}
         <motion.div
           variants={heroContainerVariants}
           initial="hidden"
           animate="visible"
-          className="flex max-w-3xl flex-col items-start"
+          className="flex max-w-2xl flex-col items-start"
         >
-          {/* Titre principal */}
+          {/* Surtitre Art Déco */}
+          <motion.div
+            variants={heroItemVariants}
+            className="inline-flex items-center gap-3 rounded-full border border-brass-line bg-baize/80 px-4 py-1.5"
+          >
+            <span
+              aria-hidden="true"
+              className="shadow-neon-dot size-2 rounded-full bg-neon-ruby"
+            />
+            <span className="text-xs font-semibold uppercase tracking-eyebrow-wide text-champagne">
+              Casino Clandestin · Décembre
+            </span>
+          </motion.div>
+
+          {/* Titre dramatique */}
           <motion.h1
             id="landing-title"
             variants={heroItemVariants}
-            className="font-display-wonk text-balance text-hero-sm font-black leading-hero tracking-hero text-pine sm:text-hero-md lg:text-hero-lg xl:text-hero-xl"
+            className="font-serif-display mt-6 text-balance text-hero-sm font-black leading-hero tracking-hero text-ivory sm:text-hero-md lg:text-hero-lg xl:text-hero-xl"
           >
-            <span className="block">Qui gâte</span>
-            <span className="block text-cranberry">qui ?</span>
+            <span className="block">Les jeux sont</span>
+            <span className="text-glow-gold block italic text-champagne">
+              faits en secret.
+            </span>
           </motion.h1>
 
           {/* Sous-titre */}
           <motion.p
             variants={heroItemVariants}
-            className="mt-6 max-w-subtitle text-pretty text-lg leading-relaxed text-pine/80 sm:mt-7 sm:text-xl sm:leading-8"
+            className="mt-6 max-w-subtitle text-pretty text-base leading-relaxed text-ivory-muted sm:mt-7 sm:text-lg sm:leading-8"
           >
-            Organisez votre Secret Santa sur un seul écran. Un tirage discret,
-            des révélations privées, et aucun papier perdu sous le sapin.
+            Passez l&apos;appareil sous la table. Un tirage feutré à l&apos;abri
+            des regards, des cartes retournées en privé et aucun papier
+            compromettant sous le sapin.
           </motion.p>
 
           {/* CTA & Mention confidentialité */}
           <motion.div
             variants={heroItemVariants}
-            className="mt-8 flex w-full flex-col items-start gap-4 sm:mt-9 sm:flex-row sm:items-center"
+            className="mt-8 flex w-full flex-col items-start gap-4 sm:mt-10 sm:flex-row sm:items-center sm:gap-5"
           >
             <motion.button
               type="button"
               onClick={onStart}
               whileHover={{ y: -2 }}
-              whileTap={{ y: 4 }}
+              whileTap={{ y: 3 }}
               transition={{ type: 'spring', stiffness: 450, damping: 26 }}
-              className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-2xl bg-cranberry px-7 text-base font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:w-auto"
+              className="bg-velvet-gradient shadow-velvet-cta active:shadow-velvet-cta-pressed inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border border-champagne/45 px-8 text-base font-bold text-ivory transition-colors hover:border-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-night sm:w-auto"
             >
-              <span>Lancer le tirage</span>
-              <img
-                src={ctaArrowIcon}
-                alt=""
+              <span>Entrer dans le salon</span>
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 aria-hidden="true"
-                width={19}
-                height={19}
-                className="size-5 shrink-0"
-              />
+                className="size-5 shrink-0 text-champagne"
+              >
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
             </motion.button>
 
-            <div className="flex items-center gap-2 px-1">
-              <img
-                src={lockIcon}
-                alt=""
+            <div className="flex items-center gap-2.5 px-1 text-ivory-muted">
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 aria-hidden="true"
-                width={16}
-                height={16}
-                className="size-4 shrink-0"
-              />
-              <span className="text-sm font-semibold text-pine/80">
+                className="size-4.5 shrink-0 text-champagne"
+              >
+                <rect x="4" y="9" width="12" height="8" rx="2" />
+                <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
+              </svg>
+              <span className="text-sm font-medium">
                 Rien ne quitte cet appareil
               </span>
             </div>
           </motion.div>
         </motion.div>
 
-        {/* Colonne droite : Carte Mode d'emploi */}
-        <div className="relative mx-auto w-full max-w-md pb-6 pt-4 lg:pb-0 lg:pt-0">
-          <div
-            ref={cardRef}
-            className="relative rotate-2"
-          >
-            {/* Pastille dorée en haut à gauche */}
+        {/* Colonne droite : Carte de Tarot / Règles du Salon */}
+        <div className="relative mx-auto w-full max-w-md py-6 lg:py-0">
+          <div ref={cardDeckRef} className="relative">
+            {/* Cartes en éventail derrière la carte principale */}
             <div
-              ref={goldDotRef}
+              ref={cardBackLeftRef}
               aria-hidden="true"
-              className="absolute -left-4 -top-4 z-0 size-16 rounded-full bg-gold sm:-left-5 sm:-top-5 sm:size-20"
+              className="bg-tarot-back bg-artdeco-grid absolute inset-2 -rotate-6 rounded-card-lg border border-brass-line opacity-80"
+            />
+            <div
+              ref={cardBackRightRef}
+              aria-hidden="true"
+              className="bg-baize-card absolute inset-2 rotate-6 rounded-card-lg border border-brass-line opacity-75"
             />
 
-            {/* Carte principale vert sapin */}
-            <div className="relative z-10 overflow-hidden rounded-card border-2 border-pine bg-pine p-7 shadow-card-sand sm:rounded-card-lg sm:p-9 sm:shadow-card-sand-lg">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-eyebrow-wide text-gold">
-                  Mode d&apos;emploi
-                </span>
-                <img
-                  src={guideIcon}
-                  alt=""
-                  aria-hidden="true"
-                  width={24}
-                  height={24}
-                  className="size-6 shrink-0"
-                />
-              </div>
-
-              <ol className="mt-8 flex flex-col gap-6 sm:mt-10 sm:gap-7">
-                {GUIDE_STEPS.map((step, index) => (
-                  <li
-                    key={step.number}
-                    className={`guide-step-row flex items-center gap-5 ${
-                      index < GUIDE_STEPS.length - 1
-                        ? 'border-b border-surface/15 pb-6'
-                        : ''
-                    }`}
+            {/* Carte principale vert billard & double cadre laiton */}
+            <div className="bg-baize-card shadow-speakeasy-lg relative z-10 overflow-hidden rounded-card-lg border border-brass-line-strong p-3 sm:p-4">
+              <div className="rounded-card border border-brass-line p-6 sm:p-8">
+                <div className="flex items-center justify-between border-b border-brass-line pb-4">
+                  <span className="text-xs font-bold uppercase tracking-eyebrow-wide text-champagne">
+                    Règles du cercle
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="font-serif-display text-lg text-champagne"
                   >
-                    <span className="font-display-wonk tabular-nums text-2xl font-bold leading-none text-gold sm:text-3xl">
-                      {step.number}
-                    </span>
-                    <span className="font-display-wonk text-lg font-semibold leading-snug text-surface sm:text-xl">
-                      {step.label}
-                    </span>
-                  </li>
-                ))}
-              </ol>
+                    ✦ ♠ ✦
+                  </span>
+                </div>
+
+                <ol className="mt-6 flex flex-col gap-5 sm:mt-7 sm:gap-6">
+                  {GUIDE_STEPS.map((step, index) => (
+                    <li
+                      key={step.number}
+                      className={`guide-step-row flex items-start gap-4 ${
+                        index < GUIDE_STEPS.length - 1
+                          ? 'border-b border-brass-line pb-5 sm:pb-6'
+                          : ''
+                      }`}
+                    >
+                      <span className="font-serif-display grid size-9 shrink-0 place-items-center rounded-lg border border-brass-line-strong bg-night/70 text-sm font-bold text-champagne">
+                        {step.number}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-serif-display text-lg font-bold leading-snug text-ivory sm:text-xl">
+                          {step.title}
+                        </p>
+                        <p className="mt-1 text-sm text-ivory-muted">
+                          {step.detail}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
 
-            {/* Badge cadeau doré en bas à droite */}
+            {/* Sceau laiton en bas à droite */}
             <div
-              ref={cardBadgeRef}
+              ref={sealRef}
               aria-hidden="true"
-              className="absolute -bottom-5 -right-3 z-20 grid size-20 -rotate-6 place-items-center rounded-badge border-2 border-pine bg-gold drop-shadow-badge sm:-bottom-6 sm:-right-4 sm:size-24 sm:rounded-badge-lg"
+              className="bg-brass-gradient shadow-brass-pill absolute -bottom-5 -right-3 z-20 grid size-18 -rotate-6 place-items-center rounded-full border-2 border-night text-night sm:-bottom-6 sm:-right-4 sm:size-20"
             >
-              <img
-                src={cardBadgeIcon}
-                alt=""
-                width={43}
-                height={43}
-                className="size-9 sm:size-11"
-              />
+              <div className="grid size-14 place-items-center rounded-full border border-night/35 sm:size-16">
+                <span className="font-serif-display text-2xl font-black leading-none">
+                  ✦
+                </span>
+              </div>
             </div>
           </div>
         </div>

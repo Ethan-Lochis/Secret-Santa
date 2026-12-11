@@ -3,132 +3,207 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Palette festive & hivernale */
-  --color-cream: #f7f2e8;
-  --color-cream-deep: #efe6d5;
-  --color-snow: #f7f2e8;
-  --color-surface: #ffffff;
-  --color-pine: #173d34;
-  --color-pine-light: #1e5240;
-  --color-pine-tint: rgba(23, 61, 52, 0.08);
-  --color-cranberry: #b8292f;
-  --color-cranberry-hover: #c52d34;
-  --color-cranberry-dark: #861c22;
-  --color-gold: #e5b64b;
-  --color-gold-tint: rgba(229, 182, 75, 0.22);
-  --color-sand: #d9cdbb;
-  --color-ink: #173d34;
-  --color-muted: rgba(23, 61, 52, 0.7);
-  --color-backdrop: rgba(23, 61, 52, 0.55);
-  --color-soft-shadow: rgba(23, 61, 52, 0.07);
-  --color-snow-flake: rgba(217, 205, 187, 0.65);
-  --color-scrollbar-hover: rgba(23, 61, 52, 0.35);
+  /* Palette Casino Clandestin du Pôle Nord — Néo-rétro, sombre, théâtral */
+  --color-night: #071310;
+  --color-night-deep: #040b09;
+  --color-baize: #0c211b;
+  --color-baize-light: #122e26;
+  --color-baize-elevated: #183d33;
+  --color-baize-tint: rgba(18, 46, 38, 0.72);
+
+  /* Velours bordeaux */
+  --color-velvet: #74182a;
+  --color-velvet-hover: #8d1f35;
+  --color-velvet-dark: #430a15;
+  --color-velvet-deep: #2a070e;
+  --color-velvet-tint: rgba(116, 24, 42, 0.32);
+
+  /* Or champagne & laiton doré */
+  --color-champagne: #e8c982;
+  --color-champagne-bright: #f5dfaa;
+  --color-brass: #c49a47;
+  --color-brass-dark: #876524;
+  --color-brass-line: rgba(232, 201, 130, 0.24);
+  --color-brass-line-strong: rgba(232, 201, 130, 0.5);
+  --color-brass-tint: rgba(232, 201, 130, 0.12);
+
+  /* Crème chaud (texte) */
+  --color-ivory: #f4ebd8;
+  --color-ivory-muted: rgba(244, 235, 216, 0.74);
+  --color-ivory-dim: rgba(244, 235, 216, 0.48);
+
+  /* Néon discret & lueurs speakeasy */
+  --color-neon-ruby: #f05673;
+  --color-neon-glow: rgba(240, 86, 115, 0.35);
+  --color-gold-glow: rgba(232, 201, 130, 0.26);
+  --color-emerald-glow: rgba(24, 61, 51, 0.55);
+  --color-backdrop: rgba(4, 11, 9, 0.84);
+  --color-shadow-deep: rgba(2, 7, 6, 0.65);
+  --color-dust: rgba(232, 201, 130, 0.45);
+  --color-sheen: rgba(245, 223, 170, 0.38);
+  --color-scrollbar-hover: rgba(232, 201, 130, 0.55);
 
   /* Typographie */
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
   /* Tailles Hero */
-  --text-hero-sm: 3.25rem;
-  --text-hero-md: 4.75rem;
-  --text-hero-lg: 5.5rem;
-  --text-hero-xl: 6rem;
+  --text-hero-sm: 3rem;
+  --text-hero-md: 4.5rem;
+  --text-hero-lg: 5.25rem;
+  --text-hero-xl: 5.75rem;
 
   /* Interlignages & approches */
-  --leading-hero: 0.94;
-  --tracking-eyebrow: 0.16em;
-  --tracking-eyebrow-wide: 0.18em;
-  --tracking-brand: -0.03em;
-  --tracking-hero: -0.04em;
+  --leading-hero: 0.98;
+  --tracking-eyebrow: 0.2em;
+  --tracking-eyebrow-wide: 0.24em;
+  --tracking-brand: -0.015em;
+  --tracking-hero: -0.025em;
 
   /* Rayons de bordure */
-  --radius-card: 1.75rem;
-  --radius-card-lg: 2rem;
-  --radius-badge: 1.25rem;
-  --radius-badge-lg: 1.5rem;
+  --radius-card: 1.35rem;
+  --radius-card-lg: 1.75rem;
+  --radius-badge: 1rem;
+  --radius-badge-lg: 1.25rem;
 
-  /* Largeurs & dimensions personnalisées */
+  /* Dimensions */
   --container-subtitle: 33.75rem;
 }
 
-/* Utilitaires personnalisés basés sur les tokens */
-@utility font-display-wonk {
+/* Utilitaires typographiques & surfaces Casino Clandestin */
+@utility font-serif-display {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" 0, "WONK" 1;
 }
 
-@utility shadow-card-sand {
-  box-shadow: 10px 12px 0 0 var(--color-sand);
+@utility bg-speakeasy-table {
+  background-color: var(--color-night);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 0%, var(--color-emerald-glow), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 92% 95%, var(--color-velvet-tint), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 8% 85%, var(--color-brass-tint), transparent 65%);
 }
 
-@utility shadow-card-sand-lg {
-  box-shadow: 14px 16px 0 0 var(--color-sand);
+@utility bg-velvet-gradient {
+  background-image: linear-gradient(155deg, var(--color-velvet-hover) 0%, var(--color-velvet) 48%, var(--color-velvet-dark) 100%);
 }
 
-@utility shadow-card-soft {
-  box-shadow: 0 12px 40px 0 var(--color-soft-shadow);
+@utility bg-baize-card {
+  background-image: linear-gradient(160deg, var(--color-baize-light) 0%, var(--color-baize) 60%, var(--color-night) 100%);
 }
 
-@utility shadow-cta {
-  box-shadow: 0 7px 0 0 var(--color-cranberry-dark);
+@utility bg-brass-gradient {
+  background-image: linear-gradient(135deg, var(--color-champagne-bright) 0%, var(--color-champagne) 45%, var(--color-brass) 100%);
 }
 
-@utility shadow-cta-pressed {
-  box-shadow: 0 2px 0 0 var(--color-cranberry-dark);
+@utility bg-tarot-back {
+  background-color: var(--color-velvet-dark);
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--color-velvet) 0%, var(--color-velvet-dark) 62%, var(--color-velvet-deep) 100%);
 }
 
-@utility drop-shadow-brand {
-  filter: drop-shadow(0 5px 0 var(--color-cranberry-dark));
+@utility bg-card-sheen {
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    var(--color-sheen) 0%,
+    transparent 62%
+  );
 }
 
-@utility drop-shadow-badge {
-  filter: drop-shadow(6px 7px 0 var(--color-pine));
+@utility bg-artdeco-grid {
+  background-image:
+    linear-gradient(45deg, var(--color-brass-tint) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--color-brass-tint) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--color-brass-tint) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--color-brass-tint) 75%);
+  background-size: 28px 28px;
+  background-position: 0 0, 0 14px, 14px -14px, -14px 0;
 }
 
+/* Ombres & lueurs laiton / néon */
+@utility shadow-speakeasy {
+  box-shadow:
+    0 24px 60px -16px var(--color-shadow-deep),
+    0 0 0 1px var(--color-brass-line);
+}
+
+@utility shadow-speakeasy-lg {
+  box-shadow:
+    0 32px 80px -18px var(--color-shadow-deep),
+    0 0 36px -10px var(--color-gold-glow);
+}
+
+@utility shadow-velvet-cta {
+  box-shadow:
+    0 6px 0 0 var(--color-velvet-deep),
+    0 14px 28px -8px var(--color-neon-glow);
+}
+
+@utility shadow-velvet-cta-pressed {
+  box-shadow:
+    0 2px 0 0 var(--color-velvet-deep),
+    0 6px 14px -4px var(--color-neon-glow);
+}
+
+@utility shadow-brass-pill {
+  box-shadow:
+    0 4px 18px -4px var(--color-gold-glow),
+    inset 0 1px 0 0 var(--color-champagne-bright);
+}
+
+@utility shadow-neon-dot {
+  box-shadow: 0 0 10px 2px var(--color-neon-glow);
+}
+
+@utility text-glow-gold {
+  text-shadow: 0 0 28px var(--color-gold-glow);
+}
+
+@utility text-glow-ruby {
+  text-shadow: 0 0 24px var(--color-neon-glow);
+}
+
+/* Layout & 3D */
 @utility grid-cols-hero {
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1.25fr 1fr;
 }
 
 @utility min-h-hero {
   min-height: calc(100svh - 5.5rem);
 }
 
-@utility perspective-envelope {
-  perspective: 1100px;
+@utility perspective-card {
+  perspective: 1200px;
 }
 
 @utility preserve-3d {
   transform-style: preserve-3d;
 }
 
-@utility origin-top-flap {
-  transform-origin: top center;
+@utility backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-@utility clip-envelope-flap {
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-
-@utility clip-envelope-pocket {
-  clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
+@utility rotate-y-180 {
+  transform: rotateY(180deg);
 }
 
 @layer base {
   html,
   body {
-    background-color: var(--color-cream);
-    color: var(--color-pine);
+    background-color: var(--color-night);
+    color: var(--color-ivory);
     font-family: var(--font-sans);
-    caret-color: var(--color-cranberry);
-    scrollbar-color: var(--color-sand) var(--color-cream);
+    caret-color: var(--color-champagne);
+    scrollbar-color: var(--color-brass-dark) var(--color-night);
     scrollbar-width: thin;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: var(--color-gold);
-    color: var(--color-pine);
+    background-color: var(--color-champagne);
+    color: var(--color-night);
   }
 
   ::-webkit-scrollbar {
@@ -137,13 +212,13 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--color-cream);
+    background: var(--color-night);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--color-sand);
+    background: var(--color-brass-dark);
     border-radius: 9999px;
-    border: 2px solid var(--color-cream);
+    border: 2px solid var(--color-night);
   }
 
   ::-webkit-scrollbar-thumb:hover {
@@ -151,8 +226,8 @@
   }
 }
 
-/* Neige CSS-only en arrière-plan basée sur /public/snow-svgrepo-com.svg */
-.snow-bg {
+/* Poussières d'or flottantes en arrière-plan (ambiance bougie / speakeasy) */
+.speakeasy-dust-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -160,55 +235,51 @@
   overflow: hidden;
 }
 
-.snowflake {
+.gold-mote {
   position: absolute;
-  top: -40px;
-  background-color: var(--color-snow-flake);
-  -webkit-mask-image: var(--snow-svg);
-  mask-image: var(--snow-svg);
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  will-change: transform;
-  animation: snow-fall linear infinite;
+  bottom: -24px;
+  border-radius: 9999px;
+  background-color: var(--color-dust);
+  box-shadow: 0 0 10px 1px var(--color-gold-glow);
+  will-change: transform, opacity;
+  animation: mote-rise linear infinite;
 }
 
-.snowflake:nth-child(1) { left: 4%; width: 18px; height: 18px; opacity: 0.55; animation-duration: 14s; animation-delay: -2s; }
-.snowflake:nth-child(2) { left: 10%; width: 24px; height: 24px; opacity: 0.75; animation-duration: 11s; animation-delay: -7s; }
-.snowflake:nth-child(3) { left: 17%; width: 14px; height: 14px; opacity: 0.45; animation-duration: 16s; animation-delay: -4s; }
-.snowflake:nth-child(4) { left: 24%; width: 22px; height: 22px; opacity: 0.65; animation-duration: 12s; animation-delay: -10s; }
-.snowflake:nth-child(5) { left: 31%; width: 16px; height: 16px; opacity: 0.5; animation-duration: 15s; animation-delay: -1s; }
-.snowflake:nth-child(6) { left: 38%; width: 26px; height: 26px; opacity: 0.7; animation-duration: 10s; animation-delay: -6s; }
-.snowflake:nth-child(7) { left: 45%; width: 15px; height: 15px; opacity: 0.45; animation-duration: 17s; animation-delay: -12s; }
-.snowflake:nth-child(8) { left: 52%; width: 20px; height: 20px; opacity: 0.6; animation-duration: 13s; animation-delay: -3s; }
-.snowflake:nth-child(9) { left: 59%; width: 24px; height: 24px; opacity: 0.75; animation-duration: 11.5s; animation-delay: -9s; }
-.snowflake:nth-child(10) { left: 66%; width: 14px; height: 14px; opacity: 0.45; animation-duration: 16.5s; animation-delay: -5s; }
-.snowflake:nth-child(11) { left: 73%; width: 22px; height: 22px; opacity: 0.65; animation-duration: 12.5s; animation-delay: -11s; }
-.snowflake:nth-child(12) { left: 80%; width: 18px; height: 18px; opacity: 0.55; animation-duration: 14.5s; animation-delay: -2.5s; }
-.snowflake:nth-child(13) { left: 87%; width: 25px; height: 25px; opacity: 0.7; animation-duration: 10.5s; animation-delay: -8s; }
-.snowflake:nth-child(14) { left: 94%; width: 16px; height: 16px; opacity: 0.5; animation-duration: 15.5s; animation-delay: -13s; }
-.snowflake:nth-child(15) { left: 14%; width: 20px; height: 20px; opacity: 0.6; animation-duration: 13.5s; animation-delay: -14s; }
-.snowflake:nth-child(16) { left: 49%; width: 26px; height: 26px; opacity: 0.65; animation-duration: 11s; animation-delay: -5.5s; }
-.snowflake:nth-child(17) { left: 77%; width: 15px; height: 15px; opacity: 0.45; animation-duration: 17.5s; animation-delay: -9.5s; }
-.snowflake:nth-child(18) { left: 90%; width: 21px; height: 21px; opacity: 0.6; animation-duration: 12s; animation-delay: -4.5s; }
+.gold-mote:nth-child(1) { left: 6%; width: 3px; height: 3px; opacity: 0.45; animation-duration: 16s; animation-delay: -3s; }
+.gold-mote:nth-child(2) { left: 14%; width: 5px; height: 5px; opacity: 0.6; animation-duration: 13s; animation-delay: -8s; }
+.gold-mote:nth-child(3) { left: 22%; width: 3px; height: 3px; opacity: 0.35; animation-duration: 19s; animation-delay: -5s; }
+.gold-mote:nth-child(4) { left: 31%; width: 4px; height: 4px; opacity: 0.55; animation-duration: 15s; animation-delay: -11s; }
+.gold-mote:nth-child(5) { left: 39%; width: 3px; height: 3px; opacity: 0.4; animation-duration: 18s; animation-delay: -2s; }
+.gold-mote:nth-child(6) { left: 48%; width: 5px; height: 5px; opacity: 0.65; animation-duration: 14s; animation-delay: -7s; }
+.gold-mote:nth-child(7) { left: 57%; width: 3px; height: 3px; opacity: 0.35; animation-duration: 20s; animation-delay: -13s; }
+.gold-mote:nth-child(8) { left: 65%; width: 4px; height: 4px; opacity: 0.5; animation-duration: 15.5s; animation-delay: -4s; }
+.gold-mote:nth-child(9) { left: 74%; width: 5px; height: 5px; opacity: 0.6; animation-duration: 12.5s; animation-delay: -9s; }
+.gold-mote:nth-child(10) { left: 82%; width: 3px; height: 3px; opacity: 0.4; animation-duration: 17.5s; animation-delay: -6s; }
+.gold-mote:nth-child(11) { left: 89%; width: 4px; height: 4px; opacity: 0.55; animation-duration: 14.5s; animation-delay: -10s; }
+.gold-mote:nth-child(12) { left: 95%; width: 3px; height: 3px; opacity: 0.38; animation-duration: 18.5s; animation-delay: -1s; }
 
-@keyframes snow-fall {
+@keyframes mote-rise {
   0% {
-    transform: translate3d(0, -40px, 0) rotate(0deg);
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
   }
   50% {
-    transform: translate3d(20px, 52vh, 0) rotate(180deg);
+    transform: translate3d(18px, -50vh, 0) scale(1.1);
+  }
+  85% {
+    opacity: 0.5;
   }
   100% {
-    transform: translate3d(-16px, calc(100vh + 60px), 0) rotate(360deg);
+    transform: translate3d(-14px, calc(-100vh - 40px), 0) scale(0.7);
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snowflake {
+  .gold-mote {
     animation: none;
     display: none;
   }

@@ -8,18 +8,10 @@ import {
   validateParticipantName,
 } from '../logic/participants'
 
-import decoTopLeft from '../assets/figma/b903d.svg'
-import decoBottomRight from '../assets/figma/9872b.svg'
-import backArrowIcon from '../assets/figma/64f80.svg'
-import usersIcon from '../assets/figma/6f179.svg'
-import plusIcon from '../assets/figma/96d18.svg'
-import emptyGiftIcon from '../assets/figma/ab9f7.svg'
-import drawArrowIcon from '../assets/figma/c3b9d.svg'
-
 /**
- * Écran 2 — Saisie des participants (Pass & Play).
- * Permet d'ajouter/supprimer des prénoms avec validation (non vide, sans doublon)
- * et bloque le tirage tant qu'il y a moins de 3 participants.
+ * Écran 2 — Saisie des participants (Table du Casino Clandestin).
+ * Ajout via bouton ou touche Entrée, validation stricte (non vide, anti-doublon insensible à la casse),
+ * animations d'entrée/sortie et blocage du tirage tant qu'il y a moins de 3 joueurs.
  */
 export default function Participants({
   participants,
@@ -46,8 +38,8 @@ export default function Participants({
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.to(decoLeftRef.current, {
         y: -12,
-        rotation: 48,
-        duration: 4.2,
+        rotation: 12,
+        duration: 4.6,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
@@ -55,8 +47,8 @@ export default function Participants({
 
       gsap.to(decoRightRef.current, {
         y: 14,
-        rotation: -36,
-        duration: 4.8,
+        rotation: -12,
+        duration: 5.1,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
@@ -90,28 +82,28 @@ export default function Participants({
     }
   }
 
-  const countLabel = `${count} participant${count > 1 ? 's' : ''}`
+  const countLabel = `${count} joueur${count > 1 ? 's' : ''}`
 
   return (
     <section
       className="relative flex-1 overflow-x-clip"
       aria-labelledby="participants-title"
     >
-      {/* Décors hivernaux d'arrière-plan */}
+      {/* Enseignes de fond */}
       <div
         ref={decoLeftRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -left-16 top-14 size-44 rotate-45 opacity-90 sm:-left-12 sm:top-14 sm:size-48"
+        className="pointer-events-none absolute -left-8 top-16 select-none font-serif-display text-hero-xl text-brass-tint opacity-60 sm:left-4"
       >
-        <img src={decoTopLeft} alt="" className="size-full object-contain" />
+        ♣
       </div>
 
       <div
         ref={decoRightRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-14 -right-14 size-48 -rotate-45 opacity-90 sm:-bottom-10 sm:right-2 sm:size-56"
+        className="pointer-events-none absolute -bottom-8 right-4 select-none font-serif-display text-hero-xl text-velvet-tint opacity-80 sm:right-10"
       >
-        <img src={decoBottomRight} alt="" className="size-full object-contain" />
+        ♥
       </div>
 
       {/* Conteneur principal centré */}
@@ -121,60 +113,62 @@ export default function Participants({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-1 py-2 text-sm font-bold text-pine/70 transition-colors hover:text-pine focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-1 py-2 text-sm font-semibold text-ivory-muted transition-colors hover:text-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-night"
           >
-            <img
-              src={backArrowIcon}
-              alt=""
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               aria-hidden="true"
-              width={17}
-              height={17}
               className="size-4.5 shrink-0"
-            />
-            <span>Retour</span>
+            >
+              <path d="M16 10H4M9 5l-5 5 5 5" />
+            </svg>
+            <span>Retour au salon</span>
           </button>
         </div>
 
         {/* En-tête de page + compteur */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-              Étape 1 sur 2
+            <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-champagne">
+              Étape 1 sur 2 · La table
             </p>
             <h1
               id="participants-title"
-              className="font-display-wonk mt-2 text-4xl font-black leading-none tracking-hero text-pine sm:text-5xl md:text-6xl"
+              className="font-serif-display mt-2 text-4xl font-black leading-none tracking-hero text-ivory sm:text-5xl md:text-6xl"
             >
-              La joyeuse équipe
+              Les joueurs du <span className="italic text-champagne">cercle</span>
             </h1>
           </div>
 
           <div
             aria-live="polite"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-sand bg-surface/65 px-4 py-2"
+            className="inline-flex w-fit items-center gap-2.5 rounded-full border border-brass-line-strong bg-baize/90 px-4 py-2"
           >
-            <img
-              src={usersIcon}
-              alt=""
+            <span
               aria-hidden="true"
-              width={17}
-              height={17}
-              className="size-4.5 shrink-0"
-            />
-            <span className="tabular-nums text-sm font-bold text-pine">
+              className="font-serif-display text-sm text-champagne"
+            >
+              ✦
+            </span>
+            <span className="tabular-nums text-sm font-bold text-ivory">
               {countLabel}
             </span>
           </div>
         </div>
 
-        {/* Carte principale de saisie et liste */}
-        <div className="mt-8 rounded-card border border-sand bg-surface/80 p-5 shadow-card-soft sm:mt-9 sm:p-8">
+        {/* Carte principale de saisie et liste (tapis de jeu encadré de laiton) */}
+        <div className="bg-baize-card shadow-speakeasy mt-8 rounded-card-lg border border-brass-line p-5 sm:mt-9 sm:p-8">
           <form onSubmit={handleSubmit} noValidate>
             <label
               htmlFor="participant-name"
-              className="block text-sm font-bold text-pine"
+              className="block text-sm font-semibold text-champagne"
             >
-              Ajouter un prénom
+              Inscrire un prénom à la table
             </label>
 
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-stretch">
@@ -196,10 +190,10 @@ export default function Participants({
                   shakeKey > 0 ? { x: [0, -6, 6, -4, 4, 0] } : undefined
                 }
                 transition={{ duration: 0.3, ease: 'easeOut' }}
-                className={`min-h-14 flex-1 rounded-2xl border-2 bg-cream px-5 text-base font-semibold text-pine placeholder:text-pine/55 transition-colors focus:outline-none focus:ring-2 ${
+                className={`min-h-14 flex-1 rounded-2xl border bg-night/90 px-5 text-base font-medium text-ivory placeholder:text-ivory-dim transition-colors focus:outline-none focus:ring-2 ${
                   error
-                    ? 'border-cranberry focus:border-cranberry focus:ring-cranberry/15'
-                    : 'border-sand focus:border-pine focus:ring-pine/15'
+                    ? 'border-neon-ruby focus:border-neon-ruby focus:ring-neon-glow'
+                    : 'border-brass-line-strong focus:border-champagne focus:ring-gold-glow'
                 }`}
               />
 
@@ -208,16 +202,19 @@ export default function Participants({
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-                className="inline-flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-pine px-6 text-base font-bold text-surface transition-colors hover:bg-pine-light focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="bg-brass-gradient shadow-brass-pill inline-flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 text-base font-bold text-night transition-all hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory focus-visible:ring-offset-2 focus-visible:ring-offset-baize"
               >
-                <img
-                  src={plusIcon}
-                  alt=""
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
                   aria-hidden="true"
-                  width={19}
-                  height={19}
                   className="size-4.5 shrink-0"
-                />
+                >
+                  <path d="M10 4v12M4 10h12" />
+                </svg>
                 <span>Ajouter</span>
               </motion.button>
             </div>
@@ -232,7 +229,7 @@ export default function Participants({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.2 }}
-                  className="mt-2.5 text-sm font-semibold text-cranberry"
+                  className="mt-2.5 text-sm font-semibold text-neon-ruby"
                 >
                   {error}
                 </motion.p>
@@ -240,8 +237,8 @@ export default function Participants({
             </AnimatePresence>
           </form>
 
-          {/* Séparateur */}
-          <div className="my-7 h-px w-full bg-sand" aria-hidden="true" />
+          {/* Séparateur laiton */}
+          <div className="my-7 h-px w-full bg-brass-line" aria-hidden="true" />
 
           {/* Liste des participants ou état vide */}
           <AnimatePresence mode="wait" initial={false}>
@@ -252,21 +249,19 @@ export default function Participants({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="flex min-h-48 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-sand p-6 text-center"
+                className="flex min-h-48 flex-col items-center justify-center rounded-2xl border border-dashed border-brass-line-strong bg-night/45 p-6 text-center"
               >
-                <img
-                  src={emptyGiftIcon}
-                  alt=""
+                <span
                   aria-hidden="true"
-                  width={35}
-                  height={35}
-                  className="size-9 shrink-0"
-                />
-                <p className="font-display-wonk mt-3 text-xl font-bold text-pine">
-                  La hotte est encore vide
+                  className="font-serif-display text-3xl text-champagne"
+                >
+                  ♠ ✦ ♦
+                </span>
+                <p className="font-serif-display mt-3 text-xl font-bold text-ivory">
+                  La table est encore vide
                 </p>
-                <p className="mt-1 text-sm text-pine/65">
-                  Ajoutez au moins 3 personnes pour commencer.
+                <p className="mt-1 text-sm text-ivory-muted">
+                  Inscrivez au moins 3 convives pour lancer la donne.
                 </p>
               </motion.div>
             ) : (
@@ -291,13 +286,13 @@ export default function Participants({
                         duration: 0.24,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="flex items-center justify-between gap-3 rounded-2xl border-2 border-sand bg-cream py-2 pl-3 pr-2"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-brass-line bg-night/75 py-2 pl-3 pr-2 transition-colors hover:border-brass-line-strong"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="font-display-wonk grid size-8 shrink-0 place-items-center rounded-xl bg-pine tabular-nums text-xs font-bold text-gold">
+                        <span className="font-serif-display grid size-8 shrink-0 place-items-center rounded-xl border border-brass-line-strong bg-velvet-dark tabular-nums text-xs font-bold text-champagne">
                           {String(index + 1).padStart(2, '0')}
                         </span>
-                        <span className="truncate text-base font-bold text-pine">
+                        <span className="truncate text-base font-semibold text-ivory">
                           {participant}
                         </span>
                       </div>
@@ -308,7 +303,7 @@ export default function Participants({
                         whileHover={{ scale: 1.06 }}
                         whileTap={{ scale: 0.94 }}
                         aria-label={`Supprimer ${participant}`}
-                        className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-pine/60 transition-colors hover:bg-cranberry/10 hover:text-cranberry focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry"
+                        className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-ivory-dim transition-colors hover:bg-velvet-tint hover:text-neon-ruby focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
                       >
                         <svg
                           viewBox="0 0 20 20"
@@ -331,19 +326,19 @@ export default function Participants({
           </AnimatePresence>
         </div>
 
-        {/* Barre d'action inférieure */}
-        <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-pine px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:pl-6 sm:pr-4">
-          <p aria-live="polite" className="text-sm text-surface">
+        {/* Barre d'action inférieure velours bordeaux */}
+        <div className="bg-velvet-gradient shadow-speakeasy mt-6 flex flex-col gap-4 rounded-2xl border border-brass-line-strong px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:pl-6 sm:pr-4">
+          <p aria-live="polite" className="text-sm text-ivory">
             {canStart ? (
               <>
-                <span className="font-bold text-gold">{count}</span>{' '}
-                participants prêts pour le tirage !
+                <span className="font-bold text-champagne">{count}</span>{' '}
+                joueurs prêts pour la donne secrète !
               </>
             ) : (
               <>
                 Encore{' '}
-                <span className="font-bold text-gold">{remaining}</span>{' '}
-                personne{remaining > 1 ? 's' : ''} minimum
+                <span className="font-bold text-champagne">{remaining}</span>{' '}
+                joueur{remaining > 1 ? 's' : ''} minimum avant de distribuer
               </>
             )}
           </p>
@@ -355,21 +350,25 @@ export default function Participants({
             whileHover={canStart ? { y: -1 } : undefined}
             whileTap={canStart ? { scale: 0.98 } : undefined}
             transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-            className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-base font-bold text-pine transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-surface focus-visible:ring-offset-2 focus-visible:ring-offset-pine ${
+            className={`bg-brass-gradient inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-bold text-night transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory focus-visible:ring-offset-2 focus-visible:ring-offset-velvet-dark ${
               canStart
-                ? 'cursor-pointer opacity-100 hover:brightness-105'
+                ? 'shadow-brass-pill cursor-pointer opacity-100 hover:brightness-105'
                 : 'cursor-not-allowed opacity-35'
             }`}
           >
-            <span>Faire le tirage</span>
-            <img
-              src={drawArrowIcon}
-              alt=""
+            <span>Distribuer les cartes</span>
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               aria-hidden="true"
-              width={18}
-              height={18}
               className="size-4.5 shrink-0"
-            />
+            >
+              <path d="M4 10h12M11 5l5 5-5 5" />
+            </svg>
           </motion.button>
         </div>
       </div>

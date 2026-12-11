@@ -1,15 +1,13 @@
 import { motion } from 'motion/react'
-import brandIcon from '../assets/figma/8b13b.svg'
-import zeroSpoilerIcon from '../assets/figma/46a9a.svg'
 
 /**
- * En-tête commun de l'application Secret Santa.
- * Affiche le logo festif et, hors accueil, le badge « Zéro spoiler ».
+ * En-tête commun du Casino Clandestin du Pôle Nord.
+ * Affiche l'emblème en laiton doré et, hors accueil, le témoin lumineux « Zéro spoiler ».
  */
 export default function Header({ onLogoClick, showZeroSpoiler = false }) {
   return (
     <motion.header
-      initial={{ opacity: 0, y: -12 }}
+      initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8 md:px-12 md:py-6"
@@ -17,38 +15,39 @@ export default function Header({ onLogoClick, showZeroSpoiler = false }) {
       <button
         type="button"
         onClick={onLogoClick}
-        className="group flex min-h-11 cursor-pointer items-center gap-3 rounded-xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+        className="group flex min-h-11 cursor-pointer items-center gap-3.5 rounded-xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-night"
       >
         <motion.span
-          whileHover={{ rotate: -6, scale: 1.05 }}
-          whileTap={{ scale: 0.96 }}
-          className="grid size-9 shrink-0 place-items-center rounded-xl bg-cranberry drop-shadow-brand"
+          whileHover={{ rotate: -8, scale: 1.06 }}
+          whileTap={{ scale: 0.95 }}
+          className="bg-velvet-gradient shadow-speakeasy grid size-10 shrink-0 place-items-center rounded-xl border border-champagne/50 text-champagne"
         >
-          <img
-            src={brandIcon}
-            alt=""
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
             aria-hidden="true"
-            width={18}
-            height={18}
-            className="size-4.5"
-          />
+            className="size-5"
+          >
+            <path d="M12 2.5C12 2.5 5 9.2 5 13.7a4.2 4.2 0 0 0 6.1 3.7c-.2 1.5-.8 2.8-2 3.6h5.8c-1.2-.8-1.8-2.1-2-3.6a4.2 4.2 0 0 0 6.1-3.7C19 9.2 12 2.5 12 2.5z" />
+          </svg>
         </motion.span>
-        <span className="font-display-wonk text-xl font-bold leading-7 tracking-brand text-pine">
-          Secret <span className="text-cranberry">Santa</span>
-        </span>
+        <div className="flex flex-col">
+          <span className="font-serif-display text-xl font-bold leading-none tracking-brand text-ivory sm:text-2xl">
+            Secret <span className="italic text-champagne">Santa</span>
+          </span>
+          <span className="mt-1 text-xs font-semibold uppercase tracking-eyebrow text-ivory-dim">
+            Pôle Nord · Salon Privé
+          </span>
+        </div>
       </button>
 
       {showZeroSpoiler && (
-        <div className="flex items-center gap-2">
-          <img
-            src={zeroSpoilerIcon}
-            alt=""
+        <div className="inline-flex items-center gap-2.5 rounded-full border border-brass-line bg-baize/85 px-3.5 py-1.5 backdrop-blur-xs">
+          <span
             aria-hidden="true"
-            width={16}
-            height={16}
-            className="size-4 shrink-0"
+            className="shadow-neon-dot size-2 rounded-full bg-neon-ruby"
           />
-          <span className="text-xs font-bold uppercase tracking-eyebrow text-pine/70">
+          <span className="text-xs font-semibold uppercase tracking-eyebrow text-champagne">
             Zéro spoiler
           </span>
         </div>

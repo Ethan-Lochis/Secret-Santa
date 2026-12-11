@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import EnvelopeReveal from './EnvelopeReveal'
+import CardReveal from './CardReveal'
 import OrganizerModal from './OrganizerModal'
-import backArrowIcon from '../assets/figma/64f80.svg'
+
+const CARD_SUITS = ['♠', '♦', '♣', '♥']
 
 /**
- * Écran 3 — Tirage & Révélation Anti-Spoiler (Pass & Play).
- * Chaque participant clique sur son prénom, valide son identité en prenant le téléphone,
- * puis découvre son destinataire dans une enveloppe animée avant de masquer le résultat.
+ * Écran 3 — Tirage & Révélation Anti-Spoiler (Pass & Play — Casino Clandestin).
+ * Chaque joueur clique sur sa carte posée face cachée, confirme son identité sous la table,
+ * puis retourne sa carte 3D avant de la refermer pour le joueur suivant.
  */
 export default function DrawReveal({
   pairs,
@@ -46,31 +47,35 @@ export default function DrawReveal({
       aria-labelledby={activePair ? 'reveal-step-title' : 'draw-reveal-title'}
     >
       <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-20 pt-4 sm:px-8 sm:pt-8 md:px-12">
-        {/* Barre supérieure : Retour aux participants (masqué pendant un reveal actif pour éviter toute distraction) */}
+        {/* Barre supérieure (masquée pendant une révélation active) */}
         {!activePair && (
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
             <button
               type="button"
               onClick={onBackToParticipants}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-1 py-2 text-sm font-bold text-pine/70 transition-colors hover:text-pine focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-1 py-2 text-sm font-semibold text-ivory-muted transition-colors hover:text-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-night"
             >
-              <img
-                src={backArrowIcon}
-                alt=""
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 aria-hidden="true"
-                width={17}
-                height={17}
                 className="size-4.5 shrink-0"
-              />
-              <span>Modifier les participants</span>
+              >
+                <path d="M16 10H4M9 5l-5 5 5 5" />
+              </svg>
+              <span>Modifier la table</span>
             </button>
 
             <button
               type="button"
               onClick={onRedraw}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-2 border-pine bg-surface px-4 py-2 text-xs font-bold uppercase tracking-eyebrow text-pine transition-colors hover:bg-pine hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-brass-line-strong bg-baize/85 px-4 py-2 text-xs font-bold uppercase tracking-eyebrow text-champagne transition-colors hover:border-champagne hover:bg-baize-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-night"
             >
-              <span>Relancer le tirage</span>
+              <span>Rebattre les cartes</span>
             </button>
           </div>
         )}
@@ -83,9 +88,9 @@ export default function DrawReveal({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="py-4"
+              className="py-2 sm:py-4"
             >
-              <EnvelopeReveal
+              <CardReveal
                 giver={activePair.giver}
                 receiver={activePair.receiver}
                 onCancel={() => setSelectedGiver(null)}
@@ -100,55 +105,69 @@ export default function DrawReveal({
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              {/* En-tête + progression */}
+              {/* En-tête + compteur de révélations */}
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-                    Étape 2 sur 2 · Pass &amp; Play
+                  <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-champagne">
+                    Étape 2 sur 2 · Sous la table
                   </p>
                   <h1
                     id="draw-reveal-title"
-                    className="font-display-wonk mt-2 text-4xl font-black leading-none tracking-hero text-pine sm:text-5xl md:text-6xl"
+                    className="font-serif-display mt-2 text-4xl font-black leading-none tracking-hero text-ivory sm:text-5xl md:text-6xl"
                   >
-                    {allRevealed ? 'Tout le monde est prêt !' : 'À qui le tour ?'}
+                    {allRevealed ? (
+                      <>
+                        Les cartes sont{' '}
+                        <span className="italic text-champagne">tirées !</span>
+                      </>
+                    ) : (
+                      <>
+                        À qui la{' '}
+                        <span className="italic text-champagne">main ?</span>
+                      </>
+                    )}
                   </h1>
-                  <p className="mt-3 max-w-xl text-base text-pine/75">
+                  <p className="mt-3 max-w-xl text-base text-ivory-muted">
                     {allRevealed
-                      ? 'Chaque participant a découvert son secret. Joyeux Secret Santa !'
-                      : 'Passez le téléphone autour de vous : chacun clique sur son prénom pour ouvrir son enveloppe en toute discrétion.'}
+                      ? 'Chaque convive connaît désormais sa cible secrète. Que le réveillon commence !'
+                      : 'Passez l’appareil sous la table : chacun touche son prénom pour retourner sa carte en toute discrétion.'}
                   </p>
                 </div>
 
-                <div className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border-2 border-pine bg-surface px-4 py-2 text-sm font-bold text-pine shadow-card-soft sm:self-end">
-                  <span className="size-2.5 rounded-full bg-cranberry" />
-                  <span>
-                    {revealedCount} / {totalCount} révélations
+                <div className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border border-brass-line-strong bg-baize/90 px-4 py-2 text-sm font-bold text-ivory sm:self-end">
+                  <span
+                    aria-hidden="true"
+                    className="shadow-neon-dot size-2.5 rounded-full bg-neon-ruby"
+                  />
+                  <span className="tabular-nums">
+                    {revealedCount} / {totalCount} cartes tirées
                   </span>
                 </div>
               </div>
 
-              {/* Bannière de fin lorsque tout le monde a vu son tirage */}
+              {/* Bannière de fin */}
               {allRevealed && (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="mt-6 rounded-card border-2 border-pine bg-gold-tint p-5 text-pine shadow-card-sand"
+                  className="bg-velvet-gradient shadow-speakeasy mt-6 rounded-card border border-champagne/55 p-5 text-ivory"
                 >
-                  <p className="font-display-wonk text-xl font-bold">
-                    Mission accomplie, les lutins !
+                  <p className="font-serif-display text-xl font-bold text-champagne">
+                    Donne complète, le secret est scellé !
                   </p>
-                  <p className="mt-1 text-sm text-pine/80">
-                    Si quelqu&apos;un a un trou de mémoire, il peut encore
-                    cliquer sur son prénom ci-dessous ou l&apos;organisateur
-                    peut consulter le récapitulatif protégé.
+                  <p className="mt-1 text-sm text-ivory-muted">
+                    En cas d&apos;oubli, chacun peut encore consulter sa carte
+                    ci-dessous ou le croupier peut ouvrir le récapitulatif
+                    protégé.
                   </p>
                 </motion.div>
               )}
 
-              {/* Grille des participants */}
+              {/* Grille des cartes de joueurs */}
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
                 {pairs.map((pair, index) => {
                   const isRevealed = revealedSet.has(pair.giver)
+                  const suit = CARD_SUITS[index % CARD_SUITS.length]
 
                   return (
                     <motion.button
@@ -165,50 +184,43 @@ export default function DrawReveal({
                       onClick={() => setSelectedGiver(pair.giver)}
                       className={
                         isRevealed
-                          ? 'group flex min-h-24 cursor-pointer flex-col justify-between rounded-card border-2 border-pine/30 bg-cream-deep p-5 text-left transition-colors hover:border-pine hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream'
-                          : 'group flex min-h-24 cursor-pointer flex-col justify-between rounded-card border-2 border-pine bg-surface p-5 text-left shadow-card-sand transition-colors hover:border-cranberry focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream'
+                          ? 'group flex min-h-28 cursor-pointer flex-col justify-between rounded-card border border-brass-line bg-night/60 p-5 text-left transition-colors hover:border-brass-line-strong hover:bg-baize/75 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-night'
+                          : 'bg-baize-card shadow-speakeasy group flex min-h-28 cursor-pointer flex-col justify-between rounded-card border border-brass-line-strong p-5 text-left transition-colors hover:border-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-night'
                       }
                     >
                       <div className="flex items-start justify-between gap-2">
                         <span
                           className={
                             isRevealed
-                              ? 'font-display-wonk break-words text-2xl font-bold text-pine/70 group-hover:text-pine'
-                              : 'font-display-wonk break-words text-2xl font-bold text-pine'
+                              ? 'font-serif-display break-words text-2xl font-bold text-ivory-muted group-hover:text-ivory'
+                              : 'font-serif-display break-words text-2xl font-bold text-ivory'
                           }
                         >
                           {pair.giver}
                         </span>
 
                         {isRevealed ? (
-                          <span className="shrink-0 rounded-full border border-pine/25 bg-surface px-2.5 py-0.5 text-xs font-bold text-pine/75">
+                          <span className="shrink-0 rounded-full border border-brass-line bg-baize px-2.5 py-0.5 text-xs font-bold text-champagne/80">
                             Vu ✓
                           </span>
                         ) : (
                           <span
                             aria-hidden="true"
-                            className="grid size-8 shrink-0 place-items-center rounded-xl bg-cranberry text-surface transition-transform group-hover:scale-105"
+                            className="bg-velvet-gradient grid size-9 shrink-0 place-items-center rounded-xl border border-champagne/45 font-serif-display text-base text-champagne transition-transform group-hover:scale-105"
                           >
-                            <svg
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="size-4"
-                            >
-                              <rect x="3" y="5" width="18" height="14" rx="2" />
-                              <path d="M3 7l9 6 9-6" />
-                            </svg>
+                            {suit}
                           </span>
                         )}
                       </div>
 
-                      <span className="mt-3 text-xs font-bold uppercase tracking-eyebrow text-cranberry">
+                      <span
+                        className={`mt-4 text-xs font-bold uppercase tracking-eyebrow ${
+                          isRevealed ? 'text-ivory-dim' : 'text-champagne'
+                        }`}
+                      >
                         {isRevealed
-                          ? 'Revoir mon enveloppe'
-                          : 'Découvrir mon tirage →'}
+                          ? 'Revoir ma carte'
+                          : 'Tirer ma carte →'}
                       </span>
                     </motion.button>
                   )
@@ -216,14 +228,14 @@ export default function DrawReveal({
               </div>
 
               {/* Vue Organisateur protégée */}
-              <div className="mt-12 flex flex-col items-center border-t-2 border-pine/10 pt-8 text-center">
-                <p className="text-xs font-bold uppercase tracking-eyebrow text-pine/75">
-                  Mode organisateur
+              <div className="mt-12 flex flex-col items-center border-t border-brass-line pt-8 text-center">
+                <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-ivory-dim">
+                  Mode organisateur · Livre du croupier
                 </p>
                 <button
                   type="button"
                   onClick={() => setIsOrganizerOpen(true)}
-                  className="mt-3 inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-pine bg-surface px-5 py-2.5 text-sm font-bold text-pine shadow-card-soft transition-colors hover:bg-pine hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                  className="mt-3 inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-brass-line-strong bg-baize/85 px-5 py-2.5 text-sm font-bold text-champagne transition-colors hover:border-champagne hover:bg-baize-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-night"
                 >
                   <span>Voir le récapitulatif complet</span>
                 </button>

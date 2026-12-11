@@ -7,7 +7,7 @@ import DrawReveal from './components/DrawReveal'
 import { generateSecretSantaDraw } from './logic/draw'
 import { loadSession, saveSession } from './logic/storage'
 
-const SNOWFLAKES = Array.from({ length: 18 }, (_, i) => i)
+const GOLD_MOTES = Array.from({ length: 12 }, (_, i) => i)
 
 export default function App() {
   const [initialSession] = useState(() => loadSession())
@@ -28,10 +28,6 @@ export default function App() {
       revealedGivers,
     })
   }, [screen, participants, pairs, revealedGivers])
-
-  const snowMaskStyle = {
-    '--snow-svg': `url("${import.meta.env.BASE_URL}snow-svgrepo-com.svg")`,
-  }
 
   function handleAddParticipant(name) {
     setParticipants((prev) => [...prev, name])
@@ -66,12 +62,14 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative flex min-h-svh flex-col bg-cream text-pine">
-        <div className="snow-bg" style={snowMaskStyle} aria-hidden="true">
-          {SNOWFLAKES.map((id) => (
-            <span key={id} className="snowflake" />
+      <div className="bg-speakeasy-table relative flex min-h-svh flex-col text-ivory">
+        {/* Poussières d'or flottantes en arrière-plan (ambiance bougie / speakeasy) */}
+        <div className="speakeasy-dust-bg" aria-hidden="true">
+          {GOLD_MOTES.map((id) => (
+            <span key={id} className="gold-mote" />
           ))}
         </div>
+
         <Header
           onLogoClick={() => setScreen('landing')}
           showZeroSpoiler={screen !== 'landing'}
@@ -84,7 +82,7 @@ export default function App() {
                 key="landing"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                exit={{ opacity: 0, y: -16 }}
+                exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
                 className="flex flex-1 flex-col"
               >
@@ -95,9 +93,9 @@ export default function App() {
             {screen === 'participants' && (
               <motion.div
                 key="participants"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
+                exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-1 flex-col"
               >
@@ -114,9 +112,9 @@ export default function App() {
             {screen === 'draw' && (
               <motion.div
                 key="draw"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
+                exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-1 flex-col"
               >
