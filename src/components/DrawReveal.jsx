@@ -42,10 +42,10 @@ export default function DrawReveal({
 
   return (
     <section
-      className="relative flex-1 overflow-x-clip"
+      className="relative flex flex-1 flex-col overflow-clip"
       aria-labelledby={activePair ? 'reveal-step-title' : 'draw-reveal-title'}
     >
-      <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-20 pt-4 sm:px-8 sm:pt-8 md:px-12">
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-10 pt-2 sm:px-8 sm:pt-4 md:px-12">
         {/* Barre supérieure : Retour aux participants (masqué pendant un reveal actif pour éviter toute distraction) */}
         {!activePair && (
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">

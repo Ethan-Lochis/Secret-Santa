@@ -94,7 +94,7 @@ export default function Participants({
 
   return (
     <section
-      className="relative flex-1 overflow-x-clip"
+      className="relative flex flex-1 flex-col overflow-clip"
       aria-labelledby="participants-title"
     >
       {/* Décors hivernaux d'arrière-plan */}
@@ -115,9 +115,9 @@ export default function Participants({
       </div>
 
       {/* Conteneur principal centré */}
-      <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-20 pt-4 sm:px-8 sm:pt-8 md:px-12">
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-6 pt-2 sm:px-8 sm:pt-3 md:px-12">
         {/* Bouton Retour */}
-        <div className="mb-6 sm:mb-8">
+        <div className="mb-3 sm:mb-4">
           <button
             type="button"
             onClick={onBack}
@@ -168,12 +168,12 @@ export default function Participants({
         </div>
 
         {/* Carte principale de saisie et liste */}
-        <div className="mt-8 overflow-hidden rounded-card border-2 border-pine bg-surface/95 shadow-card-sand sm:mt-9">
+        <div className="mt-5 overflow-hidden rounded-card border-2 border-pine bg-surface/95 shadow-card-sand sm:mt-6">
           <div
             aria-hidden="true"
             className="bg-knit-ribbon h-2.5 w-full border-b-2 border-pine"
           />
-          <div className="p-5 sm:p-8">
+          <div className="p-5 sm:p-6">
             <form onSubmit={handleSubmit} noValidate>
               <label
                 htmlFor="participant-name"
@@ -246,7 +246,7 @@ export default function Participants({
           </form>
 
           {/* Séparateur */}
-          <div className="my-7 h-px w-full bg-sand" aria-hidden="true" />
+          <div className="my-5 h-px w-full bg-sand" aria-hidden="true" />
 
           {/* Liste des participants ou état vide */}
           <AnimatePresence mode="wait" initial={false}>
@@ -257,7 +257,7 @@ export default function Participants({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="flex min-h-48 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-sand p-6 text-center"
+                className="flex min-h-36 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-sand p-5 text-center"
               >
                 <img
                   src={emptyGiftIcon}
@@ -339,7 +339,7 @@ export default function Participants({
         </div>
 
         {/* Barre d'action inférieure */}
-        <div className="mt-6 flex flex-col gap-4 rounded-2xl border-2 border-pine bg-pine px-5 py-4 shadow-card-sand sm:flex-row sm:items-center sm:justify-between sm:pl-6 sm:pr-4">
+        <div className="mt-5 flex flex-col gap-4 rounded-2xl border-2 border-pine bg-pine px-5 py-4 shadow-card-sand sm:flex-row sm:items-center sm:justify-between sm:pl-6 sm:pr-4">
           <p aria-live="polite" className="text-sm text-surface">
             {canStart ? (
               <>

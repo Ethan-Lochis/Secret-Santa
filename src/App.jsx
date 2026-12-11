@@ -66,11 +66,11 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="bg-knit-texture relative flex min-h-svh flex-col text-pine">
+      <div className="bg-knit-texture relative flex min-h-svh flex-col overflow-x-clip text-pine">
         {/* Bande tricotée Fair Isle en haut de l'écran (façon col de pull moche) */}
         <div
           aria-hidden="true"
-          className="bg-knit-band relative z-20 h-3 w-full border-b-2 border-pine"
+          className="bg-knit-band relative z-20 h-2.5 w-full shrink-0 border-b-2 border-pine"
         />
 
         <div className="snow-bg" style={snowMaskStyle} aria-hidden="true">
@@ -141,7 +141,7 @@ export default function App() {
         {/* Bande tricotée Fair Isle en bas de l'écran */}
         <div
           aria-hidden="true"
-          className="bg-knit-band relative z-20 h-3 w-full border-t-2 border-pine"
+          className="bg-knit-band relative z-20 h-2.5 w-full shrink-0 border-t-2 border-pine"
         />
       </div>
     </MotionConfig>

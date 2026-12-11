@@ -118,7 +118,7 @@ export default function Landing({ onStart }) {
   return (
     <section
       ref={rootRef}
-      className="relative flex-1 overflow-x-clip"
+      className="relative flex flex-1 flex-col justify-center overflow-clip"
       aria-labelledby="landing-title"
     >
       {/* Éléments décoratifs d'arrière-plan */}
@@ -139,7 +139,7 @@ export default function Landing({ onStart }) {
       </div>
 
       {/* Contenu principal */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 pb-16 pt-6 sm:px-8 sm:pt-10 md:px-12 lg:min-h-hero lg:grid-cols-hero lg:gap-12 lg:py-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 py-6 sm:px-8 sm:py-8 md:px-12 lg:grid-cols-hero lg:gap-12 lg:py-6">
         {/* Colonne gauche : Hero */}
         <motion.div
           variants={heroContainerVariants}
@@ -162,7 +162,7 @@ export default function Landing({ onStart }) {
             className="font-display-wonk text-balance text-hero-sm font-bold leading-hero tracking-hero text-pine sm:text-hero-md lg:text-hero-lg xl:text-hero-xl"
           >
             <span className="block">Qui gâte</span>
-            <span className="block text-cranberry">qui cette année ?</span>
+            <span className="block text-cranberry">qui ?</span>
           </motion.h1>
 
           {/* Sous-titre */}
