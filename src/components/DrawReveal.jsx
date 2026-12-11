@@ -117,7 +117,7 @@ export default function DrawReveal({
                   <p className="mt-3 max-w-xl text-base text-pine/80">
                     {allRevealed
                       ? 'Chacun connaît sa cible secrète. À vos papiers cadeaux (et pas que des chaussettes) !'
-                      : 'Faites tourner le téléphone autour de la table : chacun clique sur son prénom pour déchirer son paquet en douce.'}
+                      : 'Faites tourner le téléphone autour de la table : chacun clique sur son prénom pour ouvrir son enveloppe.'}
                   </p>
                 </div>
 
@@ -209,8 +209,8 @@ export default function DrawReveal({
 
                       <span className="mt-3 text-xs font-bold uppercase tracking-eyebrow text-cranberry">
                         {isRevealed
-                          ? 'Revoir mon paquet'
-                          : 'Déchirer mon paquet →'}
+                          ? 'Revoir mon enveloppe'
+                          : 'Ouvrir mon enveloppe →'}
                       </span>
                     </motion.button>
                   )

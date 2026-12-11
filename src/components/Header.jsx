@@ -40,25 +40,9 @@ export default function Header({ onLogoClick, showZeroSpoiler = false }) {
           </svg>
         </motion.span>
         <span className="font-display-wonk text-xl font-bold leading-7 tracking-brand text-pine">
-          Pull Moche <span className="text-cranberry">Club</span>
+          Secret Santa
         </span>
       </button>
-
-      {showZeroSpoiler && (
-        <div className="flex items-center gap-2 rounded-full border-2 border-dashed border-pine/30 bg-surface/85 px-3 py-1.5">
-          <img
-            src={zeroSpoilerIcon}
-            alt=""
-            aria-hidden="true"
-            width={16}
-            height={16}
-            className="size-4 shrink-0"
-          />
-          <span className="text-xs font-bold uppercase tracking-eyebrow text-pine">
-            Zéro spoiler
-          </span>
-        </div>
-      )}
     </motion.header>
   )
 }

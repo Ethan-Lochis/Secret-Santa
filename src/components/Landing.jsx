@@ -10,9 +10,9 @@ import guideIcon from '../assets/figma/9539c.svg'
 import cardBadgeIcon from '../assets/figma/ed025.svg'
 
 const GUIDE_STEPS = [
-  { number: '01', label: 'Inscrivez toute la tribu' },
-  { number: '02', label: 'On secoue la hotte très fort' },
-  { number: '03', label: 'Chacun déchire son paquet en secret' },
+  { number: '01', label: 'Inscrivez tous les participants' },
+  { number: '02', label: 'Le système tire au sort les paires' },
+  { number: '03', label: 'Chacun reçoit son résultat en secret' },
 ]
 
 const heroContainerVariants = {
@@ -152,7 +152,7 @@ export default function Landing({ onStart }) {
             variants={heroItemVariants}
             className="mb-5 inline-flex items-center gap-2 rounded-full border-2 border-dashed border-pine bg-gold-tint px-4 py-1.5 text-xs font-bold uppercase tracking-eyebrow text-pine"
           >
-            <span>Édition Pull Moche &amp; Famille</span>
+            <span>Version Pull Moche &amp; Famille</span>
           </motion.span>
 
           {/* Titre principal */}
@@ -209,7 +209,7 @@ export default function Landing({ onStart }) {
                 className="size-4 shrink-0"
               />
               <span className="text-sm font-semibold text-pine/80">
-                Zéro fuite chez Tata Monique
+                Zéro fuite de secrets
               </span>
             </div>
           </motion.div>
@@ -253,11 +253,10 @@ export default function Landing({ onStart }) {
                   {GUIDE_STEPS.map((step, index) => (
                     <li
                       key={step.number}
-                      className={`guide-step-row flex items-center gap-5 ${
-                        index < GUIDE_STEPS.length - 1
+                      className={`guide-step-row flex items-center gap-5 ${index < GUIDE_STEPS.length - 1
                           ? 'border-b border-dashed border-surface/25 pb-6'
                           : ''
-                      }`}
+                        }`}
                     >
                       <span className="font-display-wonk tabular-nums text-2xl font-bold leading-none text-gold sm:text-3xl">
                         {step.number}

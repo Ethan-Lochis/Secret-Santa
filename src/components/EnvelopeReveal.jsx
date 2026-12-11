@@ -135,8 +135,8 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
             </h1>
 
             <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-pine/80">
-              Vérifie que personne ne lorgne par-dessus ton épaule, puis déchire
-              ton paquet mal emballé pour découvrir à qui tu offres un cadeau.
+              Vérifie que personne ne lorgne par-dessus ton épaule, puis ouvre
+              ton enveloppe pour découvrir à qui tu offres un cadeau.
             </p>
 
             <div className="mt-8 flex flex-col gap-3">
@@ -147,7 +147,7 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                 onClick={handleConfirmIdentity}
                 className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-pine bg-cranberry px-6 py-3.5 text-base font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
-                <span>C&apos;est moi ({giver}), déchirer le paquet !</span>
+                <span>C&apos;est moi ({giver}), j'ouvre mon enveloppe !</span>
               </motion.button>
 
               <button
@@ -192,9 +192,8 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                   initial={{ rotateX: 0 }}
                   animate={{ rotateX: isFlapOpen ? -180 : 0 }}
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className={`origin-top-flap preserve-3d pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-32 ${
-                    isFlapOpen ? 'z-10' : 'z-40'
-                  }`}
+                  className={`origin-top-flap preserve-3d pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-32 ${isFlapOpen ? 'z-10' : 'z-40'
+                    }`}
                 >
                   <div className="clip-envelope-flap size-full rounded-t-card bg-cranberry" />
                 </motion.div>
@@ -213,9 +212,8 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                     duration: 0.55,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`relative mx-auto flex w-11/12 flex-col items-center rounded-card border-2 border-pine bg-surface px-6 py-6 text-center shadow-card-soft sm:px-8 sm:py-7 ${
-                    isCardOut ? 'z-40' : 'z-20'
-                  }`}
+                  className={`relative mx-auto flex w-11/12 flex-col items-center rounded-card border-2 border-pine bg-surface px-6 py-6 text-center shadow-card-soft sm:px-8 sm:py-7 ${isCardOut ? 'z-40' : 'z-20'
+                    }`}
                 >
                   {/* Étoiles festives animées par GSAP */}
                   <div
