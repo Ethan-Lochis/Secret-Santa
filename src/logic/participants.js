@@ -30,7 +30,8 @@ export function validateParticipantName(rawName, existingParticipants) {
     return {
       valid: false,
       normalized,
-      error: 'Veuillez saisir un prénom avant d’ajouter.',
+      error:
+        'Oups ! Un fantôme de Noël ne peut pas offrir de cadeau. Saisissez un prénom !',
     }
   }
 
@@ -43,7 +44,7 @@ export function validateParticipantName(rawName, existingParticipants) {
     return {
       valid: false,
       normalized,
-      error: `« ${normalized} » est déjà dans la liste.`,
+      error: `« ${normalized} » a déjà son pull sur la liste ! Pas de double ration de cadeaux.`,
     }
   }
 

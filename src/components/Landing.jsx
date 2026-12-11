@@ -10,9 +10,9 @@ import guideIcon from '../assets/figma/9539c.svg'
 import cardBadgeIcon from '../assets/figma/ed025.svg'
 
 const GUIDE_STEPS = [
-  { number: '01', label: 'Ajoutez vos lutins' },
-  { number: '02', label: 'On mélange les noms' },
-  { number: '03', label: 'Chacun découvre son secret' },
+  { number: '01', label: 'Inscrivez toute la tribu' },
+  { number: '02', label: 'On secoue la hotte très fort' },
+  { number: '03', label: 'Chacun déchire son paquet en secret' },
 ]
 
 const heroContainerVariants = {
@@ -147,23 +147,32 @@ export default function Landing({ onStart }) {
           animate="visible"
           className="flex max-w-3xl flex-col items-start"
         >
+          {/* Badge kitsch assumé */}
+          <motion.span
+            variants={heroItemVariants}
+            className="mb-5 inline-flex items-center gap-2 rounded-full border-2 border-dashed border-pine bg-gold-tint px-4 py-1.5 text-xs font-bold uppercase tracking-eyebrow text-pine"
+          >
+            <span>Édition Pull Moche &amp; Famille</span>
+          </motion.span>
+
           {/* Titre principal */}
           <motion.h1
             id="landing-title"
             variants={heroItemVariants}
-            className="font-display-wonk text-balance text-hero-sm font-black leading-hero tracking-hero text-pine sm:text-hero-md lg:text-hero-lg xl:text-hero-xl"
+            className="font-display-wonk text-balance text-hero-sm font-bold leading-hero tracking-hero text-pine sm:text-hero-md lg:text-hero-lg xl:text-hero-xl"
           >
             <span className="block">Qui gâte</span>
-            <span className="block text-cranberry">qui ?</span>
+            <span className="block text-cranberry">qui cette année ?</span>
           </motion.h1>
 
           {/* Sous-titre */}
           <motion.p
             variants={heroItemVariants}
-            className="mt-6 max-w-subtitle text-pretty text-lg leading-relaxed text-pine/80 sm:mt-7 sm:text-xl sm:leading-8"
+            className="mt-6 max-w-subtitle text-pretty text-lg leading-relaxed text-pine/85 sm:mt-7 sm:text-xl sm:leading-8"
           >
-            Organisez votre Secret Santa sur un seul écran. Un tirage discret,
-            des révélations privées, et aucun papier perdu sous le sapin.
+            Le Secret Santa garanti sans papiers perdus dans la dinde (et
+            presque sans chaussettes moches). Un tirage 100 % privé sur un seul
+            téléphone !
           </motion.p>
 
           {/* CTA & Mention confidentialité */}
@@ -177,9 +186,9 @@ export default function Landing({ onStart }) {
               whileHover={{ y: -2 }}
               whileTap={{ y: 4 }}
               transition={{ type: 'spring', stiffness: 450, damping: 26 }}
-              className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-2xl bg-cranberry px-7 text-base font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:w-auto"
+              className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border-2 border-pine bg-cranberry px-7 text-base font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:w-auto"
             >
-              <span>Lancer le tirage</span>
+              <span>Enfiler le pull &amp; tirer</span>
               <img
                 src={ctaArrowIcon}
                 alt=""
@@ -200,7 +209,7 @@ export default function Landing({ onStart }) {
                 className="size-4 shrink-0"
               />
               <span className="text-sm font-semibold text-pine/80">
-                Rien ne quitte cet appareil
+                Zéro fuite chez Tata Monique
               </span>
             </div>
           </motion.div>
@@ -219,41 +228,51 @@ export default function Landing({ onStart }) {
               className="absolute -left-4 -top-4 z-0 size-16 rounded-full bg-gold sm:-left-5 sm:-top-5 sm:size-20"
             />
 
-            {/* Carte principale vert sapin */}
-            <div className="relative z-10 overflow-hidden rounded-card border-2 border-pine bg-pine p-7 shadow-card-sand sm:rounded-card-lg sm:p-9 sm:shadow-card-sand-lg">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-eyebrow-wide text-gold">
-                  Mode d&apos;emploi
-                </span>
-                <img
-                  src={guideIcon}
-                  alt=""
-                  aria-hidden="true"
-                  width={24}
-                  height={24}
-                  className="size-6 shrink-0"
-                />
-              </div>
+            {/* Carte principale vert sapin façon pull tricoté */}
+            <div className="relative z-10 overflow-hidden rounded-card border-2 border-pine bg-pine shadow-card-sand sm:rounded-card-lg sm:shadow-card-sand-lg">
+              <div
+                aria-hidden="true"
+                className="bg-knit-band h-3 w-full border-b-2 border-surface/20"
+              />
+              <div className="p-7 sm:p-9">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-eyebrow-wide text-gold">
+                    Recette du pull moche
+                  </span>
+                  <img
+                    src={guideIcon}
+                    alt=""
+                    aria-hidden="true"
+                    width={24}
+                    height={24}
+                    className="size-6 shrink-0"
+                  />
+                </div>
 
-              <ol className="mt-8 flex flex-col gap-6 sm:mt-10 sm:gap-7">
-                {GUIDE_STEPS.map((step, index) => (
-                  <li
-                    key={step.number}
-                    className={`guide-step-row flex items-center gap-5 ${
-                      index < GUIDE_STEPS.length - 1
-                        ? 'border-b border-surface/15 pb-6'
-                        : ''
-                    }`}
-                  >
-                    <span className="font-display-wonk tabular-nums text-2xl font-bold leading-none text-gold sm:text-3xl">
-                      {step.number}
-                    </span>
-                    <span className="font-display-wonk text-lg font-semibold leading-snug text-surface sm:text-xl">
-                      {step.label}
-                    </span>
-                  </li>
-                ))}
-              </ol>
+                <ol className="mt-7 flex flex-col gap-6 sm:mt-9 sm:gap-7">
+                  {GUIDE_STEPS.map((step, index) => (
+                    <li
+                      key={step.number}
+                      className={`guide-step-row flex items-center gap-5 ${
+                        index < GUIDE_STEPS.length - 1
+                          ? 'border-b border-dashed border-surface/25 pb-6'
+                          : ''
+                      }`}
+                    >
+                      <span className="font-display-wonk tabular-nums text-2xl font-bold leading-none text-gold sm:text-3xl">
+                        {step.number}
+                      </span>
+                      <span className="font-display-wonk text-lg font-semibold leading-snug text-surface sm:text-xl">
+                        {step.label}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div
+                aria-hidden="true"
+                className="bg-knit-band h-3 w-full border-t-2 border-surface/20"
+              />
             </div>
 
             {/* Badge cadeau doré en bas à droite */}

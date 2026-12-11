@@ -90,7 +90,7 @@ export default function Participants({
     }
   }
 
-  const countLabel = `${count} participant${count > 1 ? 's' : ''}`
+  const countLabel = `${count} pull${count > 1 ? 's' : ''} moche${count > 1 ? 's' : ''}`
 
   return (
     <section
@@ -139,13 +139,13 @@ export default function Participants({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-              Étape 1 sur 2
+              Étape 1 sur 2 · Le casting
             </p>
             <h1
               id="participants-title"
-              className="font-display-wonk mt-2 text-4xl font-black leading-none tracking-hero text-pine sm:text-5xl md:text-6xl"
+              className="font-display-wonk mt-2 text-4xl font-bold leading-none tracking-hero text-pine sm:text-5xl md:text-6xl"
             >
-              La joyeuse équipe
+              La tribu en pull moche
             </h1>
           </div>
 
@@ -168,28 +168,33 @@ export default function Participants({
         </div>
 
         {/* Carte principale de saisie et liste */}
-        <div className="mt-8 rounded-card border border-sand bg-surface/80 p-5 shadow-card-soft sm:mt-9 sm:p-8">
-          <form onSubmit={handleSubmit} noValidate>
-            <label
-              htmlFor="participant-name"
-              className="block text-sm font-bold text-pine"
-            >
-              Ajouter un prénom
-            </label>
+        <div className="mt-8 overflow-hidden rounded-card border-2 border-pine bg-surface/95 shadow-card-sand sm:mt-9">
+          <div
+            aria-hidden="true"
+            className="bg-knit-ribbon h-2.5 w-full border-b-2 border-pine"
+          />
+          <div className="p-5 sm:p-8">
+            <form onSubmit={handleSubmit} noValidate>
+              <label
+                htmlFor="participant-name"
+                className="block text-sm font-bold text-pine"
+              >
+                Ajouter un lutin (ou un tonton)
+              </label>
 
-            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-stretch">
-              <motion.input
-                key={shakeKey}
-                ref={inputRef}
-                id="participant-name"
-                name="participantName"
-                type="text"
-                maxLength={40}
-                enterKeyHint="done"
-                value={nameInput}
-                onChange={handleInputChange}
-                placeholder="Ex. Camille"
-                autoComplete="off"
+              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+                <motion.input
+                  key={shakeKey}
+                  ref={inputRef}
+                  id="participant-name"
+                  name="participantName"
+                  type="text"
+                  maxLength={40}
+                  enterKeyHint="done"
+                  value={nameInput}
+                  onChange={handleInputChange}
+                  placeholder="Ex. Tata Monique, Kévin…"
+                  autoComplete="off"
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? 'participant-error' : undefined}
                 animate={
@@ -263,10 +268,11 @@ export default function Participants({
                   className="size-9 shrink-0"
                 />
                 <p className="font-display-wonk mt-3 text-xl font-bold text-pine">
-                  La hotte est encore vide
+                  Le salon est encore vide
                 </p>
-                <p className="mt-1 text-sm text-pine/65">
-                  Ajoutez au moins 3 personnes pour commencer.
+                <p className="mt-1 text-sm text-pine/70">
+                  Ajoutez au moins 3 proches (même celui qui offre toujours des
+                  chaussettes).
                 </p>
               </motion.div>
             ) : (
@@ -329,21 +335,22 @@ export default function Participants({
               </motion.ul>
             )}
           </AnimatePresence>
+          </div>
         </div>
 
         {/* Barre d'action inférieure */}
-        <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-pine px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:pl-6 sm:pr-4">
+        <div className="mt-6 flex flex-col gap-4 rounded-2xl border-2 border-pine bg-pine px-5 py-4 shadow-card-sand sm:flex-row sm:items-center sm:justify-between sm:pl-6 sm:pr-4">
           <p aria-live="polite" className="text-sm text-surface">
             {canStart ? (
               <>
                 <span className="font-bold text-gold">{count}</span>{' '}
-                participants prêts pour le tirage !
+                pulls moches prêts pour le tirage !
               </>
             ) : (
               <>
                 Encore{' '}
                 <span className="font-bold text-gold">{remaining}</span>{' '}
-                personne{remaining > 1 ? 's' : ''} minimum
+                proche{remaining > 1 ? 's' : ''} minimum
               </>
             )}
           </p>
@@ -361,7 +368,7 @@ export default function Participants({
                 : 'cursor-not-allowed opacity-35'
             }`}
           >
-            <span>Faire le tirage</span>
+            <span>Secouer la hotte</span>
             <img
               src={drawArrowIcon}
               alt=""

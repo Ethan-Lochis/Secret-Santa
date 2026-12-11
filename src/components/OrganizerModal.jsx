@@ -121,19 +121,19 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
                   Êtes-vous sûr ? Attention aux spoilers
                 </h2>
 
-                <p className="mt-3 text-sm leading-relaxed text-pine/75 sm:text-base">
-                  Cette action va afficher toutes les combinaisons du tirage en
-                  clair à l&apos;écran. Assurez-vous qu&apos;aucun autre
-                  participant ne regarde le téléphone.
+                <p className="mt-3 text-sm leading-relaxed text-pine/80 sm:text-base">
+                  Toutes les combinaisons du tirage vont s&apos;afficher en
+                  clair. Si Tonton lorgne sur l&apos;écran, la magie du pull
+                  moche fond comme neige au soleil !
                 </p>
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row-reverse">
                   <button
                     type="button"
                     onClick={() => setConfirmed(true)}
-                    className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl bg-cranberry px-5 py-3 text-sm font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border-2 border-pine bg-cranberry px-5 py-3 text-sm font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
-                    Oui, afficher le récapitulatif
+                    Oui, j&apos;assume les spoilers
                   </button>
                   <button
                     type="button"
@@ -153,9 +153,9 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
                     </p>
                     <h2
                       id="organizer-modal-title"
-                      className="font-display-wonk mt-1 text-2xl font-black tracking-hero text-pine sm:text-3xl"
+                      className="font-display-wonk mt-1 text-2xl font-bold tracking-hero text-pine sm:text-3xl"
                     >
-                      Qui gâte qui ?
+                      Le tableau des pulls moches
                     </h2>
                   </div>
                   <button

@@ -2,10 +2,25 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import gsap from 'gsap'
 
+const FAMILY_PUNCHLINES = [
+  'Promis, évite les chaussettes… ou assume-les à fond !',
+  'Chut ! Ne lâche rien, même sous la torture de la bûche.',
+  'Cadeau 100 % validé par le comité du pull moche.',
+  'Garde le secret jusqu’au déballage sous le sapin !',
+]
+
+function getPunchline(name) {
+  let sum = 0
+  for (let i = 0; i < name.length; i += 1) {
+    sum += name.charCodeAt(i)
+  }
+  return FAMILY_PUNCHLINES[sum % FAMILY_PUNCHLINES.length]
+}
+
 /**
  * Parcours de révélation individuel anti-spoiler (Pass & Play) :
  * 1. Demande à la personne de prendre le téléphone et de valider son identité.
- * 2. Fait apparaître une enveloppe festive qui s'ouvre pour révéler le destinataire.
+ * 2. Fait apparaître un paquet/enveloppe kitsch tricoté qui s'ouvre pour révéler le destinataire.
  * 3. Permet de refermer/masquer le résultat avant de passer l'appareil au suivant.
  */
 export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }) {
@@ -108,20 +123,20 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
             </div>
 
             <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-              Passage du téléphone
+              Alerte anti-curieux
             </p>
 
             <h1
               id="reveal-step-title"
-              className="font-display-wonk mt-2 text-3xl font-black tracking-hero text-pine sm:text-4xl"
+              className="font-display-wonk mt-2 text-3xl font-bold tracking-hero text-pine sm:text-4xl"
             >
               Passez le téléphone à{' '}
               <span className="text-cranberry">{giver}</span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-pine/75">
-              Assure-toi que personne d&apos;autre ne regarde l&apos;écran, puis
-              valide ton identité pour découvrir à qui tu offres un cadeau.
+            <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-pine/80">
+              Vérifie que personne ne lorgne par-dessus ton épaule, puis déchire
+              ton paquet mal emballé pour découvrir à qui tu offres un cadeau.
             </p>
 
             <div className="mt-8 flex flex-col gap-3">
@@ -130,17 +145,17 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                 whileHover={{ y: -2 }}
                 whileTap={{ y: 2 }}
                 onClick={handleConfirmIdentity}
-                className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-cranberry px-6 py-3.5 text-base font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-pine bg-cranberry px-6 py-3.5 text-base font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
-                <span>Je suis {giver}, ouvrir mon enveloppe</span>
+                <span>C&apos;est moi ({giver}), déchirer le paquet !</span>
               </motion.button>
 
               <button
                 type="button"
                 onClick={onCancel}
-                className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-bold text-pine/70 transition-colors hover:bg-pine-tint hover:text-pine focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-bold text-pine/75 transition-colors hover:bg-pine-tint hover:text-pine focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
-                Ce n&apos;est pas moi · Retour à la liste
+                Oups, mauvais pull · Retour à la liste
               </button>
             </div>
           </motion.div>
@@ -159,7 +174,7 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
               id="reveal-step-title"
               className="mb-4 text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry"
             >
-              Enveloppe secrète de {giver}
+              Paquet secret de {giver}
             </h1>
 
             {/* Scène enveloppe 3D */}
@@ -234,27 +249,29 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                     </svg>
                   </div>
 
-                  <p className="text-xs font-bold uppercase tracking-eyebrow text-pine/70">
-                    Tu offres un cadeau à
+                  <p className="text-xs font-bold uppercase tracking-eyebrow text-pine/75">
+                    Tu vas gâter
                   </p>
 
                   <p
-                    className="font-display-wonk mt-2 break-words text-4xl font-black leading-tight tracking-hero text-cranberry sm:text-5xl"
+                    className="font-display-wonk mt-2 break-words text-4xl font-bold leading-tight tracking-hero text-cranberry sm:text-5xl"
                     aria-live="polite"
                   >
                     {receiver}
                   </p>
 
-                  <p className="mt-3 text-sm text-pine/70">
-                    Garde ce prénom bien secret jusqu&apos;à l&apos;échange !
+                  <p className="mt-3 text-sm text-pine/75">
+                    {getPunchline(receiver)}
                   </p>
                 </motion.div>
 
-                {/* Poche avant de l'enveloppe */}
+                {/* Poche avant de l'enveloppe avec ruban tricoté */}
                 <div
                   aria-hidden="true"
-                  className="clip-envelope-pocket pointer-events-none absolute inset-0 z-30 rounded-card border-2 border-pine bg-surface"
-                />
+                  className="clip-envelope-pocket pointer-events-none absolute inset-0 z-30 overflow-hidden rounded-card border-2 border-pine bg-surface"
+                >
+                  <div className="bg-knit-ribbon absolute inset-x-0 bottom-0 h-4 border-t-2 border-pine" />
+                </div>
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 z-30 rounded-card border-2 border-pine"
@@ -301,7 +318,7 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                     onClick={onComplete}
                     className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-pine px-6 py-3.5 text-base font-bold text-surface shadow-card-sand transition-colors hover:bg-pine-light focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
                   >
-                    <span>J&apos;ai mémorisé, cacher et passer au suivant</span>
+                    <span>C&apos;est noté ! Cacher et passer au suivant</span>
                   </motion.button>
                 </motion.div>
               )}

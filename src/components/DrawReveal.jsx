@@ -70,7 +70,7 @@ export default function DrawReveal({
               onClick={onRedraw}
               className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-2 border-pine bg-surface px-4 py-2 text-xs font-bold uppercase tracking-eyebrow text-pine transition-colors hover:bg-pine hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
-              <span>Relancer le tirage</span>
+              <span>Re-secouer la hotte</span>
             </button>
           </div>
         )}
@@ -104,18 +104,20 @@ export default function DrawReveal({
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-                    Étape 2 sur 2 · Pass &amp; Play
+                    Étape 2 sur 2 · Passe le téléphone !
                   </p>
                   <h1
                     id="draw-reveal-title"
-                    className="font-display-wonk mt-2 text-4xl font-black leading-none tracking-hero text-pine sm:text-5xl md:text-6xl"
+                    className="font-display-wonk mt-2 text-4xl font-bold leading-none tracking-hero text-pine sm:text-5xl md:text-6xl"
                   >
-                    {allRevealed ? 'Tout le monde est prêt !' : 'À qui le tour ?'}
-                  </h1>
-                  <p className="mt-3 max-w-xl text-base text-pine/75">
                     {allRevealed
-                      ? 'Chaque participant a découvert son secret. Joyeux Secret Santa !'
-                      : 'Passez le téléphone autour de vous : chacun clique sur son prénom pour ouvrir son enveloppe en toute discrétion.'}
+                      ? 'Toute la tribu est briefée !'
+                      : 'À qui le tour ?'}
+                  </h1>
+                  <p className="mt-3 max-w-xl text-base text-pine/80">
+                    {allRevealed
+                      ? 'Chacun connaît sa cible secrète. À vos papiers cadeaux (et pas que des chaussettes) !'
+                      : 'Faites tourner le téléphone autour de la table : chacun clique sur son prénom pour déchirer son paquet en douce.'}
                   </p>
                 </div>
 
@@ -135,12 +137,12 @@ export default function DrawReveal({
                   className="mt-6 rounded-card border-2 border-pine bg-gold-tint p-5 text-pine shadow-card-sand"
                 >
                   <p className="font-display-wonk text-xl font-bold">
-                    Mission accomplie, les lutins !
+                    Champagne (ou chocolat chaud), mission accomplie !
                   </p>
-                  <p className="mt-1 text-sm text-pine/80">
-                    Si quelqu&apos;un a un trou de mémoire, il peut encore
-                    cliquer sur son prénom ci-dessous ou l&apos;organisateur
-                    peut consulter le récapitulatif protégé.
+                  <p className="mt-1 text-sm text-pine/85">
+                    Un petit trou de mémoire après la bûche ? On peut toujours
+                    recliquer sur son prénom ci-dessous ou consulter la vue
+                    organisateur protégée.
                   </p>
                 </motion.div>
               )}
@@ -207,8 +209,8 @@ export default function DrawReveal({
 
                       <span className="mt-3 text-xs font-bold uppercase tracking-eyebrow text-cranberry">
                         {isRevealed
-                          ? 'Revoir mon enveloppe'
-                          : 'Découvrir mon tirage →'}
+                          ? 'Revoir mon paquet'
+                          : 'Déchirer mon paquet →'}
                       </span>
                     </motion.button>
                   )
