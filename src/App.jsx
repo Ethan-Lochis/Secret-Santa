@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import Header from './components/Header'
+import FairyLights from './components/FairyLights'
 import Landing from './components/Landing'
 import Participants from './components/Participants'
 import DrawReveal from './components/DrawReveal'
@@ -19,6 +20,7 @@ export default function App() {
   const [revealedGivers, setRevealedGivers] = useState(
     initialSession?.revealedGivers ?? []
   )
+  const [lightsOn, setLightsOn] = useState(true)
 
   useEffect(() => {
     saveSession({
@@ -67,11 +69,16 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="bg-knit-texture relative flex min-h-svh flex-col overflow-x-clip text-pine">
-        {/* Bande tricotée Fair Isle en haut de l'écran (façon col de pull moche) */}
+        {/* Col de pull moche tricoté Fair Isle + bordure côtelée + guirlande */}
         <div
           aria-hidden="true"
-          className="bg-knit-band relative z-20 h-2.5 w-full shrink-0 border-b-2 border-pine"
+          className="bg-knit-band relative z-20 h-3.5 w-full shrink-0 border-b-2 border-pine"
         />
+        <div
+          aria-hidden="true"
+          className="bg-knit-collar relative z-20 h-1.5 w-full shrink-0 border-b-2 border-pine"
+        />
+        <FairyLights enabled={lightsOn} />
 
         <div className="snow-bg" style={snowMaskStyle} aria-hidden="true">
           {SNOWFLAKES.map((id) => (
@@ -81,6 +88,8 @@ export default function App() {
         <Header
           onLogoClick={() => setScreen('landing')}
           showZeroSpoiler={screen !== 'landing'}
+          lightsOn={lightsOn}
+          onToggleLights={() => setLightsOn((prev) => !prev)}
         />
 
         <main className="relative z-10 flex flex-1 flex-col">

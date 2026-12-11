@@ -151,7 +151,7 @@ export default function Participants({
 
           <div
             aria-live="polite"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-sand bg-surface/65 px-4 py-2"
+            className="patch-stitched-dark-sm inline-flex w-fit items-center gap-2 rounded-xl border-2 border-pine bg-gold px-4 py-2 shadow-tag-sand"
           >
             <img
               src={usersIcon}
@@ -167,11 +167,11 @@ export default function Participants({
           </div>
         </div>
 
-        {/* Carte principale de saisie et liste */}
-        <div className="mt-5 overflow-hidden rounded-card border-2 border-pine bg-surface/95 shadow-card-sand sm:mt-6">
+        {/* Carte principale de saisie et liste — Poche de pull brodée */}
+        <div className="patch-stitched-dark mt-5 overflow-hidden rounded-card border-2 border-pine bg-surface/95 shadow-card-sand sm:mt-6">
           <div
             aria-hidden="true"
-            className="bg-knit-ribbon h-2.5 w-full border-b-2 border-pine"
+            className="bg-knit-ribbon h-3.5 w-full border-b-2 border-pine"
           />
           <div className="p-5 sm:p-6">
             <form onSubmit={handleSubmit} noValidate>
@@ -245,8 +245,8 @@ export default function Participants({
             </AnimatePresence>
           </form>
 
-          {/* Séparateur */}
-          <div className="my-5 h-px w-full bg-sand" aria-hidden="true" />
+          {/* Séparateur cousu */}
+          <div className="my-5 border-t-2 border-dashed border-sand" aria-hidden="true" />
 
           {/* Liste des participants ou état vide */}
           <AnimatePresence mode="wait" initial={false}>
@@ -297,10 +297,15 @@ export default function Participants({
                         duration: 0.24,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="flex items-center justify-between gap-3 rounded-2xl border-2 border-sand bg-cream py-2 pl-3 pr-2"
+                      className="patch-stitched-dark-sm flex items-center justify-between gap-3 rounded-2xl border-2 border-pine bg-cream py-2 pl-3 pr-2 shadow-tag-sand"
                     >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span className="font-display-wonk grid size-8 shrink-0 place-items-center rounded-xl bg-pine tabular-nums text-xs font-bold text-gold">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        {/* Œillet d'étiquette de col */}
+                        <span
+                          aria-hidden="true"
+                          className="size-2 shrink-0 rounded-full border border-pine bg-surface"
+                        />
+                        <span className="font-display-wonk grid size-8 shrink-0 place-items-center rounded-xl border border-pine bg-pine tabular-nums text-xs font-bold text-gold">
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         <span className="truncate text-base font-bold text-pine">
@@ -338,22 +343,35 @@ export default function Participants({
           </div>
         </div>
 
-        {/* Barre d'action inférieure */}
-        <div className="mt-5 flex flex-col gap-4 rounded-2xl border-2 border-pine bg-pine px-5 py-4 shadow-card-sand sm:flex-row sm:items-center sm:justify-between sm:pl-6 sm:pr-4">
-          <p aria-live="polite" className="text-sm text-surface">
-            {canStart ? (
-              <>
-                <span className="font-bold text-gold">{count}</span>{' '}
-                pulls moches prêts pour le tirage !
-              </>
-            ) : (
-              <>
-                Encore{' '}
-                <span className="font-bold text-gold">{remaining}</span>{' '}
-                proche{remaining > 1 ? 's' : ''} minimum
-              </>
-            )}
-          </p>
+        {/* Barre d'action inférieure — Écusson lancement */}
+        <div className="patch-stitched mt-5 flex flex-col gap-4 rounded-2xl border-2 border-pine bg-pine px-5 py-4 shadow-card-sand sm:flex-row sm:items-center sm:justify-between sm:pl-6 sm:pr-4">
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Jauge 3 mailles minimum */}
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              {[0, 1, 2].map((slot) => (
+                <span
+                  key={slot}
+                  className={`size-3 rounded-full border border-surface/40 transition-colors ${
+                    count > slot ? 'bg-gold bulb-glow-gold' : 'bg-pine-light'
+                  }`}
+                />
+              ))}
+            </div>
+            <p aria-live="polite" className="text-sm text-surface">
+              {canStart ? (
+                <>
+                  <span className="font-bold text-gold">{count}</span>{' '}
+                  pulls moches prêts pour le tirage !
+                </>
+              ) : (
+                <>
+                  Encore{' '}
+                  <span className="font-bold text-gold">{remaining}</span>{' '}
+                  proche{remaining > 1 ? 's' : ''} minimum
+                </>
+              )}
+            </p>
+          </div>
 
           <motion.button
             type="button"

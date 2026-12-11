@@ -121,8 +121,8 @@ export default function DrawReveal({
                   </p>
                 </div>
 
-                <div className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border-2 border-pine bg-surface px-4 py-2 text-sm font-bold text-pine shadow-card-soft sm:self-end">
-                  <span className="size-2.5 rounded-full bg-cranberry" />
+                <div className="patch-stitched-dark-sm inline-flex shrink-0 items-center gap-2.5 self-start rounded-xl border-2 border-pine bg-gold px-4 py-2 text-sm font-bold text-pine shadow-tag-sand sm:self-end">
+                  <span className="size-2.5 rounded-full border border-pine bg-cranberry" />
                   <span>
                     {revealedCount} / {totalCount} révélations
                   </span>
@@ -134,7 +134,7 @@ export default function DrawReveal({
                 <motion.div
                   initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="mt-6 rounded-card border-2 border-pine bg-gold-tint p-5 text-pine shadow-card-sand"
+                  className="patch-stitched-dark mt-6 overflow-hidden rounded-card border-2 border-pine bg-gold-tint p-5 text-pine shadow-card-sand"
                 >
                   <p className="font-display-wonk text-xl font-bold">
                     Champagne (ou chocolat chaud), mission accomplie !
@@ -167,8 +167,8 @@ export default function DrawReveal({
                       onClick={() => setSelectedGiver(pair.giver)}
                       className={
                         isRevealed
-                          ? 'group flex min-h-24 cursor-pointer flex-col justify-between rounded-card border-2 border-pine/30 bg-cream-deep p-5 text-left transition-colors hover:border-pine hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream'
-                          : 'group flex min-h-24 cursor-pointer flex-col justify-between rounded-card border-2 border-pine bg-surface p-5 text-left shadow-card-sand transition-colors hover:border-cranberry focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream'
+                          ? 'patch-stitched-dark-sm group flex min-h-24 cursor-pointer flex-col justify-between rounded-card border-2 border-pine/40 bg-cream-deep p-5 text-left transition-colors hover:border-pine hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream'
+                          : 'patch-stitched-dark group flex min-h-24 cursor-pointer flex-col justify-between rounded-card border-2 border-pine bg-surface p-5 text-left shadow-card-sand transition-colors hover:border-cranberry focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream'
                       }
                     >
                       <div className="flex items-start justify-between gap-2">

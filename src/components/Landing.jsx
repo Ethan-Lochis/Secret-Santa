@@ -147,12 +147,16 @@ export default function Landing({ onStart }) {
           animate="visible"
           className="flex max-w-3xl flex-col items-start"
         >
-          {/* Badge kitsch assumé */}
+          {/* Étiquette tissée kitsch assumée */}
           <motion.span
             variants={heroItemVariants}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border-2 border-dashed border-pine bg-gold-tint px-4 py-1.5 text-xs font-bold uppercase tracking-eyebrow text-pine"
+            className="patch-stitched-dark-sm mb-5 inline-flex items-center gap-2.5 rounded-xl border-2 border-pine bg-gold px-4 py-2 text-xs font-bold uppercase tracking-eyebrow text-pine shadow-tag-sand"
           >
-            <span>Version Pull Moche &amp; Famille</span>
+            <span
+              aria-hidden="true"
+              className="size-2 rounded-full border border-pine bg-cream"
+            />
+            <span>Édition Pull Moche 200 %</span>
           </motion.span>
 
           {/* Titre principal */}
@@ -228,15 +232,19 @@ export default function Landing({ onStart }) {
               className="absolute -left-4 -top-4 z-0 size-16 rounded-full bg-gold sm:-left-5 sm:-top-5 sm:size-20"
             />
 
-            {/* Carte principale vert sapin façon pull tricoté */}
-            <div className="relative z-10 overflow-hidden rounded-card border-2 border-pine bg-pine shadow-card-sand sm:rounded-card-lg sm:shadow-card-sand-lg">
+            {/* Carte principale vert sapin façon écusson brodé sur pull tricoté */}
+            <div className="patch-stitched relative z-10 overflow-hidden rounded-card border-2 border-pine bg-pine shadow-card-sand sm:rounded-card-lg sm:shadow-card-sand-lg">
               <div
                 aria-hidden="true"
-                className="bg-knit-band h-3 w-full border-b-2 border-surface/20"
+                className="bg-knit-band h-4 w-full border-b-2 border-surface/25"
               />
               <div className="p-7 sm:p-9">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-eyebrow-wide text-gold">
+                  <span className="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-pine-light px-3 py-1 text-xs font-bold uppercase tracking-eyebrow-wide text-gold">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rounded-full bg-gold"
+                    />
                     Recette du pull moche
                   </span>
                   <img
@@ -249,16 +257,16 @@ export default function Landing({ onStart }) {
                   />
                 </div>
 
-                <ol className="mt-7 flex flex-col gap-6 sm:mt-9 sm:gap-7">
+                <ol className="mt-7 flex flex-col gap-5 sm:mt-8 sm:gap-6">
                   {GUIDE_STEPS.map((step, index) => (
                     <li
                       key={step.number}
-                      className={`guide-step-row flex items-center gap-5 ${index < GUIDE_STEPS.length - 1
-                          ? 'border-b border-dashed border-surface/25 pb-6'
+                      className={`guide-step-row flex items-center gap-4 ${index < GUIDE_STEPS.length - 1
+                          ? 'border-b-2 border-dashed border-surface/25 pb-5'
                           : ''
                         }`}
                     >
-                      <span className="font-display-wonk tabular-nums text-2xl font-bold leading-none text-gold sm:text-3xl">
+                      <span className="font-display-wonk patch-stitched-dark-sm grid size-11 shrink-0 place-items-center rounded-xl border-2 border-pine bg-gold tabular-nums text-lg font-bold leading-none text-pine shadow-gold-pill sm:size-12 sm:text-xl">
                         {step.number}
                       </span>
                       <span className="font-display-wonk text-lg font-semibold leading-snug text-surface sm:text-xl">
@@ -270,7 +278,7 @@ export default function Landing({ onStart }) {
               </div>
               <div
                 aria-hidden="true"
-                className="bg-knit-band h-3 w-full border-t-2 border-surface/20"
+                className="bg-knit-band h-4 w-full border-t-2 border-surface/25"
               />
             </div>
 
@@ -278,7 +286,7 @@ export default function Landing({ onStart }) {
             <div
               ref={cardBadgeRef}
               aria-hidden="true"
-              className="absolute -bottom-5 -right-3 z-20 grid size-20 -rotate-6 place-items-center rounded-badge border-2 border-pine bg-gold drop-shadow-badge sm:-bottom-6 sm:-right-4 sm:size-24 sm:rounded-badge-lg"
+              className="patch-stitched-dark-sm absolute -bottom-5 -right-3 z-20 grid size-20 -rotate-6 place-items-center rounded-badge border-2 border-pine bg-gold drop-shadow-badge sm:-bottom-6 sm:-right-4 sm:size-24 sm:rounded-badge-lg"
             >
               <img
                 src={cardBadgeIcon}

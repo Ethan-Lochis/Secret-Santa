@@ -89,8 +89,13 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-lg rounded-card-lg border-2 border-pine bg-surface p-6 shadow-card-sand-lg sm:p-8"
+            className="patch-stitched-dark w-full max-w-lg overflow-hidden rounded-card-lg border-2 border-pine bg-surface shadow-card-sand-lg"
           >
+            <div
+              aria-hidden="true"
+              className="bg-knit-ribbon h-3 w-full border-b-2 border-pine"
+            />
+            <div className="p-6 sm:p-8">
             {!confirmed ? (
               <div className="text-center">
                 <div className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl border-2 border-pine bg-gold-tint text-cranberry">
@@ -207,6 +212,7 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
                 </button>
               </div>
             )}
+            </div>
           </motion.div>
         </motion.div>
       )}

@@ -24,8 +24,15 @@
   --color-backdrop: rgba(15, 76, 58, 0.6);
   --color-soft-shadow: rgba(15, 76, 58, 0.09);
   --color-snow-flake: rgba(214, 40, 40, 0.16);
-  --color-knit-stitch: rgba(15, 76, 58, 0.045);
+  --color-knit-stitch: rgba(15, 76, 58, 0.055);
   --color-scrollbar-hover: rgba(15, 76, 58, 0.35);
+  --color-stitch-light: rgba(253, 246, 231, 0.5);
+  --color-stitch-dark: rgba(15, 76, 58, 0.32);
+  --color-cranberry-tint: rgba(214, 40, 40, 0.12);
+  --color-bulb-glow-cranberry: rgba(214, 40, 40, 0.65);
+  --color-bulb-glow-gold: rgba(244, 180, 26, 0.75);
+  --color-bulb-glow-holly: rgba(25, 135, 84, 0.65);
+  --color-bulb-glow-cream: rgba(253, 246, 231, 0.85);
 
   /* Typographie chaleureuse & kitsch */
   --font-display: "Fredoka", system-ui, -apple-system, sans-serif;
@@ -125,6 +132,61 @@
   box-shadow: 0 4px 0 0 var(--color-pine);
 }
 
+@utility shadow-patch-pine {
+  box-shadow: 6px 7px 0 0 var(--color-pine);
+}
+
+@utility shadow-tag-sand {
+  box-shadow: 4px 5px 0 0 var(--color-sand);
+}
+
+@utility patch-stitched {
+  outline: 2px dashed var(--color-stitch-light);
+  outline-offset: -8px;
+}
+
+@utility patch-stitched-sm {
+  outline: 2px dashed var(--color-stitch-light);
+  outline-offset: -5px;
+}
+
+@utility patch-stitched-dark {
+  outline: 2px dashed var(--color-stitch-dark);
+  outline-offset: -7px;
+}
+
+@utility patch-stitched-dark-sm {
+  outline: 1.5px dashed var(--color-stitch-dark);
+  outline-offset: -4px;
+}
+
+@utility bg-knit-collar {
+  background-color: var(--color-pine);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-pine) 0px,
+    var(--color-pine) 4px,
+    var(--color-pine-light) 4px,
+    var(--color-pine-light) 8px
+  );
+}
+
+@utility bulb-glow-cranberry {
+  filter: drop-shadow(0 0 8px var(--color-bulb-glow-cranberry));
+}
+
+@utility bulb-glow-gold {
+  filter: drop-shadow(0 0 8px var(--color-bulb-glow-gold));
+}
+
+@utility bulb-glow-holly {
+  filter: drop-shadow(0 0 8px var(--color-bulb-glow-holly));
+}
+
+@utility bulb-glow-cream {
+  filter: drop-shadow(0 0 8px var(--color-bulb-glow-cream));
+}
+
 @utility shadow-cta {
   box-shadow: 0 7px 0 0 var(--color-cranberry-dark);
 }
@@ -159,6 +221,15 @@
 
 @utility origin-top-flap {
   transform-origin: top center;
+}
+
+@utility backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@utility rotate-x-180 {
+  transform: rotateX(180deg);
 }
 
 @utility clip-envelope-flap {
