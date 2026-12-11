@@ -7,7 +7,7 @@ import DrawReveal from './components/DrawReveal'
 import { generateSecretSantaDraw } from './logic/draw'
 import { loadSession, saveSession } from './logic/storage'
 
-const SNOWFLAKES = Array.from({ length: 18 }, (_, i) => i)
+const SPARKS = Array.from({ length: 18 }, (_, i) => i)
 
 export default function App() {
   const [initialSession] = useState(() => loadSession())
@@ -29,8 +29,8 @@ export default function App() {
     })
   }, [screen, participants, pairs, revealedGivers])
 
-  const snowMaskStyle = {
-    '--snow-svg': `url("${import.meta.env.BASE_URL}snow-svgrepo-com.svg")`,
+  const sparkMaskStyle = {
+    '--spark-svg': `url("${import.meta.env.BASE_URL}lightning-bolt.svg")`,
   }
 
   function handleAddParticipant(name) {
@@ -66,16 +66,16 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="bg-knit-texture relative flex min-h-svh flex-col overflow-x-clip text-pine">
-        {/* Bande tricotée Fair Isle en haut de l'écran (façon col de pull moche) */}
+      <div className="bg-route66-texture relative flex min-h-svh flex-col overflow-x-clip text-asphalt">
+        {/* Bande à damier de drapeau de course en haut de l'écran */}
         <div
           aria-hidden="true"
-          className="bg-knit-band relative z-20 h-2.5 w-full shrink-0 border-b-2 border-pine"
+          className="bg-checkered-band relative z-20 h-3 w-full shrink-0 border-b-2 border-asphalt"
         />
 
-        <div className="snow-bg" style={snowMaskStyle} aria-hidden="true">
-          {SNOWFLAKES.map((id) => (
-            <span key={id} className="snowflake" />
+        <div className="spark-bg" style={sparkMaskStyle} aria-hidden="true">
+          {SPARKS.map((id) => (
+            <span key={id} className="spark-bolt" />
           ))}
         </div>
         <Header
@@ -138,10 +138,10 @@ export default function App() {
           </AnimatePresence>
         </main>
 
-        {/* Bande tricotée Fair Isle en bas de l'écran */}
+        {/* Bande à damier de drapeau de course en bas de l'écran */}
         <div
           aria-hidden="true"
-          className="bg-knit-band relative z-20 h-2.5 w-full shrink-0 border-t-2 border-pine"
+          className="bg-checkered-band relative z-20 h-3 w-full shrink-0 border-t-2 border-asphalt"
         />
       </div>
     </MotionConfig>

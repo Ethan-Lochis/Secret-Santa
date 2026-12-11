@@ -8,18 +8,10 @@ import {
   validateParticipantName,
 } from '../logic/participants'
 
-import decoTopLeft from '../assets/figma/b903d.svg'
-import decoBottomRight from '../assets/figma/9872b.svg'
-import backArrowIcon from '../assets/figma/64f80.svg'
-import usersIcon from '../assets/figma/6f179.svg'
-import plusIcon from '../assets/figma/96d18.svg'
-import emptyGiftIcon from '../assets/figma/ab9f7.svg'
-import drawArrowIcon from '../assets/figma/c3b9d.svg'
-
 /**
- * Écran 2 — Saisie des participants (Pass & Play).
+ * Écran 2 — Saisie des participants (Grille de départ Flash McQueen).
  * Permet d'ajouter/supprimer des prénoms avec validation (non vide, sans doublon)
- * et bloque le tirage tant qu'il y a moins de 3 participants.
+ * et bloque le tirage tant qu'il y a moins de 3 pilotes.
  */
 export default function Participants({
   participants,
@@ -46,7 +38,7 @@ export default function Participants({
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.to(decoLeftRef.current, {
         y: -12,
-        rotation: 48,
+        rotation: 24,
         duration: 4.2,
         repeat: -1,
         yoyo: true,
@@ -55,7 +47,7 @@ export default function Participants({
 
       gsap.to(decoRightRef.current, {
         y: 14,
-        rotation: -36,
+        rotation: -18,
         duration: 4.8,
         repeat: -1,
         yoyo: true,
@@ -90,28 +82,36 @@ export default function Participants({
     }
   }
 
-  const countLabel = `${count} pull${count > 1 ? 's' : ''} moche${count > 1 ? 's' : ''}`
+  const countLabel = `${count} pilote${count > 1 ? 's' : ''} engagé${count > 1 ? 's' : ''}`
 
   return (
     <section
       className="relative flex flex-1 flex-col overflow-clip"
       aria-labelledby="participants-title"
     >
-      {/* Décors hivernaux d'arrière-plan */}
+      {/* Décors racing d'arrière-plan */}
       <div
         ref={decoLeftRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -left-16 top-14 size-44 rotate-45 opacity-90 sm:-left-12 sm:top-14 sm:size-48"
+        className="pointer-events-none absolute -left-12 top-14 size-36 rotate-12 opacity-15 sm:-left-8 sm:top-14 sm:size-44"
       >
-        <img src={decoTopLeft} alt="" className="size-full object-contain" />
+        <svg viewBox="0 0 120 120" fill="none" className="size-full text-mcqueen">
+          <path
+            d="M72 8L22 66h34l-10 46 52-60H64l8-44z"
+            fill="currentColor"
+          />
+        </svg>
       </div>
 
       <div
         ref={decoRightRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-14 -right-14 size-48 -rotate-45 opacity-90 sm:-bottom-10 sm:right-2 sm:size-56"
+        className="pointer-events-none absolute -bottom-10 -right-10 size-40 -rotate-12 opacity-15 sm:-bottom-8 sm:right-2 sm:size-48"
       >
-        <img src={decoBottomRight} alt="" className="size-full object-contain" />
+        <svg viewBox="0 0 120 120" fill="none" className="size-full text-asphalt">
+          <circle cx="60" cy="60" r="46" stroke="currentColor" strokeWidth="12" />
+          <circle cx="60" cy="60" r="18" stroke="currentColor" strokeWidth="8" />
+        </svg>
       </div>
 
       {/* Conteneur principal centré */}
@@ -121,16 +121,21 @@ export default function Participants({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-1 py-2 text-sm font-bold text-pine/70 transition-colors hover:text-pine focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-1 py-2 text-sm font-bold text-asphalt/70 transition-colors hover:text-asphalt focus:outline-none focus-visible:ring-2 focus-visible:ring-mcqueen focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
           >
-            <img
-              src={backArrowIcon}
-              alt=""
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               aria-hidden="true"
-              width={17}
-              height={17}
               className="size-4.5 shrink-0"
-            />
+            >
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
             <span>Retour</span>
           </button>
         </div>
@@ -138,48 +143,55 @@ export default function Participants({
         {/* En-tête de page + compteur */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-              Étape 1 sur 2 · Le casting
+            <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-mcqueen">
+              Étape 1 sur 2 &middot; La grille de départ
             </p>
             <h1
               id="participants-title"
-              className="font-display-wonk mt-2 text-4xl font-bold leading-none tracking-hero text-pine sm:text-5xl md:text-6xl"
+              className="font-display-racing mt-2 text-4xl leading-none tracking-hero text-asphalt sm:text-5xl md:text-6xl"
             >
-              La tribu en pull moche
+              Les pilotes en piste
             </h1>
           </div>
 
           <div
             aria-live="polite"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-sand bg-surface/65 px-4 py-2"
+            className="inline-flex w-fit items-center gap-2 rounded-full border-2 border-sand bg-surface/80 px-4 py-2"
           >
-            <img
-              src={usersIcon}
-              alt=""
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               aria-hidden="true"
-              width={17}
-              height={17}
-              className="size-4.5 shrink-0"
-            />
-            <span className="tabular-nums text-sm font-bold text-pine">
+              className="size-4.5 shrink-0 text-mcqueen"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span className="tabular-nums text-sm font-bold text-asphalt">
               {countLabel}
             </span>
           </div>
         </div>
 
         {/* Carte principale de saisie et liste */}
-        <div className="mt-5 overflow-hidden rounded-card border-2 border-pine bg-surface/95 shadow-card-sand sm:mt-6">
+        <div className="mt-5 overflow-hidden rounded-card border-2 border-asphalt bg-surface/95 shadow-card-sand sm:mt-6">
           <div
             aria-hidden="true"
-            className="bg-knit-ribbon h-2.5 w-full border-b-2 border-pine"
+            className="bg-racing-ribbon h-2.5 w-full border-b-2 border-asphalt"
           />
           <div className="p-5 sm:p-6">
             <form onSubmit={handleSubmit} noValidate>
               <label
                 htmlFor="participant-name"
-                className="block text-sm font-bold text-pine"
+                className="block text-sm font-bold text-asphalt"
               >
-                Ajouter un lutin (ou un tonton)
+                Ajouter un pilote (ou un mécano)
               </label>
 
               <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-stretch">
@@ -193,164 +205,173 @@ export default function Participants({
                   enterKeyHint="done"
                   value={nameInput}
                   onChange={handleInputChange}
-                  placeholder="Ex. Tata Monique, Kévin…"
+                  placeholder="Ex. Flash, Martin, Sally…"
                   autoComplete="off"
-                aria-invalid={Boolean(error)}
-                aria-describedby={error ? 'participant-error' : undefined}
-                animate={
-                  shakeKey > 0 ? { x: [0, -6, 6, -4, 4, 0] } : undefined
-                }
-                transition={{ duration: 0.3, ease: 'easeOut' }}
-                className={`min-h-14 flex-1 rounded-2xl border-2 bg-cream px-5 text-base font-semibold text-pine placeholder:text-pine/55 transition-colors focus:outline-none focus:ring-2 ${
-                  error
-                    ? 'border-cranberry focus:border-cranberry focus:ring-cranberry/15'
-                    : 'border-sand focus:border-pine focus:ring-pine/15'
-                }`}
-              />
-
-              <motion.button
-                type="submit"
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-                className="inline-flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-pine px-6 text-base font-bold text-surface transition-colors hover:bg-pine-light focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-              >
-                <img
-                  src={plusIcon}
-                  alt=""
-                  aria-hidden="true"
-                  width={19}
-                  height={19}
-                  className="size-4.5 shrink-0"
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={error ? 'participant-error' : undefined}
+                  animate={
+                    shakeKey > 0 ? { x: [0, -6, 6, -4, 4, 0] } : undefined
+                  }
+                  transition={{ duration: 0.3, ease: 'easeOut' }}
+                  className={`min-h-14 flex-1 rounded-2xl border-2 bg-cream px-5 text-base font-semibold text-asphalt placeholder:text-asphalt/50 transition-colors focus:outline-none focus:ring-2 ${
+                    error
+                      ? 'border-mcqueen focus:border-mcqueen focus:ring-mcqueen/15'
+                      : 'border-sand focus:border-asphalt focus:ring-asphalt/15'
+                  }`}
                 />
-                <span>Ajouter</span>
-              </motion.button>
-            </div>
 
-            <AnimatePresence mode="wait">
-              {error && (
-                <motion.p
-                  key={error}
-                  id="participant-error"
-                  role="alert"
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.2 }}
-                  className="mt-2.5 text-sm font-semibold text-cranberry"
+                <motion.button
+                  type="submit"
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+                  className="inline-flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-asphalt bg-asphalt px-6 text-base font-bold text-surface transition-colors hover:bg-asphalt-light focus:outline-none focus-visible:ring-2 focus-visible:ring-mcqueen focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
-                  {error}
-                </motion.p>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="size-4.5 shrink-0 text-bolt"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                  <span>Ajouter</span>
+                </motion.button>
+              </div>
+
+              <AnimatePresence mode="wait">
+                {error && (
+                  <motion.p
+                    key={error}
+                    id="participant-error"
+                    role="alert"
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2 }}
+                    className="mt-2.5 text-sm font-semibold text-mcqueen"
+                  >
+                    {error}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </form>
+
+            {/* Séparateur */}
+            <div className="my-5 h-px w-full bg-sand" aria-hidden="true" />
+
+            {/* Liste des participants ou état vide */}
+            <AnimatePresence mode="wait" initial={false}>
+              {count === 0 ? (
+                <motion.div
+                  key="empty-state"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex min-h-36 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-sand p-5 text-center"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="size-9 shrink-0 text-mcqueen"
+                  >
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                    <line x1="4" x2="4" y1="22" y2="15" />
+                  </svg>
+                  <p className="font-display-racing mt-3 text-xl text-asphalt">
+                    La grille est encore vide
+                  </p>
+                  <p className="mt-1 text-sm text-asphalt/70">
+                    Ajoutez au moins 3 pilotes pour lancer le Grand Prix des cadeaux.
+                  </p>
+                </motion.div>
+              ) : (
+                <motion.ul
+                  key="participants-list"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+                  aria-label="Liste des pilotes"
+                >
+                  <AnimatePresence initial={false}>
+                    {participants.map((participant, index) => (
+                      <motion.li
+                        key={participant}
+                        layout
+                        initial={{ opacity: 0, scale: 0.92, y: 10 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.88, y: -8 }}
+                        transition={{
+                          duration: 0.24,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="flex items-center justify-between gap-3 rounded-2xl border-2 border-sand bg-cream py-2 pl-3 pr-2"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="font-display-racing grid size-8 shrink-0 place-items-center rounded-xl bg-asphalt tabular-nums text-xs text-bolt">
+                            #{String(index + 1).padStart(2, '0')}
+                          </span>
+                          <span className="truncate text-base font-bold text-asphalt">
+                            {participant}
+                          </span>
+                        </div>
+
+                        <motion.button
+                          type="button"
+                          onClick={() => onRemoveParticipant(participant)}
+                          whileHover={{ scale: 1.06 }}
+                          whileTap={{ scale: 0.94 }}
+                          aria-label={`Supprimer ${participant}`}
+                          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-asphalt/60 transition-colors hover:bg-mcqueen/10 hover:text-mcqueen focus:outline-none focus-visible:ring-2 focus-visible:ring-mcqueen"
+                        >
+                          <svg
+                            viewBox="0 0 20 20"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                            className="size-4.5"
+                          >
+                            <path d="M5 5l10 10M15 5L5 15" />
+                          </svg>
+                        </motion.button>
+                      </motion.li>
+                    ))}
+                  </AnimatePresence>
+                </motion.ul>
               )}
             </AnimatePresence>
-          </form>
-
-          {/* Séparateur */}
-          <div className="my-5 h-px w-full bg-sand" aria-hidden="true" />
-
-          {/* Liste des participants ou état vide */}
-          <AnimatePresence mode="wait" initial={false}>
-            {count === 0 ? (
-              <motion.div
-                key="empty-state"
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="flex min-h-36 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-sand p-5 text-center"
-              >
-                <img
-                  src={emptyGiftIcon}
-                  alt=""
-                  aria-hidden="true"
-                  width={35}
-                  height={35}
-                  className="size-9 shrink-0"
-                />
-                <p className="font-display-wonk mt-3 text-xl font-bold text-pine">
-                  Le salon est encore vide
-                </p>
-                <p className="mt-1 text-sm text-pine/70">
-                  Ajoutez au moins 3 proches (même celui qui offre toujours des
-                  chaussettes).
-                </p>
-              </motion.div>
-            ) : (
-              <motion.ul
-                key="participants-list"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="grid grid-cols-1 gap-3 sm:grid-cols-2"
-                aria-label="Liste des participants"
-              >
-                <AnimatePresence initial={false}>
-                  {participants.map((participant, index) => (
-                    <motion.li
-                      key={participant}
-                      layout
-                      initial={{ opacity: 0, scale: 0.92, y: 10 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.88, y: -8 }}
-                      transition={{
-                        duration: 0.24,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="flex items-center justify-between gap-3 rounded-2xl border-2 border-sand bg-cream py-2 pl-3 pr-2"
-                    >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span className="font-display-wonk grid size-8 shrink-0 place-items-center rounded-xl bg-pine tabular-nums text-xs font-bold text-gold">
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
-                        <span className="truncate text-base font-bold text-pine">
-                          {participant}
-                        </span>
-                      </div>
-
-                      <motion.button
-                        type="button"
-                        onClick={() => onRemoveParticipant(participant)}
-                        whileHover={{ scale: 1.06 }}
-                        whileTap={{ scale: 0.94 }}
-                        aria-label={`Supprimer ${participant}`}
-                        className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-pine/60 transition-colors hover:bg-cranberry/10 hover:text-cranberry focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry"
-                      >
-                        <svg
-                          viewBox="0 0 20 20"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                          className="size-4.5"
-                        >
-                          <path d="M5 5l10 10M15 5L5 15" />
-                        </svg>
-                      </motion.button>
-                    </motion.li>
-                  ))}
-                </AnimatePresence>
-              </motion.ul>
-            )}
-          </AnimatePresence>
           </div>
         </div>
 
         {/* Barre d'action inférieure */}
-        <div className="mt-5 flex flex-col gap-4 rounded-2xl border-2 border-pine bg-pine px-5 py-4 shadow-card-sand sm:flex-row sm:items-center sm:justify-between sm:pl-6 sm:pr-4">
+        <div className="mt-5 flex flex-col gap-4 rounded-2xl border-2 border-asphalt bg-asphalt px-5 py-4 shadow-card-sand sm:flex-row sm:items-center sm:justify-between sm:pl-6 sm:pr-4">
           <p aria-live="polite" className="text-sm text-surface">
             {canStart ? (
               <>
-                <span className="font-bold text-gold">{count}</span>{' '}
-                pulls moches prêts pour le tirage !
+                <span className="font-bold text-bolt">{count}</span>{' '}
+                pilotes prêts sur la grille !
               </>
             ) : (
               <>
                 Encore{' '}
-                <span className="font-bold text-gold">{remaining}</span>{' '}
-                proche{remaining > 1 ? 's' : ''} minimum
+                <span className="font-bold text-bolt">{remaining}</span>{' '}
+                pilote{remaining > 1 ? 's' : ''} minimum
               </>
             )}
           </p>
@@ -362,21 +383,21 @@ export default function Participants({
             whileHover={canStart ? { y: -1 } : undefined}
             whileTap={canStart ? { scale: 0.98 } : undefined}
             transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-            className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-base font-bold text-pine transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-surface focus-visible:ring-offset-2 focus-visible:ring-offset-pine ${
+            className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-bolt px-5 text-base font-bold text-asphalt transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-surface focus-visible:ring-offset-2 focus-visible:ring-offset-asphalt ${
               canStart
                 ? 'cursor-pointer opacity-100 hover:brightness-105'
                 : 'cursor-not-allowed opacity-35'
             }`}
           >
-            <span>Secouer la hotte</span>
-            <img
-              src={drawArrowIcon}
-              alt=""
+            <span>Lancer le tirage</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
               aria-hidden="true"
-              width={18}
-              height={18}
-              className="size-4.5 shrink-0"
-            />
+              className="size-4.5 shrink-0 text-mcqueen"
+            >
+              <path d="M13.5 2L4.5 13.5h6.5L9.5 22l10-12h-6.5L13.5 2z" />
+            </svg>
           </motion.button>
         </div>
       </div>

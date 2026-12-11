@@ -1,9 +1,8 @@
 import { motion } from 'motion/react'
-import zeroSpoilerIcon from '../assets/figma/46a9a.svg'
 
 /**
- * En-tête commun de l'application Pull Moche Club (Secret Santa).
- * Affiche le logo tricoté et, hors accueil, le badge « 100 % Anti-spoiler ».
+ * En-tête commun de l'application Secret Santa — Édition Flash McQueen #95.
+ * Affiche le badge #95 et, hors accueil, l'indicateur « 100 % Anti-spoiler ».
  */
 export default function Header({ onLogoClick, showZeroSpoiler = false }) {
   return (
@@ -16,33 +15,51 @@ export default function Header({ onLogoClick, showZeroSpoiler = false }) {
       <button
         type="button"
         onClick={onLogoClick}
-        className="group flex min-h-11 cursor-pointer items-center gap-3 rounded-xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+        className="group flex min-h-11 cursor-pointer items-center gap-3 rounded-xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-mcqueen focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
       >
         <motion.span
           whileHover={{ rotate: -8, scale: 1.07 }}
           whileTap={{ scale: 0.95 }}
-          className="grid size-10 shrink-0 place-items-center rounded-xl border-2 border-pine bg-cranberry text-surface drop-shadow-brand"
+          className="grid size-10 shrink-0 place-items-center rounded-xl border-2 border-asphalt bg-mcqueen text-bolt drop-shadow-brand"
         >
-          {/* Icône pull moche de Noël */}
+          {/* Éclair Racing #95 */}
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+            className="size-5"
+          >
+            <path d="M13.5 2L4.5 13.5h6.5L9.5 22l10-12h-6.5L13.5 2z" />
+          </svg>
+        </motion.span>
+        <span className="flex items-baseline gap-2">
+          <span className="font-display-racing text-xl tracking-brand text-asphalt sm:text-2xl">
+            Secret Santa
+          </span>
+          <span className="font-display-racing rounded-md border border-asphalt bg-bolt px-1.5 py-0.5 text-xs text-asphalt">
+            #95
+          </span>
+        </span>
+      </button>
+
+      {showZeroSpoiler && (
+        <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-asphalt bg-surface px-3 py-1 text-xs font-bold uppercase tracking-eyebrow text-asphalt shadow-card-soft">
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="size-5"
+            className="size-3.5 text-mcqueen"
           >
-            <path d="M8 4l2 2h4l2-2 4 3-2 4-2-1v10H8V10l-2 1-2-4 4-3z" />
-            <path d="M8 13l2-1.5L12 13l2-1.5L16 13" />
-            <path d="M8 16.5h8" />
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
-        </motion.span>
-        <span className="font-display-wonk text-xl font-bold leading-7 tracking-brand text-pine">
-          Secret Santa
+          <span>Anti-Spoiler</span>
         </span>
-      </button>
+      )}
     </motion.header>
   )
 }

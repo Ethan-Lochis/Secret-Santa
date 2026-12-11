@@ -3,32 +3,32 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Palette Kitsch assumé — Pull Moche de Noël */
-  --color-cream: #fdf6e7;
-  --color-cream-deep: #f4e4c1;
-  --color-snow: #fdf6e7;
+  /* Palette Route 66 claire — Édition Flash McQueen #95 */
+  --color-cream: #fbf7ef;
+  --color-cream-deep: #f2e5cf;
+  --color-snow: #fbf7ef;
   --color-surface: #ffffff;
-  --color-pine: #0f4c3a;
-  --color-pine-light: #16654e;
-  --color-pine-tint: rgba(15, 76, 58, 0.09);
-  --color-holly: #198754;
-  --color-cranberry: #d62828;
-  --color-cranberry-hover: #e5383b;
-  --color-cranberry-dark: #9b1b1b;
-  --color-gold: #f4b41a;
-  --color-gold-dark: #c98a00;
-  --color-gold-tint: rgba(244, 180, 26, 0.24);
-  --color-sand: #d8c39e;
-  --color-ink: #0f4c3a;
-  --color-muted: rgba(15, 76, 58, 0.72);
-  --color-backdrop: rgba(15, 76, 58, 0.6);
-  --color-soft-shadow: rgba(15, 76, 58, 0.09);
-  --color-snow-flake: rgba(214, 40, 40, 0.16);
-  --color-knit-stitch: rgba(15, 76, 58, 0.045);
-  --color-scrollbar-hover: rgba(15, 76, 58, 0.35);
+  --color-asphalt: #1b1e26;
+  --color-asphalt-light: #2b303c;
+  --color-asphalt-tint: rgba(27, 30, 38, 0.08);
+  --color-pit-green: #16803c;
+  --color-mcqueen: #d91e18;
+  --color-mcqueen-hover: #ef2b24;
+  --color-mcqueen-dark: #94110d;
+  --color-bolt: #ffc800;
+  --color-bolt-dark: #c99200;
+  --color-bolt-tint: rgba(255, 200, 0, 0.25);
+  --color-sand: #d7c7ae;
+  --color-ink: #1b1e26;
+  --color-muted: rgba(27, 30, 38, 0.72);
+  --color-backdrop: rgba(27, 30, 38, 0.62);
+  --color-soft-shadow: rgba(27, 30, 38, 0.1);
+  --color-spark-tint: rgba(217, 30, 24, 0.14);
+  --color-track-line: rgba(27, 30, 38, 0.045);
+  --color-scrollbar-hover: rgba(27, 30, 38, 0.35);
 
-  /* Typographie chaleureuse & kitsch */
-  --font-display: "Fredoka", system-ui, -apple-system, sans-serif;
+  /* Typographie Racing Route 66 */
+  --font-display: "Racing Sans One", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 
   /* Tailles Hero */
@@ -42,7 +42,7 @@
   --tracking-eyebrow: 0.14em;
   --tracking-eyebrow-wide: 0.16em;
   --tracking-brand: -0.02em;
-  --tracking-hero: -0.025em;
+  --tracking-hero: -0.02em;
 
   /* Rayons de bordure */
   --radius-card: 1.75rem;
@@ -55,57 +55,57 @@
 }
 
 /* Utilitaires personnalisés basés sur les tokens */
-@utility font-display-wonk {
+@utility font-display-racing {
   font-family: var(--font-display);
 }
 
-/* Frise géométrique façon maille Fair Isle (pull moche de Noël) */
-@utility bg-knit-band {
-  background-color: var(--color-pine);
+/* Frise à damier façon drapeau de course */
+@utility bg-checkered-band {
+  background-color: var(--color-surface);
   background-image:
-    linear-gradient(135deg, var(--color-cranberry) 25%, transparent 25%),
-    linear-gradient(225deg, var(--color-cranberry) 25%, transparent 25%),
-    linear-gradient(45deg, var(--color-gold) 25%, transparent 25%),
-    linear-gradient(315deg, var(--color-gold) 25%, var(--color-pine) 25%);
-  background-position: 10px 0, 10px 0, 0 0, 0 0;
-  background-size: 20px 20px;
+    linear-gradient(45deg, var(--color-asphalt) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--color-asphalt) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--color-asphalt) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--color-asphalt) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
   background-repeat: repeat;
 }
 
-/* Frise tricotée claire pour cartes & enveloppe */
-@utility bg-knit-ribbon {
-  background-color: var(--color-cranberry);
+/* Frise racing rouge #95, jaune éclair et asphalte pour cartes & pass Pit-Stop */
+@utility bg-racing-ribbon {
+  background-color: var(--color-mcqueen);
   background-image:
     repeating-linear-gradient(
-      45deg,
-      var(--color-cranberry) 0px,
-      var(--color-cranberry) 8px,
-      var(--color-gold) 8px,
-      var(--color-gold) 12px,
-      var(--color-pine) 12px,
-      var(--color-pine) 20px,
-      var(--color-cream) 20px,
-      var(--color-cream) 24px
+      -55deg,
+      var(--color-mcqueen) 0px,
+      var(--color-mcqueen) 10px,
+      var(--color-bolt) 10px,
+      var(--color-bolt) 14px,
+      var(--color-asphalt) 14px,
+      var(--color-asphalt) 22px,
+      var(--color-cream) 22px,
+      var(--color-cream) 26px
     );
 }
 
-/* Trame maille de laine très subtile en arrière-plan */
-@utility bg-knit-texture {
+/* Trame Route 66 subtile en arrière-plan */
+@utility bg-route66-texture {
   background-color: var(--color-cream);
   background-image:
     repeating-linear-gradient(
-      60deg,
-      var(--color-knit-stitch) 0px,
-      var(--color-knit-stitch) 2px,
-      transparent 2px,
-      transparent 14px
+      90deg,
+      var(--color-track-line) 0px,
+      var(--color-track-line) 1px,
+      transparent 1px,
+      transparent 28px
     ),
     repeating-linear-gradient(
-      -60deg,
-      var(--color-knit-stitch) 0px,
-      var(--color-knit-stitch) 2px,
-      transparent 2px,
-      transparent 14px
+      0deg,
+      var(--color-track-line) 0px,
+      var(--color-track-line) 1px,
+      transparent 1px,
+      transparent 28px
     );
 }
 
@@ -121,24 +121,24 @@
   box-shadow: 0 12px 40px 0 var(--color-soft-shadow);
 }
 
-@utility shadow-gold-pill {
-  box-shadow: 0 4px 0 0 var(--color-pine);
+@utility shadow-bolt-pill {
+  box-shadow: 0 4px 0 0 var(--color-asphalt);
 }
 
 @utility shadow-cta {
-  box-shadow: 0 7px 0 0 var(--color-cranberry-dark);
+  box-shadow: 0 7px 0 0 var(--color-mcqueen-dark);
 }
 
 @utility shadow-cta-pressed {
-  box-shadow: 0 2px 0 0 var(--color-cranberry-dark);
+  box-shadow: 0 2px 0 0 var(--color-mcqueen-dark);
 }
 
 @utility drop-shadow-brand {
-  filter: drop-shadow(0 5px 0 var(--color-cranberry-dark));
+  filter: drop-shadow(0 5px 0 var(--color-mcqueen-dark));
 }
 
 @utility drop-shadow-badge {
-  filter: drop-shadow(6px 7px 0 var(--color-pine));
+  filter: drop-shadow(6px 7px 0 var(--color-asphalt));
 }
 
 @utility grid-cols-hero {
@@ -173,9 +173,9 @@
   html,
   body {
     background-color: var(--color-cream);
-    color: var(--color-pine);
+    color: var(--color-asphalt);
     font-family: var(--font-sans);
-    caret-color: var(--color-cranberry);
+    caret-color: var(--color-mcqueen);
     scrollbar-color: var(--color-sand) var(--color-cream);
     scrollbar-width: thin;
     -webkit-font-smoothing: antialiased;
@@ -183,8 +183,8 @@
   }
 
   ::selection {
-    background-color: var(--color-gold);
-    color: var(--color-pine);
+    background-color: var(--color-bolt);
+    color: var(--color-asphalt);
   }
 
   ::-webkit-scrollbar {
@@ -207,8 +207,8 @@
   }
 }
 
-/* Neige CSS-only en arrière-plan basée sur /public/snow-svgrepo-com.svg */
-.snow-bg {
+/* Éclairs CSS-only en arrière-plan basés sur /public/lightning-bolt.svg */
+.spark-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -216,12 +216,12 @@
   overflow: hidden;
 }
 
-.snowflake {
+.spark-bolt {
   position: absolute;
   top: -40px;
-  background-color: var(--color-snow-flake);
-  -webkit-mask-image: var(--snow-svg);
-  mask-image: var(--snow-svg);
+  background-color: var(--color-spark-tint);
+  -webkit-mask-image: var(--spark-svg);
+  mask-image: var(--spark-svg);
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -229,42 +229,42 @@
   -webkit-mask-position: center;
   mask-position: center;
   will-change: transform;
-  animation: snow-fall linear infinite;
+  animation: spark-streak linear infinite;
 }
 
-.snowflake:nth-child(1) { left: 4%; width: 18px; height: 18px; opacity: 0.55; animation-duration: 14s; animation-delay: -2s; }
-.snowflake:nth-child(2) { left: 10%; width: 24px; height: 24px; opacity: 0.75; animation-duration: 11s; animation-delay: -7s; }
-.snowflake:nth-child(3) { left: 17%; width: 14px; height: 14px; opacity: 0.45; animation-duration: 16s; animation-delay: -4s; }
-.snowflake:nth-child(4) { left: 24%; width: 22px; height: 22px; opacity: 0.65; animation-duration: 12s; animation-delay: -10s; }
-.snowflake:nth-child(5) { left: 31%; width: 16px; height: 16px; opacity: 0.5; animation-duration: 15s; animation-delay: -1s; }
-.snowflake:nth-child(6) { left: 38%; width: 26px; height: 26px; opacity: 0.7; animation-duration: 10s; animation-delay: -6s; }
-.snowflake:nth-child(7) { left: 45%; width: 15px; height: 15px; opacity: 0.45; animation-duration: 17s; animation-delay: -12s; }
-.snowflake:nth-child(8) { left: 52%; width: 20px; height: 20px; opacity: 0.6; animation-duration: 13s; animation-delay: -3s; }
-.snowflake:nth-child(9) { left: 59%; width: 24px; height: 24px; opacity: 0.75; animation-duration: 11.5s; animation-delay: -9s; }
-.snowflake:nth-child(10) { left: 66%; width: 14px; height: 14px; opacity: 0.45; animation-duration: 16.5s; animation-delay: -5s; }
-.snowflake:nth-child(11) { left: 73%; width: 22px; height: 22px; opacity: 0.65; animation-duration: 12.5s; animation-delay: -11s; }
-.snowflake:nth-child(12) { left: 80%; width: 18px; height: 18px; opacity: 0.55; animation-duration: 14.5s; animation-delay: -2.5s; }
-.snowflake:nth-child(13) { left: 87%; width: 25px; height: 25px; opacity: 0.7; animation-duration: 10.5s; animation-delay: -8s; }
-.snowflake:nth-child(14) { left: 94%; width: 16px; height: 16px; opacity: 0.5; animation-duration: 15.5s; animation-delay: -13s; }
-.snowflake:nth-child(15) { left: 14%; width: 20px; height: 20px; opacity: 0.6; animation-duration: 13.5s; animation-delay: -14s; }
-.snowflake:nth-child(16) { left: 49%; width: 26px; height: 26px; opacity: 0.65; animation-duration: 11s; animation-delay: -5.5s; }
-.snowflake:nth-child(17) { left: 77%; width: 15px; height: 15px; opacity: 0.45; animation-duration: 17.5s; animation-delay: -9.5s; }
-.snowflake:nth-child(18) { left: 90%; width: 21px; height: 21px; opacity: 0.6; animation-duration: 12s; animation-delay: -4.5s; }
+.spark-bolt:nth-child(1) { left: 4%; width: 18px; height: 18px; opacity: 0.55; animation-duration: 9s; animation-delay: -2s; }
+.spark-bolt:nth-child(2) { left: 10%; width: 24px; height: 24px; opacity: 0.7; animation-duration: 7.5s; animation-delay: -5s; }
+.spark-bolt:nth-child(3) { left: 17%; width: 14px; height: 14px; opacity: 0.45; animation-duration: 11s; animation-delay: -4s; }
+.spark-bolt:nth-child(4) { left: 24%; width: 22px; height: 22px; opacity: 0.65; animation-duration: 8.5s; animation-delay: -7s; }
+.spark-bolt:nth-child(5) { left: 31%; width: 16px; height: 16px; opacity: 0.5; animation-duration: 10s; animation-delay: -1s; }
+.spark-bolt:nth-child(6) { left: 38%; width: 26px; height: 26px; opacity: 0.7; animation-duration: 7s; animation-delay: -6s; }
+.spark-bolt:nth-child(7) { left: 45%; width: 15px; height: 15px; opacity: 0.45; animation-duration: 11.5s; animation-delay: -8s; }
+.spark-bolt:nth-child(8) { left: 52%; width: 20px; height: 20px; opacity: 0.6; animation-duration: 9.5s; animation-delay: -3s; }
+.spark-bolt:nth-child(9) { left: 59%; width: 24px; height: 24px; opacity: 0.7; animation-duration: 8s; animation-delay: -6s; }
+.spark-bolt:nth-child(10) { left: 66%; width: 14px; height: 14px; opacity: 0.45; animation-duration: 10.5s; animation-delay: -5s; }
+.spark-bolt:nth-child(11) { left: 73%; width: 22px; height: 22px; opacity: 0.65; animation-duration: 8.5s; animation-delay: -7s; }
+.spark-bolt:nth-child(12) { left: 80%; width: 18px; height: 18px; opacity: 0.55; animation-duration: 9.5s; animation-delay: -2.5s; }
+.spark-bolt:nth-child(13) { left: 87%; width: 25px; height: 25px; opacity: 0.7; animation-duration: 7.5s; animation-delay: -4.5s; }
+.spark-bolt:nth-child(14) { left: 94%; width: 16px; height: 16px; opacity: 0.5; animation-duration: 10s; animation-delay: -9s; }
+.spark-bolt:nth-child(15) { left: 14%; width: 20px; height: 20px; opacity: 0.6; animation-duration: 9s; animation-delay: -6.5s; }
+.spark-bolt:nth-child(16) { left: 49%; width: 26px; height: 26px; opacity: 0.65; animation-duration: 7.5s; animation-delay: -3.5s; }
+.spark-bolt:nth-child(17) { left: 77%; width: 15px; height: 15px; opacity: 0.45; animation-duration: 11s; animation-delay: -5.5s; }
+.spark-bolt:nth-child(18) { left: 90%; width: 21px; height: 21px; opacity: 0.6; animation-duration: 8.5s; animation-delay: -4s; }
 
-@keyframes snow-fall {
+@keyframes spark-streak {
   0% {
-    transform: translate3d(0, -40px, 0) rotate(0deg);
+    transform: translate3d(0, -40px, 0) rotate(-12deg);
   }
   50% {
-    transform: translate3d(20px, 52vh, 0) rotate(180deg);
+    transform: translate3d(18px, 52vh, 0) rotate(8deg);
   }
   100% {
-    transform: translate3d(-16px, calc(100vh + 60px), 0) rotate(360deg);
+    transform: translate3d(-12px, calc(100vh + 60px), 0) rotate(-12deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snowflake {
+  .spark-bolt {
     animation: none;
     display: none;
   }

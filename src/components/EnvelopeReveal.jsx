@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import gsap from 'gsap'
 
-const FAMILY_PUNCHLINES = [
-  'Promis, évite les chaussettes… ou assume-les à fond !',
-  'Chut ! Ne lâche rien, même sous la torture de la bûche.',
-  'Cadeau 100 % validé par le comité du pull moche.',
-  'Garde le secret jusqu’au déballage sous le sapin !',
+const RACING_PUNCHLINES = [
+  'Vitesse. Je suis la vitesse. Et un super cadeau\u00A0!',
+  'Chut\u00A0! Ne lâche rien avant le drapeau à damier.',
+  'Cadeau 100\u00A0% validé par l’écurie Rust-eze #95.',
+  'Garde le secret jusqu’au podium de Radiator Springs\u00A0!',
 ]
 
 function getPunchline(name) {
@@ -14,37 +14,42 @@ function getPunchline(name) {
   for (let i = 0; i < name.length; i += 1) {
     sum += name.charCodeAt(i)
   }
-  return FAMILY_PUNCHLINES[sum % FAMILY_PUNCHLINES.length]
+  return RACING_PUNCHLINES[sum % RACING_PUNCHLINES.length]
 }
 
 /**
- * Parcours de révélation individuel anti-spoiler (Pass & Play) :
- * 1. Demande à la personne de prendre le téléphone et de valider son identité.
- * 2. Fait apparaître un paquet/enveloppe kitsch tricoté qui s'ouvre pour révéler le destinataire.
- * 3. Permet de refermer/masquer le résultat avant de passer l'appareil au suivant.
+ * Parcours de révélation individuel anti-spoiler (Pass & Play Pit-Stop #95) :
+ * 1. Demande au pilote de prendre le téléphone et de valider son identité.
+ * 2. Déclenche les feux de départ du stand Pit-Stop #95 puis ouvre les portes coulissantes.
+ * 3. Révèle la cible secrète avec des éclairs GSAP avant de refermer pour le pilote suivant.
  */
 export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }) {
-  const [step, setStep] = useState('handoff') // 'handoff' | 'envelope'
-  const [envelopePhase, setEnvelopePhase] = useState('sealed') // 'sealed' | 'opening' | 'revealed'
+  const [step, setStep] = useState('handoff') // 'handoff' | 'pitstop'
+  const [pitPhase, setPitPhase] = useState('light-1') // 'light-1' | 'light-2' | 'go' | 'revealed'
 
   const sparklesRef = useRef(null)
 
   useEffect(() => {
-    if (step !== 'envelope') return undefined
+    if (step !== 'pitstop') return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return undefined
     }
 
-    const openTimer = window.setTimeout(() => {
-      setEnvelopePhase('opening')
-    }, 420)
+    const light2Timer = window.setTimeout(() => {
+      setPitPhase('light-2')
+    }, 320)
+
+    const goTimer = window.setTimeout(() => {
+      setPitPhase('go')
+    }, 660)
 
     const revealTimer = window.setTimeout(() => {
-      setEnvelopePhase('revealed')
-    }, 900)
+      setPitPhase('revealed')
+    }, 1050)
 
     return () => {
-      window.clearTimeout(openTimer)
+      window.clearTimeout(light2Timer)
+      window.clearTimeout(goTimer)
       window.clearTimeout(revealTimer)
     }
   }, [step])
@@ -53,18 +58,18 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
     const prefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches
-    setEnvelopePhase(prefersReduced ? 'revealed' : 'sealed')
-    setStep('envelope')
+    setPitPhase(prefersReduced ? 'revealed' : 'light-1')
+    setStep('pitstop')
   }
 
   useEffect(() => {
-    if (envelopePhase !== 'revealed' || !sparklesRef.current) return undefined
+    if (pitPhase !== 'revealed' || !sparklesRef.current) return undefined
 
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const stars = sparklesRef.current.querySelectorAll('[data-sparkle]')
+      const bolts = sparklesRef.current.querySelectorAll('[data-sparkle]')
       gsap.fromTo(
-        stars,
+        bolts,
         { scale: 0, opacity: 0, rotation: -30 },
         {
           scale: 1,
@@ -76,7 +81,7 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
         }
       )
 
-      gsap.to(stars, {
+      gsap.to(bolts, {
         y: -5,
         rotation: 12,
         duration: 1.8,
@@ -89,10 +94,13 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
     })
 
     return () => mm.revert()
-  }, [envelopePhase])
+  }, [pitPhase])
 
-  const isFlapOpen = envelopePhase === 'opening' || envelopePhase === 'revealed'
-  const isCardOut = envelopePhase === 'revealed'
+  const isLight1On = true
+  const isLight2On = pitPhase === 'light-2' || pitPhase === 'go' || pitPhase === 'revealed'
+  const isGreenOn = pitPhase === 'go' || pitPhase === 'revealed'
+  const isDoorsOpen = pitPhase === 'go' || pitPhase === 'revealed'
+  const isRevealed = pitPhase === 'revealed'
 
   return (
     <div className="mx-auto w-full max-w-xl">
@@ -104,9 +112,9 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -14, scale: 0.97 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-card-lg border-2 border-pine bg-surface p-6 text-center shadow-card-sand-lg sm:p-10"
+            className="rounded-card-lg border-2 border-asphalt bg-surface p-6 text-center shadow-card-sand-lg sm:p-10"
           >
-            <div className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl border-2 border-pine bg-gold-tint text-pine">
+            <div className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl border-2 border-asphalt bg-bolt-tint text-asphalt">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -122,21 +130,21 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
               </svg>
             </div>
 
-            <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-              Alerte anti-curieux
+            <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-mcqueen">
+              Alerte anti-curieux &bull; Stand #95
             </p>
 
             <h1
               id="reveal-step-title"
-              className="font-display-wonk mt-2 text-3xl font-bold tracking-hero text-pine sm:text-4xl"
+              className="font-display-racing mt-2 text-3xl tracking-hero text-asphalt sm:text-4xl"
             >
               Passez le téléphone à{' '}
-              <span className="text-cranberry">{giver}</span>
+              <span className="text-mcqueen">{giver}</span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-pine/80">
-              Vérifie que personne ne lorgne par-dessus ton épaule, puis ouvre
-              ton enveloppe pour découvrir à qui tu offres un cadeau.
+            <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-asphalt/80">
+              Vérifie que personne ne lorgne par-dessus ton épaule, puis entre
+              dans ton stand Pit-Stop pour découvrir à qui tu offres un cadeau.
             </p>
 
             <div className="mt-8 flex flex-col gap-3">
@@ -145,81 +153,96 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                 whileHover={{ y: -2 }}
                 whileTap={{ y: 2 }}
                 onClick={handleConfirmIdentity}
-                className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-pine bg-cranberry px-6 py-3.5 text-base font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-asphalt bg-mcqueen px-6 py-3.5 text-base font-bold text-surface shadow-cta transition-colors hover:bg-mcqueen-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-mcqueen focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
-                <span>C&apos;est moi ({giver}), j'ouvre mon enveloppe !</span>
+                <span>C&apos;est moi ({giver}), j&apos;entre au stand&nbsp;!</span>
               </motion.button>
 
               <button
                 type="button"
                 onClick={onCancel}
-                className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-bold text-pine/75 transition-colors hover:bg-pine-tint hover:text-pine focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-bold text-asphalt/75 transition-colors hover:bg-asphalt-tint hover:text-asphalt focus:outline-none focus-visible:ring-2 focus-visible:ring-mcqueen focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
-                Oups, mauvais pull · Retour à la liste
+                Oups, mauvais pilote &middot; Retour à la grille
               </button>
             </div>
           </motion.div>
         )}
 
-        {step === 'envelope' && (
+        {step === 'pitstop' && (
           <motion.div
-            key="envelope"
-            initial={{ opacity: 0, scale: 0.92, y: 24 }}
+            key="pitstop"
+            initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: -16 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, scale: 0.95, y: -16 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center"
           >
             <h1
               id="reveal-step-title"
-              className="mb-4 text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry"
+              className="mb-4 text-xs font-bold uppercase tracking-eyebrow-wide text-mcqueen"
             >
-              Paquet secret de {giver}
+              Stand Pit-Stop #95 de {giver}
             </h1>
 
-            {/* Scène enveloppe 3D */}
-            <div className="perspective-envelope relative mt-28 w-full max-w-md sm:mt-32">
-              <div className="relative mx-auto h-52 w-full sm:h-56">
-                {/* Dos intérieur de l'enveloppe */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 z-0 rounded-card border-2 border-pine bg-cream-deep shadow-card-sand-lg"
-                />
+            {/* Portique des feux de départ */}
+            <div className="mb-4 flex items-center gap-3 rounded-2xl border-2 border-asphalt bg-asphalt px-5 py-2.5 shadow-card-soft">
+              <span
+                aria-hidden="true"
+                className={`size-4 rounded-full border border-surface/20 transition-all duration-200 ${
+                  isLight1On && !isGreenOn
+                    ? 'scale-110 bg-mcqueen'
+                    : 'bg-asphalt-light opacity-40'
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`size-4 rounded-full border border-surface/20 transition-all duration-200 ${
+                  isLight2On && !isGreenOn
+                    ? 'scale-110 bg-mcqueen'
+                    : 'bg-asphalt-light opacity-40'
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`size-4 rounded-full border border-surface/20 transition-all duration-200 ${
+                  isGreenOn
+                    ? 'scale-125 bg-pit-green'
+                    : 'bg-asphalt-light opacity-40'
+                }`}
+              />
+              <span className="font-display-racing ml-2 text-xs uppercase tracking-eyebrow text-bolt">
+                {isGreenOn ? 'Ka-Chow !' : 'Prêt…'}
+              </span>
+            </div>
 
-                {/* Rabat supérieur articulé en 3D : passe derrière la lettre une fois ouvert */}
-                <motion.div
-                  aria-hidden="true"
-                  initial={{ rotateX: 0 }}
-                  animate={{ rotateX: isFlapOpen ? -180 : 0 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className={`origin-top-flap preserve-3d pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-32 ${isFlapOpen ? 'z-10' : 'z-40'
-                    }`}
-                >
-                  <div className="clip-envelope-flap size-full rounded-t-card bg-cranberry" />
-                </motion.div>
+            {/* Garage Pit-Stop #95 avec portes coulissantes */}
+            <div className="relative w-full max-w-md overflow-hidden rounded-card-lg border-2 border-asphalt bg-surface shadow-card-sand-lg">
+              {/* Bande supérieure à damier */}
+              <div
+                aria-hidden="true"
+                className="bg-checkered-band h-3.5 w-full border-b-2 border-asphalt"
+              />
 
-                {/* Carte secrète qui glisse hors de l'enveloppe */}
+              {/* Intérieur du stand : Fiche cible secrète */}
+              <div className="relative flex min-h-64 flex-col items-center justify-center px-6 py-8 text-center sm:px-8 sm:py-10">
                 <motion.div
-                  initial={{ y: 16, scale: 0.94, opacity: 0 }}
+                  initial={{ scale: 0.9, opacity: 0 }}
                   animate={
-                    isCardOut
-                      ? { y: -96, scale: 1, opacity: 1 }
-                      : isFlapOpen
-                        ? { y: -24, scale: 0.97, opacity: 1 }
-                        : { y: 16, scale: 0.94, opacity: 0 }
+                    isRevealed
+                      ? { scale: 1, opacity: 1 }
+                      : isDoorsOpen
+                        ? { scale: 0.96, opacity: 0.7 }
+                        : { scale: 0.9, opacity: 0 }
                   }
-                  transition={{
-                    duration: 0.55,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className={`relative mx-auto flex w-11/12 flex-col items-center rounded-card border-2 border-pine bg-surface px-6 py-6 text-center shadow-card-soft sm:px-8 sm:py-7 ${isCardOut ? 'z-40' : 'z-20'
-                    }`}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex flex-col items-center"
                 >
-                  {/* Étoiles festives animées par GSAP */}
+                  {/* Éclairs animés par GSAP */}
                   <div
                     ref={sparklesRef}
                     aria-hidden="true"
-                    className="mb-2 flex items-center gap-3 text-gold"
+                    className="mb-3 flex items-center gap-3 text-bolt-dark"
                   >
                     <svg
                       data-sparkle
@@ -227,15 +250,15 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                       fill="currentColor"
                       className="size-5"
                     >
-                      <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
+                      <path d="M13.5 2L4.5 13.5h6.5L9.5 22l10-12h-6.5L13.5 2z" />
                     </svg>
                     <svg
                       data-sparkle
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      className="size-7 text-cranberry"
+                      className="size-7 text-mcqueen"
                     >
-                      <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
+                      <path d="M13.5 2L4.5 13.5h6.5L9.5 22l10-12h-6.5L13.5 2z" />
                     </svg>
                     <svg
                       data-sparkle
@@ -243,70 +266,76 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                       fill="currentColor"
                       className="size-5"
                     >
-                      <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
+                      <path d="M13.5 2L4.5 13.5h6.5L9.5 22l10-12h-6.5L13.5 2z" />
                     </svg>
                   </div>
 
-                  <p className="text-xs font-bold uppercase tracking-eyebrow text-pine/75">
-                    Tu vas gâter
+                  <p className="text-xs font-bold uppercase tracking-eyebrow text-asphalt/75">
+                    Ta cible secrète
                   </p>
 
                   <p
-                    className="font-display-wonk mt-2 break-words text-4xl font-bold leading-tight tracking-hero text-cranberry sm:text-5xl"
+                    className="font-display-racing mt-2 break-words text-4xl leading-tight tracking-hero text-mcqueen sm:text-5xl"
                     aria-live="polite"
                   >
                     {receiver}
                   </p>
 
-                  <p className="mt-3 text-sm text-pine/75">
+                  <p className="mt-3 max-w-xs text-sm text-asphalt/75">
                     {getPunchline(receiver)}
                   </p>
                 </motion.div>
 
-                {/* Poche avant de l'enveloppe avec ruban tricoté */}
-                <div
+                {/* Porte gauche du garage Pit-Stop */}
+                <motion.div
                   aria-hidden="true"
-                  className="clip-envelope-pocket pointer-events-none absolute inset-0 z-30 overflow-hidden rounded-card border-2 border-pine bg-surface"
+                  initial={{ x: '0%' }}
+                  animate={{ x: isDoorsOpen ? '-102%' : '0%' }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-none absolute inset-y-0 left-0 z-20 flex w-1/2 items-center justify-end border-r-2 border-asphalt bg-mcqueen pr-3"
                 >
-                  <div className="bg-knit-ribbon absolute inset-x-0 bottom-0 h-4 border-t-2 border-pine" />
-                </div>
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-30 rounded-card border-2 border-pine"
-                />
+                  <div className="bg-racing-ribbon absolute inset-y-0 left-0 w-3 border-r-2 border-asphalt" />
+                  <span className="font-display-racing rounded-xl border-2 border-asphalt bg-bolt px-3 py-1.5 text-xl text-asphalt shadow-bolt-pill">
+                    #95
+                  </span>
+                </motion.div>
 
-                {/* Cachet de cire doré */}
-                <AnimatePresence>
-                  {!isFlapOpen && (
-                    <motion.div
-                      aria-hidden="true"
-                      initial={{ scale: 0.6, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 1.3, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="pointer-events-none absolute left-1/2 top-28 z-50 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-pine bg-gold text-pine shadow-gold-pill sm:top-32"
+                {/* Porte droite du garage Pit-Stop */}
+                <motion.div
+                  aria-hidden="true"
+                  initial={{ x: '0%' }}
+                  animate={{ x: isDoorsOpen ? '102%' : '0%' }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-none absolute inset-y-0 right-0 z-20 flex w-1/2 items-center justify-start border-l-2 border-asphalt bg-asphalt pl-3"
+                >
+                  <div className="bg-racing-ribbon absolute inset-y-0 right-0 w-3 border-l-2 border-asphalt" />
+                  <span className="grid size-11 place-items-center rounded-xl border-2 border-bolt bg-mcqueen text-bolt">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="size-6"
                     >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="size-6"
-                      >
-                        <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
-                      </svg>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                      <path d="M13.5 2L4.5 13.5h6.5L9.5 22l10-12h-6.5L13.5 2z" />
+                    </svg>
+                  </span>
+                </motion.div>
               </div>
+
+              {/* Bande inférieure à damier */}
+              <div
+                aria-hidden="true"
+                className="bg-checkered-band h-3.5 w-full border-t-2 border-asphalt"
+              />
             </div>
 
             {/* Action de clôture du tour */}
             <AnimatePresence>
-              {isCardOut && (
+              {isRevealed && (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.3, delay: 0.15 }}
+                  transition={{ duration: 0.3, delay: 0.1 }}
                   className="mt-8 w-full max-w-md"
                 >
                   <motion.button
@@ -314,9 +343,9 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                     whileHover={{ y: -2 }}
                     whileTap={{ y: 2 }}
                     onClick={onComplete}
-                    className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-pine px-6 py-3.5 text-base font-bold text-surface shadow-card-sand transition-colors hover:bg-pine-light focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                    className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-asphalt bg-asphalt px-6 py-3.5 text-base font-bold text-surface shadow-card-sand transition-colors hover:bg-asphalt-light focus:outline-none focus-visible:ring-2 focus-visible:ring-mcqueen focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
                   >
-                    <span>C&apos;est noté ! Cacher et passer au suivant</span>
+                    <span>Ka-Chow&nbsp;! Fermer le stand et passer au suivant</span>
                   </motion.button>
                 </motion.div>
               )}

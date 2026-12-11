@@ -5,7 +5,7 @@ const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 /**
- * Modale Organisateur protégée par une confirmation explicite anti-spoiler.
+ * Modale Directeur de course protégée par une confirmation explicite anti-spoiler.
  * Permet d'afficher toutes les paires du tirage uniquement après validation.
  */
 export default function OrganizerModal({ isOpen, pairs, onClose }) {
@@ -89,11 +89,11 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-lg rounded-card-lg border-2 border-pine bg-surface p-6 shadow-card-sand-lg sm:p-8"
+            className="w-full max-w-lg rounded-card-lg border-2 border-asphalt bg-surface p-6 shadow-card-sand-lg sm:p-8"
           >
             {!confirmed ? (
               <div className="text-center">
-                <div className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl border-2 border-pine bg-gold-tint text-cranberry">
+                <div className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl border-2 border-asphalt bg-bolt-tint text-mcqueen">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -110,35 +110,35 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
                   </svg>
                 </div>
 
-                <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-                  Vue organisateur
+                <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-mcqueen">
+                  Vue Directeur de course
                 </p>
 
                 <h2
                   id="organizer-modal-title"
-                  className="font-display-wonk mt-2 text-2xl font-black tracking-hero text-pine sm:text-3xl"
+                  className="font-display-racing mt-2 text-2xl tracking-hero text-asphalt sm:text-3xl"
                 >
                   Êtes-vous sûr ? Attention aux spoilers
                 </h2>
 
-                <p className="mt-3 text-sm leading-relaxed text-pine/80 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-asphalt/80 sm:text-base">
                   Toutes les combinaisons du tirage vont s&apos;afficher en
-                  clair. Si Tonton lorgne sur l&apos;écran, la magie du pull
-                  moche fond comme neige au soleil !
+                  clair. Si un pilote regarde l&apos;écran, le suspense de la
+                  Piston Cup est grillé !
                 </p>
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row-reverse">
                   <button
                     type="button"
                     onClick={() => setConfirmed(true)}
-                    className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border-2 border-pine bg-cranberry px-5 py-3 text-sm font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border-2 border-asphalt bg-mcqueen px-5 py-3 text-sm font-bold text-surface shadow-cta transition-colors hover:bg-mcqueen-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-mcqueen focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     Oui, j&apos;assume les spoilers
                   </button>
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border-2 border-pine px-5 py-3 text-sm font-bold text-pine transition-colors hover:bg-pine-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border-2 border-asphalt px-5 py-3 text-sm font-bold text-asphalt transition-colors hover:bg-asphalt-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-mcqueen focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     Annuler
                   </button>
@@ -148,21 +148,21 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
               <div>
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
+                    <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-mcqueen">
                       Récapitulatif complet
                     </p>
                     <h2
                       id="organizer-modal-title"
-                      className="font-display-wonk mt-1 text-2xl font-bold tracking-hero text-pine sm:text-3xl"
+                      className="font-display-racing mt-1 text-2xl tracking-hero text-asphalt sm:text-3xl"
                     >
-                      Le tableau des pulls moches
+                      La grille officielle #95
                     </h2>
                   </div>
                   <button
                     type="button"
                     onClick={handleClose}
                     aria-label="Fermer le récapitulatif"
-                    className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border-2 border-pine text-pine transition-colors hover:bg-pine hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry"
+                    className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border-2 border-asphalt text-asphalt transition-colors hover:bg-asphalt hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-mcqueen"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -182,16 +182,18 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
                   {pairs.map((pair) => (
                     <li
                       key={pair.giver}
-                      className="flex items-center justify-between gap-3 rounded-xl border-2 border-pine/15 bg-cream px-4 py-3 text-sm sm:text-base"
+                      className="flex items-center justify-between gap-3 rounded-xl border-2 border-asphalt/15 bg-cream px-4 py-3 text-sm sm:text-base"
                     >
-                      <span className="font-bold text-pine">{pair.giver}</span>
+                      <span className="font-bold text-asphalt">
+                        {pair.giver}
+                      </span>
                       <span
                         aria-hidden="true"
-                        className="font-bold text-cranberry"
+                        className="font-bold text-mcqueen"
                       >
                         →
                       </span>
-                      <span className="font-display-wonk font-bold text-cranberry">
+                      <span className="font-display-racing text-mcqueen">
                         {pair.receiver}
                       </span>
                     </li>
@@ -201,7 +203,7 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="mt-6 inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-pine px-5 py-3 text-sm font-bold text-surface transition-colors hover:bg-pine-light focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  className="mt-6 inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-asphalt px-5 py-3 text-sm font-bold text-surface transition-colors hover:bg-asphalt-light focus:outline-none focus-visible:ring-2 focus-visible:ring-mcqueen focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   Masquer le récapitulatif
                 </button>
