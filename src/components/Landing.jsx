@@ -147,7 +147,7 @@ export default function Landing({ onStart }) {
           animate="visible"
           className="flex max-w-3xl flex-col items-start"
         >
-          {/* Étiquette tissée kitsch assumée */}
+          {/* Étiquette tissée */}
           <motion.span
             variants={heroItemVariants}
             className="patch-stitched-dark-sm mb-5 inline-flex items-center gap-2.5 rounded-xl border-2 border-pine bg-gold px-4 py-2 text-xs font-bold uppercase tracking-eyebrow text-pine shadow-tag-sand"
@@ -262,8 +262,8 @@ export default function Landing({ onStart }) {
                     <li
                       key={step.number}
                       className={`guide-step-row flex items-center gap-4 ${index < GUIDE_STEPS.length - 1
-                          ? 'border-b-2 border-dashed border-surface/25 pb-5'
-                          : ''
+                        ? 'border-b-2 border-dashed border-surface/25 pb-5'
+                        : ''
                         }`}
                     >
                       <span className="font-display-wonk patch-stitched-dark-sm grid size-11 shrink-0 place-items-center rounded-xl border-2 border-pine bg-gold tabular-nums text-lg font-bold leading-none text-pine shadow-gold-pill sm:size-12 sm:text-xl">
