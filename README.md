@@ -4,6 +4,10 @@
 
 Les deux branches les plus avancées sont celle-ci et `casino-clandestin`; les autres sont des versions plus anciennes ou des tests.
 
+**Aperçus en ligne :**
+- **Pull Moche (`pull-moche`) :** [secret-santa-eta-lac.vercel.app](https://secret-santa-eta-lac.vercel.app)
+- **Casino Clandestin (`casino-clandestin`) :** [secret-santa-casino.vercel.app](https://secret-santa-casino.vercel.app)
+
 ---
 
 ## Présentation & Variantes du dépôt
