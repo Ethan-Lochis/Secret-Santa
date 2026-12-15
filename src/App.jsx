@@ -1,69 +1,67 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useReducer, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import Header from './components/Header'
 import FairyLights from './components/FairyLights'
+import Snowfall from './components/Snowfall'
 import Landing from './components/Landing'
 import Participants from './components/Participants'
 import DrawReveal from './components/DrawReveal'
-import { generateSecretSantaDraw } from './logic/draw'
-import { loadSession, saveSession } from './logic/storage'
-
-const SNOWFLAKES = Array.from({ length: 18 }, (_, i) => i)
+import { initSession, sessionReducer } from './logic/session'
+import { saveSession } from './logic/storage'
+import { SCREEN_TRANSITION } from './motion/presets'
 
 export default function App() {
-  const [initialSession] = useState(() => loadSession())
-  const [screen, setScreen] = useState(initialSession?.screen ?? 'landing')
-  const [participants, setParticipants] = useState(
-    initialSession?.participants ?? []
-  )
-  const [pairs, setPairs] = useState(initialSession?.pairs ?? [])
-  const [revealedGivers, setRevealedGivers] = useState(
-    initialSession?.revealedGivers ?? []
-  )
+  const [session, dispatch] = useReducer(sessionReducer, undefined, initSession)
   const [lightsOn, setLightsOn] = useState(true)
 
   useEffect(() => {
-    saveSession({
-      screen,
-      participants,
-      pairs,
-      revealedGivers,
-    })
-  }, [screen, participants, pairs, revealedGivers])
+    saveSession(session)
+  }, [session])
 
-  const snowMaskStyle = {
-    '--snow-svg': `url("${import.meta.env.BASE_URL}snow-svgrepo-com.svg")`,
-  }
+  const { screen, participants, pairs, revealedGivers } = session
 
-  function handleAddParticipant(name) {
-    setParticipants((prev) => [...prev, name])
-    setPairs([])
-    setRevealedGivers([])
-  }
+  function renderScreen() {
+    switch (screen) {
+      case 'participants':
+        return (
+          <Participants
+            participants={participants}
+            onAddParticipant={(name) =>
+              dispatch({ type: 'ADD_PARTICIPANT', name })
+            }
+            onRemoveParticipant={(name) =>
+              dispatch({ type: 'REMOVE_PARTICIPANT', name })
+            }
+            onBack={() => dispatch({ type: 'NAVIGATE', screen: 'landing' })}
+            onLaunchDraw={() => dispatch({ type: 'LAUNCH_DRAW' })}
+          />
+        )
 
-  function handleRemoveParticipant(nameToRemove) {
-    setParticipants((prev) => prev.filter((name) => name !== nameToRemove))
-    setPairs([])
-    setRevealedGivers([])
-  }
+      case 'draw':
+        return (
+          <DrawReveal
+            pairs={pairs}
+            revealedGivers={revealedGivers}
+            onMarkRevealed={(giver) =>
+              dispatch({ type: 'MARK_REVEALED', giver })
+            }
+            onRedraw={() => dispatch({ type: 'REDRAW' })}
+            onBackToParticipants={() =>
+              dispatch({ type: 'NAVIGATE', screen: 'participants' })
+            }
+          />
+        )
 
-  function handleLaunchDraw() {
-    const newPairs = generateSecretSantaDraw(participants)
-    setPairs(newPairs)
-    setRevealedGivers([])
-    setScreen('draw')
-  }
-
-  function handleRedraw() {
-    const newPairs = generateSecretSantaDraw(participants)
-    setPairs(newPairs)
-    setRevealedGivers([])
-  }
-
-  function handleMarkRevealed(giver) {
-    setRevealedGivers((prev) =>
-      prev.includes(giver) ? prev : [...prev, giver]
-    )
+      case 'landing':
+      default:
+        return (
+          <Landing
+            onStart={() =>
+              dispatch({ type: 'NAVIGATE', screen: 'participants' })
+            }
+          />
+        )
+    }
   }
 
   return (
@@ -79,14 +77,10 @@ export default function App() {
           className="bg-knit-collar relative z-20 h-1.5 w-full shrink-0 border-b-2 border-pine"
         />
         <FairyLights enabled={lightsOn} />
+        <Snowfall />
 
-        <div className="snow-bg" style={snowMaskStyle} aria-hidden="true">
-          {SNOWFLAKES.map((id) => (
-            <span key={id} className="snowflake" />
-          ))}
-        </div>
         <Header
-          onLogoClick={() => setScreen('landing')}
+          onLogoClick={() => dispatch({ type: 'NAVIGATE', screen: 'landing' })}
           showZeroSpoiler={screen !== 'landing'}
           lightsOn={lightsOn}
           onToggleLights={() => setLightsOn((prev) => !prev)}
@@ -94,56 +88,16 @@ export default function App() {
 
         <main className="relative z-10 flex flex-1 flex-col">
           <AnimatePresence mode="wait">
-            {screen === 'landing' && (
-              <motion.div
-                key="landing"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
-                className="flex flex-1 flex-col"
-              >
-                <Landing onStart={() => setScreen('participants')} />
-              </motion.div>
-            )}
-
-            {screen === 'participants' && (
-              <motion.div
-                key="participants"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-1 flex-col"
-              >
-                <Participants
-                  participants={participants}
-                  onAddParticipant={handleAddParticipant}
-                  onRemoveParticipant={handleRemoveParticipant}
-                  onBack={() => setScreen('landing')}
-                  onLaunchDraw={handleLaunchDraw}
-                />
-              </motion.div>
-            )}
-
-            {screen === 'draw' && (
-              <motion.div
-                key="draw"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-1 flex-col"
-              >
-                <DrawReveal
-                  pairs={pairs}
-                  revealedGivers={revealedGivers}
-                  onMarkRevealed={handleMarkRevealed}
-                  onRedraw={handleRedraw}
-                  onBackToParticipants={() => setScreen('participants')}
-                />
-              </motion.div>
-            )}
+            <motion.div
+              key={screen}
+              initial={{ opacity: 0, y: screen === 'landing' ? 0 : 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={SCREEN_TRANSITION}
+              className="flex flex-1 flex-col"
+            >
+              {renderScreen()}
+            </motion.div>
           </AnimatePresence>
         </main>
 

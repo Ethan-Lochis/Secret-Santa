@@ -1,5 +1,7 @@
-import { useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useState } from 'react'
+import { AnimatePresence, motion, useAnimate, useReducedMotion } from 'motion/react'
+import FloatingDeco from './FloatingDeco'
+import { EASE_OUT_EXPO, SPRING_SNAPPY } from '../motion/presets'
 
 import {
   MIN_PARTICIPANTS,
@@ -7,13 +9,15 @@ import {
   validateParticipantName,
 } from '../logic/participants'
 
-import decoTopLeft from '../assets/figma/b903d.svg'
-import decoBottomRight from '../assets/figma/9872b.svg'
-import backArrowIcon from '../assets/figma/64f80.svg'
-import usersIcon from '../assets/figma/6f179.svg'
-import plusIcon from '../assets/figma/96d18.svg'
-import emptyGiftIcon from '../assets/figma/ab9f7.svg'
-import drawArrowIcon from '../assets/figma/c3b9d.svg'
+const MIN_SLOTS = Array.from({ length: MIN_PARTICIPANTS }, (_, i) => i)
+
+import decoTopLeft from '../assets/figma/deco-top-left.svg'
+import decoBottomRight from '../assets/figma/deco-participants-bottom-right.svg'
+import backArrowIcon from '../assets/figma/arrow-left.svg'
+import usersIcon from '../assets/figma/users.svg'
+import plusIcon from '../assets/figma/plus.svg'
+import emptyGiftIcon from '../assets/figma/gift-empty.svg'
+import drawArrowIcon from '../assets/figma/arrow-right-dark.svg'
 
 /**
  * Écran 2 — Saisie des participants (Pass & Play).
@@ -29,9 +33,8 @@ export default function Participants({
 }) {
   const [nameInput, setNameInput] = useState('')
   const [error, setError] = useState(null)
-  const [shakeKey, setShakeKey] = useState(0)
 
-  const inputRef = useRef(null)
+  const [inputScope, animateInput] = useAnimate()
   const shouldReduceMotion = useReducedMotion()
 
   const count = participants.length
@@ -44,15 +47,23 @@ export default function Participants({
     const result = validateParticipantName(nameInput, participants)
     if (!result.valid) {
       setError(result.error)
-      setShakeKey((k) => k + 1)
-      inputRef.current?.focus()
+      if (inputScope.current) {
+        if (!shouldReduceMotion) {
+          animateInput(
+            inputScope.current,
+            { x: [0, -6, 6, -4, 4, 0] },
+            { duration: 0.3, ease: 'easeOut' }
+          )
+        }
+        inputScope.current.focus()
+      }
       return
     }
 
     onAddParticipant(result.normalized)
     setNameInput('')
     setError(null)
-    inputRef.current?.focus()
+    inputScope.current?.focus()
   }
 
   function handleInputChange(event) {
@@ -70,33 +81,22 @@ export default function Participants({
       aria-labelledby="participants-title"
     >
       {/* Décors hivernaux d'arrière-plan */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ rotate: 45, y: 0 }}
-        animate={
-          shouldReduceMotion
-            ? { rotate: 45, y: 0 }
-            : { y: [0, -12, 0], rotate: [45, 48, 45] }
-        }
-        transition={{ duration: 8.4, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -left-16 top-14 size-44 opacity-90 sm:-left-12 sm:top-14 sm:size-48"
-      >
-        <img src={decoTopLeft} alt="" className="size-full object-contain" />
-      </motion.div>
-
-      <motion.div
-        aria-hidden="true"
-        initial={{ rotate: -45, y: 0 }}
-        animate={
-          shouldReduceMotion
-            ? { rotate: -45, y: 0 }
-            : { y: [0, 14, 0], rotate: [-45, -36, -45] }
-        }
-        transition={{ duration: 9.6, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -bottom-14 -right-14 size-48 opacity-90 sm:-bottom-10 sm:right-2 sm:size-56"
-      >
-        <img src={decoBottomRight} alt="" className="size-full object-contain" />
-      </motion.div>
+      <FloatingDeco
+        src={decoTopLeft}
+        baseRotate={45}
+        targetRotate={48}
+        driftY={-12}
+        duration={8.4}
+        className="-left-16 top-14 size-44 sm:-left-12 sm:top-14 sm:size-48"
+      />
+      <FloatingDeco
+        src={decoBottomRight}
+        baseRotate={-45}
+        targetRotate={-36}
+        driftY={14}
+        duration={9.6}
+        className="-bottom-14 -right-14 size-48 sm:-bottom-10 sm:right-2 sm:size-56"
+      />
 
       {/* Conteneur principal centré */}
       <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-6 pt-2 sm:px-8 sm:pt-3 md:px-12">
@@ -127,7 +127,7 @@ export default function Participants({
             </p>
             <h1
               id="participants-title"
-              className="font-display-wonk mt-2 text-4xl font-bold leading-none tracking-hero text-pine sm:text-5xl md:text-6xl"
+              className="font-display mt-2 text-4xl font-bold leading-none tracking-hero text-pine sm:text-5xl md:text-6xl"
             >
               La tribu en pull moche
             </h1>
@@ -167,9 +167,8 @@ export default function Participants({
               </label>
 
               <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-stretch">
-                <motion.input
-                  key={shakeKey}
-                  ref={inputRef}
+                <input
+                  ref={inputScope}
                   id="participant-name"
                   name="participantName"
                   type="text"
@@ -179,24 +178,20 @@ export default function Participants({
                   onChange={handleInputChange}
                   placeholder="Ex. Tata Monique, Kévin…"
                   autoComplete="off"
-                aria-invalid={Boolean(error)}
-                aria-describedby={error ? 'participant-error' : undefined}
-                animate={
-                  shakeKey > 0 ? { x: [0, -6, 6, -4, 4, 0] } : undefined
-                }
-                transition={{ duration: 0.3, ease: 'easeOut' }}
-                className={`min-h-14 flex-1 rounded-2xl border-2 bg-cream px-5 text-base font-semibold text-pine placeholder:text-pine/55 transition-colors focus:outline-none focus:ring-2 ${
-                  error
-                    ? 'border-cranberry focus:border-cranberry focus:ring-cranberry/15'
-                    : 'border-sand focus:border-pine focus:ring-pine/15'
-                }`}
-              />
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={error ? 'participant-error' : undefined}
+                  className={`min-h-14 flex-1 rounded-2xl border-2 bg-cream px-5 text-base font-semibold text-pine placeholder:text-pine/55 transition-colors focus:outline-none focus:ring-2 ${
+                    error
+                      ? 'border-cranberry focus:border-cranberry focus:ring-cranberry/15'
+                      : 'border-sand focus:border-pine focus:ring-pine/15'
+                  }`}
+                />
 
               <motion.button
                 type="submit"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
-                transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+                transition={SPRING_SNAPPY}
                 className="inline-flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-pine px-6 text-base font-bold text-surface transition-colors hover:bg-pine-light focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 <img
@@ -240,7 +235,7 @@ export default function Participants({
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
                 className="flex min-h-36 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-sand p-5 text-center"
               >
                 <img
@@ -251,11 +246,11 @@ export default function Participants({
                   height={35}
                   className="size-9 shrink-0"
                 />
-                <p className="font-display-wonk mt-3 text-xl font-bold text-pine">
+                <p className="font-display mt-3 text-xl font-bold text-pine">
                   Le salon est encore vide
                 </p>
                 <p className="mt-1 text-sm text-pine/70">
-                  Ajoutez au moins 3 proches (même celui qui offre toujours des
+                  Ajoutez au moins {MIN_PARTICIPANTS} proches (même celui qui offre toujours des
                   chaussettes).
                 </p>
               </motion.div>
@@ -279,7 +274,7 @@ export default function Participants({
                       exit={{ opacity: 0, scale: 0.88, y: -8 }}
                       transition={{
                         duration: 0.24,
-                        ease: [0.22, 1, 0.36, 1],
+                        ease: EASE_OUT_EXPO,
                       }}
                       className="patch-stitched-dark-sm flex items-center justify-between gap-3 rounded-2xl border-2 border-pine bg-cream py-2 pl-3 pr-2 shadow-tag-sand"
                     >
@@ -289,7 +284,7 @@ export default function Participants({
                           aria-hidden="true"
                           className="size-2 shrink-0 rounded-full border border-pine bg-surface"
                         />
-                        <span className="font-display-wonk grid size-8 shrink-0 place-items-center rounded-xl border border-pine bg-pine tabular-nums text-xs font-bold text-gold">
+                        <span className="font-display grid size-8 shrink-0 place-items-center rounded-xl border border-pine bg-pine tabular-nums text-xs font-bold text-gold">
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         <span className="truncate text-base font-bold text-pine">
@@ -330,9 +325,9 @@ export default function Participants({
         {/* Barre d'action inférieure — Écusson lancement */}
         <div className="patch-stitched mt-5 flex flex-col gap-4 rounded-2xl border-2 border-pine bg-pine px-5 py-4 shadow-card-sand sm:flex-row sm:items-center sm:justify-between sm:pl-6 sm:pr-4">
           <div className="flex flex-wrap items-center gap-3">
-            {/* Jauge 3 mailles minimum */}
+            {/* Jauge minimum de participants */}
             <div className="flex items-center gap-1.5" aria-hidden="true">
-              {[0, 1, 2].map((slot) => (
+              {MIN_SLOTS.map((slot) => (
                 <span
                   key={slot}
                   className={`size-3 rounded-full border border-surface/40 transition-colors ${
@@ -363,7 +358,7 @@ export default function Participants({
             onClick={onLaunchDraw}
             whileHover={canStart ? { y: -1 } : undefined}
             whileTap={canStart ? { scale: 0.98 } : undefined}
-            transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+            transition={SPRING_SNAPPY}
             className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-base font-bold text-pine transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-surface focus-visible:ring-offset-2 focus-visible:ring-offset-pine ${
               canStart
                 ? 'cursor-pointer opacity-100 hover:brightness-105'

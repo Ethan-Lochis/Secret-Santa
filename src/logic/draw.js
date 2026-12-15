@@ -46,7 +46,56 @@ function isStrictDerangement(givers, receivers) {
 }
 
 /**
- * Génère un tirage Secret Santa valide pour une liste de participants.
+ * Vérifie qu'un ensemble de paires forme un tirage Secret Santa valide :
+ * - au moins MIN_PARTICIPANTS participants,
+ * - bijection exacte (chaque participant donne 1 fois et reçoit 1 fois),
+ * - dérangement strict (giver !== receiver).
+ *
+ * @param {string[]} participants
+ * @param {Array<{ giver: string, receiver: string }>} pairs
+ * @returns {boolean}
+ */
+export function isValidDrawPairs(participants, pairs) {
+  if (
+    !Array.isArray(participants) ||
+    !Array.isArray(pairs) ||
+    participants.length < MIN_PARTICIPANTS ||
+    pairs.length !== participants.length
+  ) {
+    return false
+  }
+
+  const participantSet = new Set(participants)
+  if (participantSet.size !== participants.length) {
+    return false
+  }
+
+  const givers = new Set()
+  const receivers = new Set()
+
+  for (const pair of pairs) {
+    if (
+      !pair ||
+      typeof pair.giver !== 'string' ||
+      typeof pair.receiver !== 'string' ||
+      pair.giver === pair.receiver ||
+      !participantSet.has(pair.giver) ||
+      !participantSet.has(pair.receiver)
+    ) {
+      return false
+    }
+    givers.add(pair.giver)
+    receivers.add(pair.receiver)
+  }
+
+  return (
+    givers.size === participants.length &&
+    receivers.size === participants.length
+  )
+}
+
+/**
+ * Génère un tirage Secret Santa valide pour une liste de participants uniques.
  *
  * Algorithme :
  * 1. Tente jusqu'à 64 mélanges Fisher-Yates afin d'obtenir une distribution
@@ -54,13 +103,22 @@ function isStrictDerangement(givers, receivers) {
  * 2. En cas de repli statistique, applique l'algorithme de Sattolo qui garantit
  *    mathématiquement un dérangement strict en temps O(n).
  *
- * @param {string[]} participants - Liste des prénoms (>= MIN_PARTICIPANTS).
+ * @param {string[]} participants - Liste de prénoms uniques (>= MIN_PARTICIPANTS).
  * @returns {Array<{ giver: string, receiver: string }>}
  */
 export function generateSecretSantaDraw(participants) {
   if (!Array.isArray(participants) || participants.length < MIN_PARTICIPANTS) {
     throw new Error(
       `Au moins ${MIN_PARTICIPANTS} participants sont requis pour lancer le tirage.`
+    )
+  }
+
+  const uniqueKeys = new Set(
+    participants.map((name) => String(name).toLocaleLowerCase('fr-FR'))
+  )
+  if (uniqueKeys.size !== participants.length) {
+    throw new Error(
+      'Les participants doivent tous avoir un prénom unique pour lancer le tirage.'
     )
   }
 

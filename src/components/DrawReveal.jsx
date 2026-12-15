@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import EnvelopeReveal from './EnvelopeReveal'
 import OrganizerModal from './OrganizerModal'
-import backArrowIcon from '../assets/figma/64f80.svg'
+import { EASE_OUT_EXPO } from '../motion/presets'
+import backArrowIcon from '../assets/figma/arrow-left.svg'
 
 /**
  * Écran 3 — Tirage & Révélation Anti-Spoiler (Pass & Play).
@@ -18,6 +19,7 @@ export default function DrawReveal({
 }) {
   const [selectedGiver, setSelectedGiver] = useState(null)
   const [isOrganizerOpen, setIsOrganizerOpen] = useState(false)
+  const [confirmingRedraw, setConfirmingRedraw] = useState(false)
 
   const revealedSet = useMemo(
     () => new Set(revealedGivers),
@@ -38,6 +40,15 @@ export default function DrawReveal({
       onMarkRevealed(activePair.giver)
     }
     setSelectedGiver(null)
+  }
+
+  function handleRedrawRequest() {
+    if (revealedCount > 0 && !confirmingRedraw) {
+      setConfirmingRedraw(true)
+      return
+    }
+    setConfirmingRedraw(false)
+    onRedraw()
   }
 
   return (
@@ -65,13 +76,32 @@ export default function DrawReveal({
               <span>Modifier les participants</span>
             </button>
 
-            <button
-              type="button"
-              onClick={onRedraw}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-2 border-pine bg-surface px-4 py-2 text-xs font-bold uppercase tracking-eyebrow text-pine transition-colors hover:bg-pine hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
-            >
-              <span>Re-secouer la hotte</span>
-            </button>
+            {confirmingRedraw ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleRedrawRequest}
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-2 border-pine bg-cranberry px-4 py-2 text-xs font-bold uppercase tracking-eyebrow text-surface transition-colors hover:bg-cranberry-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                >
+                  <span>Confirmer le nouveau tirage</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmingRedraw(false)}
+                  className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border-2 border-pine bg-surface px-3 py-2 text-xs font-bold uppercase tracking-eyebrow text-pine transition-colors hover:bg-pine-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                >
+                  <span>Annuler</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={handleRedrawRequest}
+                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-2 border-pine bg-surface px-4 py-2 text-xs font-bold uppercase tracking-eyebrow text-pine transition-colors hover:bg-pine hover:text-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              >
+                <span>Re-secouer la hotte</span>
+              </button>
+            )}
           </div>
         )}
 
@@ -82,7 +112,7 @@ export default function DrawReveal({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
               className="py-4"
             >
               <EnvelopeReveal
@@ -98,7 +128,7 @@ export default function DrawReveal({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
             >
               {/* En-tête + progression */}
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -108,7 +138,7 @@ export default function DrawReveal({
                   </p>
                   <h1
                     id="draw-reveal-title"
-                    className="font-display-wonk mt-2 text-4xl font-bold leading-none tracking-hero text-pine sm:text-5xl md:text-6xl"
+                    className="font-display mt-2 text-4xl font-bold leading-none tracking-hero text-pine sm:text-5xl md:text-6xl"
                   >
                     {allRevealed
                       ? 'Toute la tribu est briefée !'
@@ -136,7 +166,7 @@ export default function DrawReveal({
                   animate={{ opacity: 1, scale: 1 }}
                   className="patch-stitched-dark mt-6 overflow-hidden rounded-card border-2 border-pine bg-gold-tint p-5 text-pine shadow-card-sand"
                 >
-                  <p className="font-display-wonk text-xl font-bold">
+                  <p className="font-display text-xl font-bold">
                     Champagne (ou chocolat chaud), mission accomplie !
                   </p>
                   <p className="mt-1 text-sm text-pine/85">
@@ -175,8 +205,8 @@ export default function DrawReveal({
                         <span
                           className={
                             isRevealed
-                              ? 'font-display-wonk break-words text-2xl font-bold text-pine/70 group-hover:text-pine'
-                              : 'font-display-wonk break-words text-2xl font-bold text-pine'
+                              ? 'font-display break-words text-2xl font-bold text-pine/70 group-hover:text-pine'
+                              : 'font-display break-words text-2xl font-bold text-pine'
                           }
                         >
                           {pair.giver}

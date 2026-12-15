@@ -1,11 +1,13 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import FloatingDeco from './FloatingDeco'
+import { EASE_BACK_OUT, EASE_OUT_EXPO, SPRING_SNAPPY } from '../motion/presets'
 
-import decoTopLeft from '../assets/figma/b903d.svg'
-import decoBottomRight from '../assets/figma/55c4b.svg'
-import ctaArrowIcon from '../assets/figma/23261.svg'
-import lockIcon from '../assets/figma/dd74d.svg'
-import guideIcon from '../assets/figma/9539c.svg'
-import cardBadgeIcon from '../assets/figma/ed025.svg'
+import decoTopLeft from '../assets/figma/deco-top-left.svg'
+import decoBottomRight from '../assets/figma/deco-landing-bottom-right.svg'
+import ctaArrowIcon from '../assets/figma/arrow-right-light.svg'
+import lockIcon from '../assets/figma/lock.svg'
+import guideIcon from '../assets/figma/guide-sparkle.svg'
+import cardBadgeIcon from '../assets/figma/gift-badge.svg'
 
 const GUIDE_STEPS = [
   { number: '01', label: 'Inscrivez tous les participants' },
@@ -29,7 +31,7 @@ const heroItemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.55, ease: EASE_OUT_EXPO },
   },
 }
 
@@ -38,41 +40,28 @@ const heroItemVariants = {
  * entièrement animé avec Motion (entrées séquencées, décors flottants & carte Mode d'emploi).
  */
 export default function Landing({ onStart }) {
-  const shouldReduceMotion = useReducedMotion()
-
   return (
     <section
       className="relative flex flex-1 flex-col justify-center overflow-clip"
       aria-labelledby="landing-title"
     >
       {/* Éléments décoratifs d'arrière-plan */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ rotate: 6, y: 0 }}
-        animate={
-          shouldReduceMotion
-            ? { rotate: 6, y: 0 }
-            : { y: [0, -14, 0], rotate: [6, 11, 6] }
-        }
-        transition={{ duration: 7.6, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -left-14 top-6 size-36 opacity-90 sm:-left-10 sm:top-8 sm:size-44"
-      >
-        <img src={decoTopLeft} alt="" className="size-full object-contain" />
-      </motion.div>
-
-      <motion.div
-        aria-hidden="true"
-        initial={{ rotate: -6, y: 0 }}
-        animate={
-          shouldReduceMotion
-            ? { rotate: -6, y: 0 }
-            : { y: [0, 16, 0], rotate: [-6, -9.5, -6] }
-        }
-        transition={{ duration: 8.8, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -bottom-12 -right-12 size-40 opacity-90 sm:-bottom-8 sm:right-4 sm:size-56"
-      >
-        <img src={decoBottomRight} alt="" className="size-full object-contain" />
-      </motion.div>
+      <FloatingDeco
+        src={decoTopLeft}
+        baseRotate={6}
+        targetRotate={11}
+        driftY={-14}
+        duration={7.6}
+        className="-left-14 top-6 size-36 sm:-left-10 sm:top-8 sm:size-44"
+      />
+      <FloatingDeco
+        src={decoBottomRight}
+        baseRotate={-6}
+        targetRotate={-9.5}
+        driftY={16}
+        duration={8.8}
+        className="-bottom-12 -right-12 size-40 sm:-bottom-8 sm:right-4 sm:size-56"
+      />
 
       {/* Contenu principal */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 py-6 sm:px-8 sm:py-8 md:px-12 lg:grid-cols-hero lg:gap-12 lg:py-6">
@@ -99,7 +88,7 @@ export default function Landing({ onStart }) {
           <motion.h1
             id="landing-title"
             variants={heroItemVariants}
-            className="font-display-wonk text-balance text-hero-sm font-bold leading-hero tracking-hero text-pine sm:text-hero-md lg:text-hero-lg xl:text-hero-xl"
+            className="font-display text-balance text-hero-sm font-bold leading-hero tracking-hero text-pine sm:text-hero-md lg:text-hero-lg xl:text-hero-xl"
           >
             <span className="block">Qui gâte</span>
             <span className="block text-cranberry">qui ?</span>
@@ -125,7 +114,7 @@ export default function Landing({ onStart }) {
               onClick={onStart}
               whileHover={{ y: -2 }}
               whileTap={{ y: 4 }}
-              transition={{ type: 'spring', stiffness: 450, damping: 26 }}
+              transition={SPRING_SNAPPY}
               className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border-2 border-pine bg-cranberry px-7 text-base font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:w-auto"
             >
               <span>Enfiler le pull &amp; tirer</span>
@@ -160,7 +149,7 @@ export default function Landing({ onStart }) {
           <motion.div
             initial={{ opacity: 0, y: 32, rotate: 5, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, rotate: 2, scale: 1 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
             className="relative"
           >
             {/* Pastille dorée en haut à gauche */}
@@ -170,7 +159,7 @@ export default function Landing({ onStart }) {
               transition={{
                 duration: 0.45,
                 delay: 0.25,
-                ease: [0.34, 1.56, 0.64, 1],
+                ease: EASE_BACK_OUT,
               }}
               aria-hidden="true"
               className="absolute -left-4 -top-4 z-0 size-16 rounded-full bg-gold sm:-left-5 sm:-top-5 sm:size-20"
@@ -210,17 +199,17 @@ export default function Landing({ onStart }) {
                       transition={{
                         duration: 0.4,
                         delay: 0.35 + index * 0.1,
-                        ease: [0.22, 1, 0.36, 1],
+                        ease: EASE_OUT_EXPO,
                       }}
                       className={`flex items-center gap-4 ${index < GUIDE_STEPS.length - 1
                         ? 'border-b-2 border-dashed border-surface/25 pb-5'
                         : ''
                         }`}
                     >
-                      <span className="font-display-wonk patch-stitched-dark-sm grid size-11 shrink-0 place-items-center rounded-xl border-2 border-pine bg-gold tabular-nums text-lg font-bold leading-none text-pine shadow-gold-pill sm:size-12 sm:text-xl">
+                      <span className="font-display patch-stitched-dark-sm grid size-11 shrink-0 place-items-center rounded-xl border-2 border-pine bg-gold tabular-nums text-lg font-bold leading-none text-pine shadow-gold-pill sm:size-12 sm:text-xl">
                         {step.number}
                       </span>
-                      <span className="font-display-wonk text-lg font-semibold leading-snug text-surface sm:text-xl">
+                      <span className="font-display text-lg font-semibold leading-snug text-surface sm:text-xl">
                         {step.label}
                       </span>
                     </motion.li>
@@ -240,7 +229,7 @@ export default function Landing({ onStart }) {
               transition={{
                 duration: 0.5,
                 delay: 0.55,
-                ease: [0.34, 1.56, 0.64, 1],
+                ease: EASE_BACK_OUT,
               }}
               aria-hidden="true"
               className="patch-stitched-dark-sm absolute -bottom-5 -right-3 z-20 grid size-20 place-items-center rounded-badge border-2 border-pine bg-gold drop-shadow-badge sm:-bottom-6 sm:-right-4 sm:size-24 sm:rounded-badge-lg"

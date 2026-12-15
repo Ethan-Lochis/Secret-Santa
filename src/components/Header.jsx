@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
-import zeroSpoilerIcon from '../assets/figma/46a9a.svg'
+import { EASE_OUT_EXPO } from '../motion/presets'
+import zeroSpoilerIcon from '../assets/figma/shield-check.svg'
 
 /**
  * En-tête commun de l'application Pull Moche Maximaliste (Secret Santa).
@@ -15,7 +16,7 @@ export default function Header({
     <motion.header
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
       className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-5 pb-3 pt-2 sm:px-8 md:px-12 md:pb-4 md:pt-3"
     >
       <button
@@ -45,7 +46,7 @@ export default function Header({
           </svg>
         </motion.span>
         <span className="flex min-w-0 flex-col">
-          <span className="font-display-wonk truncate text-lg font-bold leading-none tracking-brand text-pine sm:text-xl">
+          <span className="font-display truncate text-lg font-bold leading-none tracking-brand text-pine sm:text-xl">
             Secret Santa
           </span>
           <span className="mt-0.5 truncate text-xs font-bold uppercase tracking-eyebrow text-cranberry">
