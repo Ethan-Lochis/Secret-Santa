@@ -115,58 +115,53 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
               className="bg-knit-band h-3.5 w-full border-b-2 border-pine"
             />
             <div className="p-6 text-center sm:p-10">
-            <div className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl border-2 border-pine bg-gold-tint text-pine">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="size-8"
+              <div className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl border-2 border-pine bg-gold-tint text-pine">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="size-8"
+                >
+                  <rect x="6" y="2" width="12" height="20" rx="3" />
+                  <path d="M10 18h4" />
+                </svg>
+              </div>
+
+              <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
+                Alerte anti-curieux
+              </p>
+
+              <h1
+                id="reveal-step-title"
+                className="font-display-wonk mt-2 text-3xl font-bold tracking-hero text-pine sm:text-4xl"
               >
-                <rect x="6" y="2" width="12" height="20" rx="3" />
-                <path d="M10 18h4" />
-              </svg>
-            </div>
+                Passez le téléphone à{' '}
+                <span className="text-cranberry">{giver}</span>
+              </h1>
 
-            <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-cranberry">
-              Alerte anti-curieux
-            </p>
+              <div className="mt-8 flex flex-col gap-3">
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ y: 2 }}
+                  onClick={handleConfirmIdentity}
+                  className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-pine bg-cranberry px-6 py-3.5 text-base font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                >
+                  <span>C&apos;est moi ({giver}), j&apos;ouvre mon enveloppe !</span>
+                </motion.button>
 
-            <h1
-              id="reveal-step-title"
-              className="font-display-wonk mt-2 text-3xl font-bold tracking-hero text-pine sm:text-4xl"
-            >
-              Passez le téléphone à{' '}
-              <span className="text-cranberry">{giver}</span>
-            </h1>
-
-            <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-pine/80">
-              Vérifie que personne ne lorgne par-dessus ton épaule, puis ouvre
-              ton enveloppe pour découvrir à qui tu offres un cadeau.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3">
-              <motion.button
-                type="button"
-                whileHover={{ y: -2 }}
-                whileTap={{ y: 2 }}
-                onClick={handleConfirmIdentity}
-                className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-pine bg-cranberry px-6 py-3.5 text-base font-bold text-surface shadow-cta transition-colors hover:bg-cranberry-hover active:shadow-cta-pressed focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-              >
-                <span>C&apos;est moi ({giver}), j&apos;ouvre mon enveloppe !</span>
-              </motion.button>
-
-              <button
-                type="button"
-                onClick={onCancel}
-                className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-bold text-pine/75 transition-colors hover:bg-pine-tint hover:text-pine focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-              >
-                Oups, mauvais pull · Retour à la liste
-              </button>
-            </div>
+                <button
+                  type="button"
+                  onClick={onCancel}
+                  className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-bold text-pine/75 transition-colors hover:bg-pine-tint hover:text-pine focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                >
+                  Oups, mauvais pull · Retour à la liste
+                </button>
+              </div>
             </div>
           </motion.div>
         )}
@@ -312,38 +307,38 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                               : shouldReduceMotion
                                 ? { scale: 1, opacity: 1, y: 0, rotate: 0 }
                                 : {
-                                    scale: 1,
-                                    opacity: 1,
-                                    y: [0, -4, 0],
-                                    rotate: [0, 10, 0],
-                                  }
+                                  scale: 1,
+                                  opacity: 1,
+                                  y: [0, -4, 0],
+                                  rotate: [0, 10, 0],
+                                }
                           }
                           transition={
                             shouldReduceMotion
                               ? { duration: 0 }
                               : {
-                                  scale: {
-                                    duration: 0.5,
-                                    delay: 0.15 + idx * 0.08,
-                                    ease: [0.34, 1.56, 0.64, 1],
-                                  },
-                                  opacity: {
-                                    duration: 0.35,
-                                    delay: 0.15 + idx * 0.08,
-                                  },
-                                  y: {
-                                    duration: 3.6,
-                                    delay: 0.7 + idx * 0.15,
-                                    repeat: Infinity,
-                                    ease: 'easeInOut',
-                                  },
-                                  rotate: {
-                                    duration: 3.6,
-                                    delay: 0.7 + idx * 0.15,
-                                    repeat: Infinity,
-                                    ease: 'easeInOut',
-                                  },
-                                }
+                                scale: {
+                                  duration: 0.5,
+                                  delay: 0.15 + idx * 0.08,
+                                  ease: [0.34, 1.56, 0.64, 1],
+                                },
+                                opacity: {
+                                  duration: 0.35,
+                                  delay: 0.15 + idx * 0.08,
+                                },
+                                y: {
+                                  duration: 3.6,
+                                  delay: 0.7 + idx * 0.15,
+                                  repeat: Infinity,
+                                  ease: 'easeInOut',
+                                },
+                                rotate: {
+                                  duration: 3.6,
+                                  delay: 0.7 + idx * 0.15,
+                                  repeat: Infinity,
+                                  ease: 'easeInOut',
+                                },
+                              }
                           }
                         >
                           <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
