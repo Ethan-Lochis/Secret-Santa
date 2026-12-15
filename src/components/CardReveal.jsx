@@ -2,13 +2,25 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import gsap from 'gsap'
 
-const REEL_SYMBOLS = ['♠', '✦', '♦']
+const REEL_SYMBOLS = ['♠', '♥', '♦']
+
+// Éclats d'enseignes projetés par GSAP lors de la révélation (sans sparkles génériques)
+const BURST_PARTICLES = [
+  { id: 0, symbol: '♠', x: -124, y: -110, rot: -38, tone: 'gold' },
+  { id: 1, symbol: '♦', x: 128, y: -104, rot: 34, tone: 'crimson' },
+  { id: 2, symbol: '♣', x: -150, y: -18, rot: -55, tone: 'gold' },
+  { id: 3, symbol: '♥', x: 152, y: -14, rot: 52, tone: 'crimson' },
+  { id: 4, symbol: '♦', x: -116, y: 102, rot: -30, tone: 'crimson' },
+  { id: 5, symbol: '♠', x: 120, y: 106, rot: 42, tone: 'gold' },
+  { id: 6, symbol: '♥', x: -54, y: -148, rot: -22, tone: 'crimson' },
+  { id: 7, symbol: '♣', x: 58, y: -144, rot: 26, tone: 'gold' },
+]
 
 /**
- * Parcours de révélation individuel anti-spoiler « Casino Clandestin » :
- * 1. Passage sous la table : demande au joueur de prendre l'appareil à l'abri des regards.
- * 2. Carte de tarot / poker en 3D avec reflet métallique doré piloté par GSAP au mouvement/hover.
- * 3. Retournement 3D (rotateY 180°) + 3 symboles mécaniques GSAP à rebond + prénom du destinataire.
+ * Parcours de révélation individuel anti-spoiler « Salon Privé » :
+ * 1. Passage sous la table : confirmation d'identité à l'abri des regards.
+ * 2. Carte 3D avec reflet métallique doré piloté par GSAP au mouvement/hover.
+ * 3. Retournement 3D (rotateY 180°) + 3 enseignes mécaniques GSAP + prénom en feuille d'or.
  * 4. Retournement face cachée avant de passer l'appareil au joueur suivant.
  */
 export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
@@ -21,11 +33,12 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
   const frontSheenRef = useRef(null)
   const reelsRef = useRef(null)
   const receiverRef = useRef(null)
+  const burstRef = useRef(null)
 
   const isRevealed = cardState === 'revealed'
   const isBusy = cardState === 'flipping' || cardState === 'closing'
 
-  // Reflet d'ambiance discret en boucle tant que la carte est affichée
+  // Reflet d'ambiance discret sur le dos de carte
   useEffect(() => {
     if (step !== 'card') return undefined
 
@@ -34,12 +47,12 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
       if (backSheenRef.current) {
         gsap.fromTo(
           backSheenRef.current,
-          { xPercent: -35, yPercent: -25, opacity: 0.25 },
+          { xPercent: -30, yPercent: -20, opacity: 0.2 },
           {
-            xPercent: 35,
-            yPercent: 25,
-            opacity: 0.48,
-            duration: 3.6,
+            xPercent: 30,
+            yPercent: 20,
+            opacity: 0.42,
+            duration: 3.8,
             repeat: -1,
             yoyo: true,
             ease: 'sine.inOut',
@@ -66,7 +79,7 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
     gsap.to(tiltRef.current, {
       rotateX,
       rotateY,
-      duration: 0.35,
+      duration: 0.32,
       ease: 'power2.out',
       overwrite: 'auto',
     })
@@ -76,8 +89,8 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
       gsap.to(activeSheen, {
         xPercent: (relX - 0.5) * 90,
         yPercent: (relY - 0.5) * 90,
-        opacity: 0.72,
-        duration: 0.3,
+        opacity: 0.65,
+        duration: 0.28,
         ease: 'power2.out',
         overwrite: 'auto',
       })
@@ -100,7 +113,7 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
       gsap.to(activeSheen, {
         xPercent: 0,
         yPercent: 0,
-        opacity: 0.3,
+        opacity: 0.22,
         duration: 0.5,
         ease: 'power2.out',
         overwrite: 'auto',
@@ -113,7 +126,7 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
     setStep('card')
   }
 
-  // Retournement 3D dramatique + arrêt séquencé des 3 symboles mécaniques GSAP
+  // Retournement 3D dramatique + arrêt séquencé des 3 enseignes + éclats discrets
   function handleFlipCard() {
     if (cardState !== 'facedown') return
 
@@ -139,7 +152,7 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
     if (tiltRef.current) {
       tl.to(
         tiltRef.current,
-        { rotateX: 0, rotateY: 0, duration: 0.2, ease: 'power2.out' },
+        { rotateX: 0, rotateY: 0, duration: 0.18, ease: 'power2.out' },
         0
       )
     }
@@ -148,8 +161,8 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
     tl.to(
       flipRef.current,
       {
-        y: -14,
-        scale: 1.04,
+        y: -16,
+        scale: 1.045,
         duration: 0.32,
         ease: 'power2.out',
       },
@@ -159,7 +172,7 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
         flipRef.current,
         {
           rotateY: 180,
-          duration: 0.78,
+          duration: 0.8,
           ease: 'power3.inOut',
         },
         0.08
@@ -169,31 +182,64 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
         {
           y: 0,
           scale: 1,
-          duration: 0.36,
+          duration: 0.38,
           ease: 'back.out(1.6)',
         },
         0.58
       )
 
-    // Arrêt mécanique un par un des 3 symboles de casino (effet rouleaux)
+    // Éclats d'enseignes mesurés lors de la révélation
+    if (burstRef.current) {
+      const particles = burstRef.current.querySelectorAll('[data-particle]')
+      particles.forEach((node, idx) => {
+        const cfg = BURST_PARTICLES[idx]
+        if (!cfg) return
+        tl.fromTo(
+          node,
+          { x: 0, y: 0, scale: 0.3, rotation: 0, opacity: 0 },
+          {
+            x: cfg.x,
+            y: cfg.y,
+            scale: 1,
+            rotation: cfg.rot,
+            opacity: 0.9,
+            duration: 0.5,
+            ease: 'power3.out',
+          },
+          0.62 + idx * 0.018
+        ).to(
+          node,
+          {
+            y: cfg.y + 18,
+            scale: 0.45,
+            opacity: 0,
+            duration: 0.55,
+            ease: 'power2.in',
+          },
+          1.08 + idx * 0.018
+        )
+      })
+    }
+
+    // Arrêt mécanique un par un des 3 enseignes
     if (reelsRef.current) {
       const reels = reelsRef.current.querySelectorAll('[data-reel]')
       tl.fromTo(
         reels,
-        { y: -26, opacity: 0, scale: 0.6 },
+        { y: -24, opacity: 0, scale: 0.65 },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.42,
-          stagger: 0.14,
-          ease: 'back.out(2.4)',
+          duration: 0.4,
+          stagger: 0.12,
+          ease: 'back.out(2.2)',
         },
         0.72
       )
     }
 
-    // Apparition dramatique du prénom du destinataire
+    // Apparition dramatique du prénom du destinataire en feuille d'or
     if (receiverRef.current) {
       tl.fromTo(
         receiverRef.current,
@@ -205,7 +251,7 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
           duration: 0.48,
           ease: 'back.out(1.7)',
         },
-        0.92
+        0.9
       )
     }
   }
@@ -243,26 +289,15 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -14, scale: 0.97 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-baize-card shadow-speakeasy-lg rounded-card-lg border border-brass-line-strong p-3 sm:p-4"
+            className="bg-baize-card shadow-speakeasy-lg rounded-card-lg border border-champagne/45 p-3 sm:p-4"
           >
-            <div className="rounded-card border border-brass-line p-6 text-center sm:p-9">
-              <div className="bg-velvet-gradient shadow-speakeasy mx-auto mb-5 grid size-16 place-items-center rounded-2xl border border-champagne/50 text-champagne">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="size-8"
-                >
-                  <rect x="6" y="2" width="12" height="20" rx="3" />
-                  <path d="M10 18h4" />
-                </svg>
+            <div className="rounded-card border border-brass-line bg-night/40 p-6 text-center sm:p-9">
+              {/* Emblème carte scellée */}
+              <div className="bg-velvet-gradient chip-ring mx-auto mb-5 grid size-16 place-items-center rounded-full border border-champagne/60 font-serif-display text-2xl text-champagne-bright">
+                ♠
               </div>
 
-              <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-champagne">
+              <p className="font-engraved text-xs font-bold uppercase tracking-eyebrow-wide text-champagne">
                 Passage sous la table
               </p>
 
@@ -276,7 +311,7 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
 
               <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-ivory-muted">
                 Assure-toi qu&apos;aucun regard indiscret ne rôde autour de la
-                table, puis valide ton identité pour tirer ta carte secrète.
+                table, puis confirme ton identité pour retourner ta carte.
               </p>
 
               <div className="mt-8 flex flex-col gap-3">
@@ -285,17 +320,17 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
                   whileHover={{ y: -2 }}
                   whileTap={{ y: 2 }}
                   onClick={handleConfirmIdentity}
-                  className="bg-velvet-gradient shadow-velvet-cta active:shadow-velvet-cta-pressed inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-champagne/45 px-6 py-3.5 text-base font-bold text-ivory transition-colors hover:border-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-baize"
+                  className="bg-velvet-gradient shadow-velvet-cta active:shadow-velvet-cta-pressed inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-champagne/60 px-6 py-3.5 text-base font-bold text-ivory transition-colors hover:border-champagne-bright focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-baize"
                 >
-                  <span>Je suis {giver} — Tirer ma carte</span>
+                  <span>Je suis {giver}, tirer ma carte</span>
                 </motion.button>
 
                 <button
                   type="button"
                   onClick={onCancel}
-                  className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-ivory-muted transition-colors hover:bg-night/50 hover:text-ivory focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-baize"
+                  className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-ivory-muted transition-colors hover:bg-night/60 hover:text-ivory focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-baize"
                 >
-                  Ce n&apos;est pas moi · Retour à la table
+                  Ce n&apos;est pas moi, retour à la table
                 </button>
               </div>
             </div>
@@ -308,10 +343,10 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
             initial={{ opacity: 0, scale: 0.94, y: 22 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -14 }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center"
           >
-            <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-champagne">
+            <p className="font-engraved text-xs font-bold uppercase tracking-eyebrow-wide text-champagne">
               Carte secrète de {giver}
             </p>
             <h1
@@ -323,18 +358,39 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
                 : 'Touchez la carte pour la retourner'}
             </h1>
 
-            {/* Scène 3D interactive de la carte de tarot / poker */}
+            {/* Scène 3D interactive de la carte */}
             <div
-              className="perspective-card mt-7 w-full max-w-xs sm:max-w-sm"
+              className="perspective-card relative mt-7 w-full max-w-xs sm:max-w-sm"
               onPointerMove={handlePointerMove}
               onPointerLeave={handlePointerLeave}
             >
-              <div ref={tiltRef} className="preserve-3d w-full">
+              {/* Éclats d'enseignes pilotés par GSAP */}
+              <div
+                ref={burstRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-20 overflow-visible"
+              >
+                {BURST_PARTICLES.map((particle) => (
+                  <span
+                    key={particle.id}
+                    data-particle
+                    className={`font-serif-display absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none text-base font-bold opacity-0 ${
+                      particle.tone === 'crimson'
+                        ? 'text-crimson-alert'
+                        : 'text-champagne-bright'
+                    }`}
+                  >
+                    {particle.symbol}
+                  </span>
+                ))}
+              </div>
+
+              <div ref={tiltRef} className="preserve-3d relative z-10 w-full">
                 <div
                   ref={flipRef}
                   className="preserve-3d relative aspect-2/3 w-full"
                 >
-                  {/* FACE CACHÉE — Dos de carte velours bordeaux & laiton Art Déco */}
+                  {/* FACE CACHÉE — Dos de carte velours bordeaux & laiton */}
                   <button
                     type="button"
                     disabled={cardState !== 'facedown'}
@@ -342,9 +398,9 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
                     tabIndex={cardState === 'facedown' ? 0 : -1}
                     onClick={handleFlipCard}
                     aria-label={`Retourner la carte secrète de ${giver}`}
-                    className={`backface-hidden bg-tarot-back shadow-speakeasy-lg absolute inset-0 flex w-full flex-col overflow-hidden rounded-card-lg border-2 border-champagne/60 p-3.5 text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-4 focus-visible:ring-offset-night ${
+                    className={`backface-hidden bg-tarot-back shadow-speakeasy-lg absolute inset-0 flex w-full flex-col overflow-hidden rounded-card-lg border-2 border-champagne/65 p-3.5 text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-4 focus-visible:ring-offset-night ${
                       cardState === 'facedown'
-                        ? 'cursor-pointer hover:border-champagne'
+                        ? 'cursor-pointer hover:border-champagne-bright'
                         : 'pointer-events-none'
                     }`}
                   >
@@ -358,7 +414,7 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
                     <div
                       ref={backSheenRef}
                       aria-hidden="true"
-                      className="bg-card-sheen pointer-events-none absolute -inset-16 opacity-30 mix-blend-screen"
+                      className="bg-card-sheen pointer-events-none absolute -inset-16 opacity-25 mix-blend-screen"
                     />
 
                     {/* Double cadre intérieur laiton */}
@@ -366,17 +422,17 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
                       {/* Coins supérieurs */}
                       <div className="flex w-full items-center justify-between font-serif-display text-lg text-champagne">
                         <span>♠</span>
-                        <span className="text-xs font-semibold uppercase tracking-eyebrow-wide text-champagne/80">
-                          Pôle Nord
+                        <span className="font-engraved text-xs font-bold uppercase tracking-eyebrow-wide text-champagne/80">
+                          Salon Privé
                         </span>
-                        <span>♦</span>
+                        <span className="text-crimson-alert">♦</span>
                       </div>
 
-                      {/* Médaillon central */}
+                      {/* Médaillon central gravé (immobile et solennel) */}
                       <div className="flex flex-col items-center">
-                        <div className="grid size-24 place-items-center rounded-full border-2 border-champagne/65 bg-velvet-dark/80 shadow-speakeasy sm:size-28">
-                          <div className="grid size-19 place-items-center rounded-full border border-champagne/40 sm:size-22">
-                            <span className="font-serif-display text-glow-gold text-3xl font-black italic text-champagne sm:text-4xl">
+                        <div className="bg-velvet-dark/90 shadow-speakeasy grid size-24 place-items-center rounded-full border-2 border-champagne/70 sm:size-28">
+                          <div className="grid size-19 place-items-center rounded-full border border-champagne/35 sm:size-22">
+                            <span className="font-serif-display text-3xl font-black italic text-champagne-bright sm:text-4xl">
                               S·S
                             </span>
                           </div>
@@ -385,7 +441,7 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
                         <p className="font-serif-display mt-5 text-xl font-bold italic text-ivory">
                           Carte scellée
                         </p>
-                        <p className="mt-1.5 text-xs font-semibold uppercase tracking-eyebrow text-champagne/85">
+                        <p className="font-engraved mt-1.5 text-xs font-semibold uppercase tracking-eyebrow text-champagne/80">
                           Cliquer pour retourner
                         </p>
                       </div>
@@ -393,15 +449,15 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
                       {/* Coins inférieurs */}
                       <div className="flex w-full items-center justify-between font-serif-display text-lg text-champagne">
                         <span>♣</span>
-                        <span className="text-xs font-semibold uppercase tracking-eyebrow-wide text-champagne/80">
+                        <span className="font-engraved text-xs font-bold uppercase tracking-eyebrow-wide text-champagne/80">
                           Confidentiel
                         </span>
-                        <span>♥</span>
+                        <span className="text-crimson-alert">♥</span>
                       </div>
                     </div>
                   </button>
 
-                  {/* FACE RÉVÉLÉE — Recto vert billard profond & or champagne */}
+                  {/* FACE RÉVÉLÉE — Recto vert billard & feuille d'or */}
                   <div
                     aria-hidden={!isRevealed}
                     className="backface-hidden rotate-y-180 bg-baize-card shadow-speakeasy-lg absolute inset-0 flex flex-col overflow-hidden rounded-card-lg border-2 border-champagne p-3.5 text-center"
@@ -413,21 +469,21 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
                       className="bg-card-sheen pointer-events-none absolute -inset-16 opacity-25 mix-blend-screen"
                     />
 
-                    <div className="relative z-10 flex size-full flex-col items-center justify-between rounded-card border border-brass-line-strong bg-night/55 p-5 sm:p-6">
+                    <div className="relative z-10 flex size-full flex-col items-center justify-between rounded-card border border-champagne/45 bg-night/55 p-5 sm:p-6">
                       {/* En-tête de carte */}
                       <div className="flex w-full items-center justify-between text-champagne">
-                        <span className="font-serif-display text-lg font-bold">
-                          ✦
+                        <span className="font-serif-display text-base font-bold">
+                          ♠
                         </span>
-                        <span className="text-xs font-bold uppercase tracking-eyebrow-wide text-champagne/85">
+                        <span className="font-engraved text-xs font-bold uppercase tracking-eyebrow-wide text-champagne">
                           Tirage officiel
                         </span>
-                        <span className="font-serif-display text-lg font-bold">
-                          ✦
+                        <span className="font-serif-display text-base font-bold text-crimson-alert">
+                          ♦
                         </span>
                       </div>
 
-                      {/* Zone centrale : 3 symboles mécaniques GSAP + Destinataire */}
+                      {/* Zone centrale : 3 enseignes mécaniques + Destinataire (point focal or) */}
                       <div className="my-auto flex w-full flex-col items-center py-4">
                         <div
                           ref={reelsRef}
@@ -438,8 +494,10 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
                             <span
                               key={symbol}
                               data-reel
-                              className={`font-serif-display grid size-10 place-items-center rounded-xl border border-brass-line-strong bg-velvet-dark text-lg font-bold shadow-speakeasy ${
-                                idx === 1 ? 'text-champagne' : 'text-neon-ruby'
+                              className={`font-serif-display bg-velvet-gradient shadow-speakeasy grid size-10 place-items-center rounded-xl border border-champagne/55 text-lg font-bold ${
+                                idx === 0
+                                  ? 'text-champagne-bright'
+                                  : 'text-crimson-alert'
                               }`}
                             >
                               {symbol}
@@ -447,21 +505,21 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
                           ))}
                         </div>
 
-                        <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-ivory-muted">
+                        <p className="font-engraved text-xs font-bold uppercase tracking-eyebrow-wide text-ivory-muted">
                           Tu offres un cadeau à
                         </p>
 
                         <p
                           ref={receiverRef}
                           aria-live="polite"
-                          className="font-serif-display text-glow-gold mt-3 max-w-full break-words text-4xl font-black italic leading-tight tracking-hero text-champagne sm:text-5xl"
+                          className="font-serif-display text-gold-foil mt-3 max-w-full break-words text-4xl font-black italic leading-tight tracking-hero sm:text-5xl"
                         >
                           {receiver}
                         </p>
 
                         <div
                           aria-hidden="true"
-                          className="my-4 h-px w-20 bg-brass-line-strong"
+                          className="bg-brass-divider my-4 h-px w-24 opacity-70"
                         />
 
                         <p className="max-w-xs text-sm leading-relaxed text-ivory-muted">
@@ -471,10 +529,10 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
                       </div>
 
                       {/* Pied de carte */}
-                      <div className="flex w-full items-center justify-between text-xs font-semibold uppercase tracking-eyebrow text-ivory-dim">
-                        <span>♠</span>
+                      <div className="font-engraved flex w-full items-center justify-between text-xs font-semibold uppercase tracking-eyebrow text-ivory-dim">
+                        <span>♣</span>
                         <span>Pour {giver}</span>
-                        <span>♠</span>
+                        <span>♥</span>
                       </div>
                     </div>
                   </div>
@@ -483,7 +541,7 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
             </div>
 
             {/* Actions sous la carte */}
-            <div className="mt-7 w-full max-w-sm">
+            <div className="mt-8 w-full max-w-sm">
               <AnimatePresence mode="wait">
                 {cardState === 'facedown' && (
                   <motion.div
@@ -518,9 +576,9 @@ export default function CardReveal({ giver, receiver, onCancel, onComplete }) {
                       whileHover={{ y: -2 }}
                       whileTap={{ y: 2 }}
                       onClick={handleHideAndContinue}
-                      className="bg-velvet-gradient shadow-velvet-cta active:shadow-velvet-cta-pressed inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-champagne/45 px-6 py-3.5 text-base font-bold text-ivory transition-colors hover:border-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-night"
+                      className="bg-velvet-gradient shadow-velvet-cta active:shadow-velvet-cta-pressed inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-champagne/60 px-6 py-3.5 text-base font-bold text-ivory transition-colors hover:border-champagne-bright focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-night"
                     >
-                      <span>J&apos;ai mémorisé · Cacher et passer</span>
+                      <span>Cacher ma carte et passer</span>
                     </motion.button>
                   </motion.div>
                 )}

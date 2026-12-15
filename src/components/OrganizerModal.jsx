@@ -5,7 +5,7 @@ const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 /**
- * Modale Organisateur protégée par une confirmation explicite anti-spoiler.
+ * Modale Organisateur « Livre du Croupier » protégée par une confirmation explicite anti-spoiler.
  * Permet d'afficher toutes les paires du tirage uniquement après validation.
  */
 export default function OrganizerModal({ isOpen, pairs, onClose }) {
@@ -75,7 +75,7 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-backdrop p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-backdrop p-4 backdrop-blur-sm"
           onClick={handleClose}
         >
           <motion.div
@@ -84,35 +84,34 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="organizer-modal-title"
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            initial={{ opacity: 0, scale: 0.95, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, scale: 0.96, y: 10 }}
+            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="bg-baize-card shadow-speakeasy-lg w-full max-w-lg rounded-card-lg border border-brass-line-strong p-3 sm:p-4"
+            className="bg-baize-card shadow-speakeasy-lg w-full max-w-lg rounded-card-lg border border-champagne/50 p-3 sm:p-4"
           >
-            <div className="rounded-card border border-brass-line p-5 sm:p-7">
+            <div className="rounded-card border border-brass-line bg-night/45 p-5 sm:p-7">
               {!confirmed ? (
                 <div className="text-center">
-                  <div className="bg-velvet-gradient shadow-speakeasy mx-auto mb-4 grid size-14 place-items-center rounded-2xl border border-champagne/50 text-champagne">
+                  <div className="bg-velvet-gradient chip-ring mx-auto mb-4 grid size-14 place-items-center rounded-full border border-champagne/60 text-champagne-bright">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2.1"
+                      strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden="true"
-                      className="size-7"
+                      className="size-6"
                     >
-                      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                      <line x1="12" y1="9" x2="12" y2="13" />
-                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                      <rect x="4" y="11" width="16" height="10" rx="2" />
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
                     </svg>
                   </div>
 
-                  <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-neon-ruby">
-                    Livre du croupier · Vue organisateur
+                  <p className="font-engraved text-xs font-bold uppercase tracking-eyebrow-wide text-crimson-alert">
+                    Accès organisateur
                   </p>
 
                   <h2
@@ -132,14 +131,14 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
                     <button
                       type="button"
                       onClick={() => setConfirmed(true)}
-                      className="bg-velvet-gradient shadow-velvet-cta active:shadow-velvet-cta-pressed inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border border-champagne/45 px-5 py-3 text-sm font-bold text-ivory transition-colors hover:border-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-baize"
+                      className="bg-velvet-gradient shadow-velvet-cta active:shadow-velvet-cta-pressed inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border border-champagne/55 px-5 py-3 text-sm font-bold text-ivory transition-colors hover:border-champagne-bright focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-baize"
                     >
                       Oui, afficher le récapitulatif
                     </button>
                     <button
                       type="button"
                       onClick={handleClose}
-                      className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border border-brass-line-strong px-5 py-3 text-sm font-bold text-ivory transition-colors hover:bg-night/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-baize"
+                      className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border border-brass-line-strong px-5 py-3 text-sm font-bold text-ivory transition-colors hover:bg-night/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-baize"
                     >
                       Annuler
                     </button>
@@ -149,21 +148,22 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
                 <div>
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-eyebrow-wide text-champagne">
-                        Récapitulatif complet
+                      <p className="font-engraved text-xs font-bold uppercase tracking-eyebrow-wide text-champagne">
+                        Livre du croupier
                       </p>
                       <h2
                         id="organizer-modal-title"
                         className="font-serif-display mt-1 text-2xl font-black tracking-hero text-ivory sm:text-3xl"
                       >
-                        Qui offre à <span className="italic text-champagne">qui ?</span>
+                        Qui offre à{' '}
+                        <span className="italic text-champagne">qui ?</span>
                       </h2>
                     </div>
                     <button
                       type="button"
                       onClick={handleClose}
                       aria-label="Fermer le récapitulatif"
-                      className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border border-brass-line-strong text-ivory transition-colors hover:border-champagne hover:bg-night/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                      className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border border-brass-line-strong text-ivory transition-colors hover:border-champagne hover:bg-night/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -179,25 +179,33 @@ export default function OrganizerModal({ isOpen, pairs, onClose }) {
                     </button>
                   </div>
 
-                  <ul className="mt-5 max-h-72 space-y-2.5 overflow-y-auto pr-1">
-                    {pairs.map((pair) => (
-                      <li
+                  <div
+                    aria-hidden="true"
+                    className="bg-brass-divider my-4 h-px w-full opacity-55"
+                  />
+
+                  <ul className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
+                    {pairs.map((pair, idx) => (
+                      <motion.li
                         key={pair.giver}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-brass-line bg-night/75 px-4 py-3 text-sm sm:text-base"
+                        initial={{ opacity: 0, x: -6 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.2, delay: idx * 0.035 }}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-brass-line bg-night/80 px-4 py-3 text-sm sm:text-base"
                       >
                         <span className="font-semibold text-ivory">
                           {pair.giver}
                         </span>
                         <span
                           aria-hidden="true"
-                          className="font-serif-display text-champagne"
+                          className="font-serif-display text-champagne/75"
                         >
-                          ✦ →
+                          →
                         </span>
                         <span className="font-serif-display font-bold italic text-champagne">
                           {pair.receiver}
                         </span>
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
 

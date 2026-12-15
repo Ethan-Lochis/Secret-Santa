@@ -7,8 +7,6 @@ import DrawReveal from './components/DrawReveal'
 import { generateSecretSantaDraw } from './logic/draw'
 import { loadSession, saveSession } from './logic/storage'
 
-const GOLD_MOTES = Array.from({ length: 12 }, (_, i) => i)
-
 export default function App() {
   const [initialSession] = useState(() => loadSession())
   const [screen, setScreen] = useState(initialSession?.screen ?? 'landing')
@@ -63,14 +61,14 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="bg-speakeasy-table relative flex min-h-svh flex-col text-ivory">
-        {/* Poussières d'or flottantes en arrière-plan (ambiance bougie / speakeasy) */}
-        <div className="speakeasy-dust-bg" aria-hidden="true">
-          {GOLD_MOTES.map((id) => (
-            <span key={id} className="gold-mote" />
-          ))}
-        </div>
+        {/* Micro-texture feutre de table de jeu */}
+        <div
+          aria-hidden="true"
+          className="bg-felt-grain pointer-events-none fixed inset-0 z-0 opacity-65"
+        />
 
         <Header
+          currentScreen={screen}
           onLogoClick={() => setScreen('landing')}
           showZeroSpoiler={screen !== 'landing'}
         />
