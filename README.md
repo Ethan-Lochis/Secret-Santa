@@ -2,6 +2,8 @@
 
 > **Branche par défaut du dépôt.** Cette version propose une **direction artistique kitsch assumée « Pull Moche de Noël »**, chaleureuse et festive, tout en conservant le parcours **Pass & Play** 100 % local et sans spoiler.
 
+Les deux branches les plus avancées sont celle-ci et `casino-clandestin`; les autres sont des versions plus anciennes ou des tests.
+
 ---
 
 ## Présentation & Variantes du dépôt
