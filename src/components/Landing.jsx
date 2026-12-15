@@ -1,6 +1,4 @@
-import { useEffect, useRef } from 'react'
-import { motion } from 'motion/react'
-import gsap from 'gsap'
+import { motion, useReducedMotion, useSpring, useTransform } from 'motion/react'
 
 const GUIDE_STEPS = [
   {
@@ -43,125 +41,41 @@ const heroItemVariants = {
 /**
  * Écran 1 — Accueil (Landing) « Salon Privé · Casino Clandestin du Pôle Nord ».
  * Luxe éditorial sobre : tapis émeraude, laiton brossé, velours bordeaux,
- * éventail de cartes 3D interactif au pointeur piloté par GSAP.
+ * éventail de cartes 3D interactif au pointeur piloté par Motion.
  */
 export default function Landing({ onStart }) {
-  const cardDeckRef = useRef(null)
-  const cardTiltRef = useRef(null)
-  const cardSheenRef = useRef(null)
-  const cardBackLeftRef = useRef(null)
-  const cardBackRightRef = useRef(null)
-  const sealRef = useRef(null)
+  const shouldReduceMotion = useReducedMotion()
 
-  useEffect(() => {
-    const mm = gsap.matchMedia()
+  const tiltX = useSpring(0, { stiffness: 220, damping: 24 })
+  const tiltY = useSpring(0, { stiffness: 220, damping: 24 })
+  const sheenX = useSpring(0, { stiffness: 220, damping: 24 })
+  const sheenY = useSpring(0, { stiffness: 220, damping: 24 })
+  const sheenOpacity = useSpring(0.14, { stiffness: 220, damping: 24 })
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Entrée posée et théâtrale de la carte « Règles du Salon » et de son éventail
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-
-      tl.from(cardDeckRef.current, {
-        opacity: 0,
-        y: 34,
-        scale: 0.94,
-        duration: 0.72,
-        clearProps: 'transform',
-      })
-        .from(
-          cardBackLeftRef.current,
-          {
-            rotation: 0,
-            x: 20,
-            opacity: 0,
-            duration: 0.56,
-          },
-          '-=0.46'
-        )
-        .from(
-          cardBackRightRef.current,
-          {
-            rotation: 0,
-            x: -20,
-            opacity: 0,
-            duration: 0.56,
-          },
-          '-=0.5'
-        )
-        .from(
-          '.guide-step-row',
-          {
-            opacity: 0,
-            x: 14,
-            duration: 0.42,
-            stagger: 0.1,
-          },
-          '-=0.36'
-        )
-        .from(
-          sealRef.current,
-          {
-            scale: 0,
-            rotation: -20,
-            duration: 0.55,
-            ease: 'back.out(1.8)',
-          },
-          '-=0.24'
-        )
-    })
-
-    return () => mm.revert()
-  }, [])
+  const sheenXPercent = useTransform(sheenX, (v) => `${v}%`)
+  const sheenYPercent = useTransform(sheenY, (v) => `${v}%`)
 
   // Tilt 3D interactif et reflet métallique discret sur la carte de présentation
   function handleDeckPointerMove(event) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (!cardTiltRef.current) return
+    if (shouldReduceMotion) return
 
     const rect = event.currentTarget.getBoundingClientRect()
     const relX = (event.clientX - rect.left) / rect.width
     const relY = (event.clientY - rect.top) / rect.height
 
-    gsap.to(cardTiltRef.current, {
-      rotateY: (relX - 0.5) * 12,
-      rotateX: (0.5 - relY) * 10,
-      duration: 0.35,
-      ease: 'power2.out',
-      overwrite: 'auto',
-    })
-
-    if (cardSheenRef.current) {
-      gsap.to(cardSheenRef.current, {
-        xPercent: (relX - 0.5) * 80,
-        yPercent: (relY - 0.5) * 80,
-        opacity: 0.5,
-        duration: 0.3,
-        ease: 'power2.out',
-        overwrite: 'auto',
-      })
-    }
+    tiltY.set((relX - 0.5) * 12)
+    tiltX.set((0.5 - relY) * 10)
+    sheenX.set((relX - 0.5) * 80)
+    sheenY.set((relY - 0.5) * 80)
+    sheenOpacity.set(0.5)
   }
 
   function handleDeckPointerLeave() {
-    if (cardTiltRef.current) {
-      gsap.to(cardTiltRef.current, {
-        rotateX: 0,
-        rotateY: 0,
-        duration: 0.55,
-        ease: 'power3.out',
-        overwrite: 'auto',
-      })
-    }
-
-    if (cardSheenRef.current) {
-      gsap.to(cardSheenRef.current, {
-        xPercent: 0,
-        yPercent: 0,
-        opacity: 0.14,
-        duration: 0.5,
-        ease: 'power2.out',
-        overwrite: 'auto',
-      })
-    }
+    tiltX.set(0)
+    tiltY.set(0)
+    sheenX.set(0)
+    sheenY.set(0)
+    sheenOpacity.set(0.14)
   }
 
   return (
@@ -269,28 +183,52 @@ export default function Landing({ onStart }) {
           onPointerMove={handleDeckPointerMove}
           onPointerLeave={handleDeckPointerLeave}
         >
-          <div ref={cardDeckRef} className="relative">
+          <motion.div
+            initial={{ opacity: 0, y: 34, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            className="relative"
+          >
             {/* Tout l'éventail s'incline d'un bloc sans clipping 3D entre plans */}
-            <div ref={cardTiltRef} className="relative">
+            <motion.div
+              style={{ rotateX: tiltX, rotateY: tiltY }}
+              className="relative"
+            >
               {/* Cartes en éventail derrière la carte principale */}
-              <div
-                ref={cardBackLeftRef}
+              <motion.div
+                initial={{ rotate: 0, x: 20, opacity: 0 }}
+                animate={{ rotate: -6, x: 0, opacity: 0.9 }}
+                transition={{
+                  duration: 0.56,
+                  delay: 0.26,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 aria-hidden="true"
-                className="bg-tarot-back bg-artdeco-grid shadow-speakeasy absolute inset-2 z-0 -rotate-6 rounded-card-lg border border-champagne/35 opacity-90"
+                className="bg-tarot-back bg-artdeco-grid shadow-speakeasy absolute inset-2 z-0 rounded-card-lg border border-champagne/35"
               />
-              <div
-                ref={cardBackRightRef}
+              <motion.div
+                initial={{ rotate: 0, x: -20, opacity: 0 }}
+                animate={{ rotate: 5, x: 0, opacity: 0.8 }}
+                transition={{
+                  duration: 0.56,
+                  delay: 0.22,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 aria-hidden="true"
-                className="bg-baize-card shadow-speakeasy absolute inset-2 z-0 rotate-5 rounded-card-lg border border-brass-line-strong opacity-80"
+                className="bg-baize-card shadow-speakeasy absolute inset-2 z-0 rounded-card-lg border border-brass-line-strong"
               />
 
               {/* Carte principale vert billard & double cadre laiton */}
               <div className="bg-baize-card shadow-speakeasy-lg relative z-10 overflow-hidden rounded-card-lg border border-champagne/45 p-3 sm:p-4">
                 {/* Reflet métallique doré au pointeur */}
-                <div
-                  ref={cardSheenRef}
+                <motion.div
+                  style={{
+                    x: sheenXPercent,
+                    y: sheenYPercent,
+                    opacity: sheenOpacity,
+                  }}
                   aria-hidden="true"
-                  className="bg-card-sheen pointer-events-none absolute -inset-20 opacity-15 mix-blend-screen"
+                  className="bg-card-sheen pointer-events-none absolute -inset-20 mix-blend-screen"
                 />
 
                 <div className="relative z-10 rounded-card border border-brass-line bg-night/35 p-6 sm:p-8">
@@ -314,9 +252,16 @@ export default function Landing({ onStart }) {
 
                   <ol className="mt-6 flex flex-col gap-5 sm:mt-7 sm:gap-6">
                     {GUIDE_STEPS.map((step, index) => (
-                      <li
+                      <motion.li
                         key={step.number}
-                        className={`guide-step-row flex items-start gap-4 ${
+                        initial={{ opacity: 0, x: 14 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: 0.42,
+                          delay: 0.36 + index * 0.1,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className={`flex items-start gap-4 ${
                           index < GUIDE_STEPS.length - 1
                             ? 'border-b border-brass-line pb-5 sm:pb-6'
                             : ''
@@ -333,7 +278,7 @@ export default function Landing({ onStart }) {
                             {step.detail}
                           </p>
                         </div>
-                      </li>
+                      </motion.li>
                     ))}
                   </ol>
 
@@ -348,19 +293,25 @@ export default function Landing({ onStart }) {
               </div>
 
               {/* Sceau laiton posé avec gravité en bas à droite */}
-              <div
-                ref={sealRef}
+              <motion.div
+                initial={{ scale: 0, rotate: -20 }}
+                animate={{ scale: 1, rotate: -6 }}
+                transition={{
+                  duration: 0.55,
+                  delay: 0.6,
+                  ease: [0.34, 1.56, 0.64, 1],
+                }}
                 aria-hidden="true"
-                className="bg-brass-gradient shadow-brass-pill absolute -bottom-5 -right-3 z-20 grid size-16 -rotate-6 place-items-center rounded-full border-2 border-night text-night sm:-bottom-6 sm:-right-4 sm:size-18"
+                className="bg-brass-gradient shadow-brass-pill absolute -bottom-5 -right-3 z-20 grid size-16 place-items-center rounded-full border-2 border-night text-night sm:-bottom-6 sm:-right-4 sm:size-18"
               >
                 <div className="grid size-12 place-items-center rounded-full border border-night/45 sm:size-14">
                   <span className="font-serif-display text-xl font-black leading-none">
                     ♠
                   </span>
                 </div>
-              </div>
-            </div>
-          </div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>
