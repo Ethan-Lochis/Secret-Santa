@@ -2,6 +2,9 @@
 
 > **Version « Salon Privé · Monte Carlo ».** Cette branche transpose le Secret Santa (Pass & Play) dans l'atmosphère feutrée d'un **Cercle Privé de Décembre**, entre tapis de jeu en feutrine verte, velours bordeaux et laiton brossé.
 
+
+**Aperçu en ligne :** [secret-santa-casino.vercel.app](https://secret-santa-casino.vercel.app)
+
 ---
 
 ## Présentation & Variantes du dépôt
