@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
-import gsap from 'gsap'
+import { useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 import {
   MIN_PARTICIPANTS,
@@ -33,38 +32,11 @@ export default function Participants({
   const [shakeKey, setShakeKey] = useState(0)
 
   const inputRef = useRef(null)
-  const decoLeftRef = useRef(null)
-  const decoRightRef = useRef(null)
+  const shouldReduceMotion = useReducedMotion()
 
   const count = participants.length
   const remaining = getRemainingMinimumCount(count)
   const canStart = count >= MIN_PARTICIPANTS
-
-  useEffect(() => {
-    const mm = gsap.matchMedia()
-
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.to(decoLeftRef.current, {
-        y: -12,
-        rotation: 48,
-        duration: 4.2,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      })
-
-      gsap.to(decoRightRef.current, {
-        y: 14,
-        rotation: -36,
-        duration: 4.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      })
-    })
-
-    return () => mm.revert()
-  }, [])
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -98,21 +70,33 @@ export default function Participants({
       aria-labelledby="participants-title"
     >
       {/* Décors hivernaux d'arrière-plan */}
-      <div
-        ref={decoLeftRef}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-16 top-14 size-44 rotate-45 opacity-90 sm:-left-12 sm:top-14 sm:size-48"
+        initial={{ rotate: 45, y: 0 }}
+        animate={
+          shouldReduceMotion
+            ? { rotate: 45, y: 0 }
+            : { y: [0, -12, 0], rotate: [45, 48, 45] }
+        }
+        transition={{ duration: 8.4, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -left-16 top-14 size-44 opacity-90 sm:-left-12 sm:top-14 sm:size-48"
       >
         <img src={decoTopLeft} alt="" className="size-full object-contain" />
-      </div>
+      </motion.div>
 
-      <div
-        ref={decoRightRef}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-14 -right-14 size-48 -rotate-45 opacity-90 sm:-bottom-10 sm:right-2 sm:size-56"
+        initial={{ rotate: -45, y: 0 }}
+        animate={
+          shouldReduceMotion
+            ? { rotate: -45, y: 0 }
+            : { y: [0, 14, 0], rotate: [-45, -36, -45] }
+        }
+        transition={{ duration: 9.6, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -bottom-14 -right-14 size-48 opacity-90 sm:-bottom-10 sm:right-2 sm:size-56"
       >
         <img src={decoBottomRight} alt="" className="size-full object-contain" />
-      </div>
+      </motion.div>
 
       {/* Conteneur principal centré */}
       <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-6 pt-2 sm:px-8 sm:pt-3 md:px-12">

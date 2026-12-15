@@ -1,6 +1,4 @@
-import { useEffect, useRef } from 'react'
-import { motion } from 'motion/react'
-import gsap from 'gsap'
+import { motion, useReducedMotion } from 'motion/react'
 
 import decoTopLeft from '../assets/figma/b903d.svg'
 import decoBottomRight from '../assets/figma/55c4b.svg'
@@ -37,106 +35,44 @@ const heroItemVariants = {
 
 /**
  * Écran 1 — Accueil (Landing) fidèle au design Figma,
- * combinant Motion (entrées séquencées & interactions) et GSAP (décors flottants & carte Mode d'emploi).
+ * entièrement animé avec Motion (entrées séquencées, décors flottants & carte Mode d'emploi).
  */
 export default function Landing({ onStart }) {
-  const rootRef = useRef(null)
-  const decoLeftRef = useRef(null)
-  const decoRightRef = useRef(null)
-  const cardRef = useRef(null)
-  const goldDotRef = useRef(null)
-  const cardBadgeRef = useRef(null)
-
-  useEffect(() => {
-    const mm = gsap.matchMedia()
-
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Flottement doux et continu des icônes décoratives d'arrière-plan
-      gsap.to(decoLeftRef.current, {
-        y: -14,
-        rotation: 11,
-        duration: 3.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      })
-
-      gsap.to(decoRightRef.current, {
-        y: 16,
-        rotation: -9.5,
-        duration: 4.4,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      })
-
-      // Timeline d'entrée de la carte "Mode d'emploi" et de ses 3 étapes
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-
-      tl.from(cardRef.current, {
-        opacity: 0,
-        y: 32,
-        rotate: 5,
-        scale: 0.95,
-        duration: 0.65,
-        clearProps: 'transform',
-      })
-        .from(
-          goldDotRef.current,
-          {
-            scale: 0,
-            duration: 0.45,
-            ease: 'back.out(1.8)',
-          },
-          '-=0.4'
-        )
-        .from(
-          '.guide-step-row',
-          {
-            opacity: 0,
-            x: 20,
-            duration: 0.4,
-            stagger: 0.1,
-          },
-          '-=0.3'
-        )
-        .from(
-          cardBadgeRef.current,
-          {
-            scale: 0,
-            rotation: -18,
-            duration: 0.5,
-            ease: 'back.out(1.9)',
-          },
-          '-=0.25'
-        )
-    })
-
-    return () => mm.revert()
-  }, [])
+  const shouldReduceMotion = useReducedMotion()
 
   return (
     <section
-      ref={rootRef}
       className="relative flex flex-1 flex-col justify-center overflow-clip"
       aria-labelledby="landing-title"
     >
       {/* Éléments décoratifs d'arrière-plan */}
-      <div
-        ref={decoLeftRef}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-14 top-6 size-36 rotate-6 opacity-90 sm:-left-10 sm:top-8 sm:size-44"
+        initial={{ rotate: 6, y: 0 }}
+        animate={
+          shouldReduceMotion
+            ? { rotate: 6, y: 0 }
+            : { y: [0, -14, 0], rotate: [6, 11, 6] }
+        }
+        transition={{ duration: 7.6, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -left-14 top-6 size-36 opacity-90 sm:-left-10 sm:top-8 sm:size-44"
       >
         <img src={decoTopLeft} alt="" className="size-full object-contain" />
-      </div>
+      </motion.div>
 
-      <div
-        ref={decoRightRef}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-12 -right-12 size-40 -rotate-6 opacity-90 sm:-bottom-8 sm:right-4 sm:size-56"
+        initial={{ rotate: -6, y: 0 }}
+        animate={
+          shouldReduceMotion
+            ? { rotate: -6, y: 0 }
+            : { y: [0, 16, 0], rotate: [-6, -9.5, -6] }
+        }
+        transition={{ duration: 8.8, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -bottom-12 -right-12 size-40 opacity-90 sm:-bottom-8 sm:right-4 sm:size-56"
       >
         <img src={decoBottomRight} alt="" className="size-full object-contain" />
-      </div>
+      </motion.div>
 
       {/* Contenu principal */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 py-6 sm:px-8 sm:py-8 md:px-12 lg:grid-cols-hero lg:gap-12 lg:py-6">
@@ -221,13 +157,21 @@ export default function Landing({ onStart }) {
 
         {/* Colonne droite : Carte Mode d'emploi */}
         <div className="relative mx-auto w-full max-w-md pb-6 pt-4 lg:pb-0 lg:pt-0">
-          <div
-            ref={cardRef}
-            className="relative rotate-2"
+          <motion.div
+            initial={{ opacity: 0, y: 32, rotate: 5, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, rotate: 2, scale: 1 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="relative"
           >
             {/* Pastille dorée en haut à gauche */}
-            <div
-              ref={goldDotRef}
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{
+                duration: 0.45,
+                delay: 0.25,
+                ease: [0.34, 1.56, 0.64, 1],
+              }}
               aria-hidden="true"
               className="absolute -left-4 -top-4 z-0 size-16 rounded-full bg-gold sm:-left-5 sm:-top-5 sm:size-20"
             />
@@ -259,9 +203,16 @@ export default function Landing({ onStart }) {
 
                 <ol className="mt-7 flex flex-col gap-5 sm:mt-8 sm:gap-6">
                   {GUIDE_STEPS.map((step, index) => (
-                    <li
+                    <motion.li
                       key={step.number}
-                      className={`guide-step-row flex items-center gap-4 ${index < GUIDE_STEPS.length - 1
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        duration: 0.4,
+                        delay: 0.35 + index * 0.1,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className={`flex items-center gap-4 ${index < GUIDE_STEPS.length - 1
                         ? 'border-b-2 border-dashed border-surface/25 pb-5'
                         : ''
                         }`}
@@ -272,7 +223,7 @@ export default function Landing({ onStart }) {
                       <span className="font-display-wonk text-lg font-semibold leading-snug text-surface sm:text-xl">
                         {step.label}
                       </span>
-                    </li>
+                    </motion.li>
                   ))}
                 </ol>
               </div>
@@ -283,10 +234,16 @@ export default function Landing({ onStart }) {
             </div>
 
             {/* Badge cadeau doré en bas à droite */}
-            <div
-              ref={cardBadgeRef}
+            <motion.div
+              initial={{ scale: 0, rotate: -18 }}
+              animate={{ scale: 1, rotate: -6 }}
+              transition={{
+                duration: 0.5,
+                delay: 0.55,
+                ease: [0.34, 1.56, 0.64, 1],
+              }}
               aria-hidden="true"
-              className="patch-stitched-dark-sm absolute -bottom-5 -right-3 z-20 grid size-20 -rotate-6 place-items-center rounded-badge border-2 border-pine bg-gold drop-shadow-badge sm:-bottom-6 sm:-right-4 sm:size-24 sm:rounded-badge-lg"
+              className="patch-stitched-dark-sm absolute -bottom-5 -right-3 z-20 grid size-20 place-items-center rounded-badge border-2 border-pine bg-gold drop-shadow-badge sm:-bottom-6 sm:-right-4 sm:size-24 sm:rounded-badge-lg"
             >
               <img
                 src={cardBadgeIcon}
@@ -295,8 +252,8 @@ export default function Landing({ onStart }) {
                 height={43}
                 className="size-9 sm:size-11"
               />
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>

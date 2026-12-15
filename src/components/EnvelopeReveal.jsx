@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
-import gsap from 'gsap'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 const FAMILY_PUNCHLINES = [
   'Promis, évite les chaussettes… ou assume-les à fond\u00A0!',
@@ -40,8 +39,7 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
   const [step, setStep] = useState('handoff') // 'handoff' | 'envelope'
   const [envelopePhase, setEnvelopePhase] = useState('sealed') // 'sealed' | 'unsealing' | 'opening' | 'revealed'
 
-  const sparklesRef = useRef(null)
-  const burstRef = useRef(null)
+  const shouldReduceMotion = useReducedMotion()
   const timersRef = useRef([])
 
   const clearPhaseTimers = useCallback(() => {
@@ -95,75 +93,6 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
     if (envelopePhase !== 'sealed') return
     runOpenSequence(0)
   }
-
-  // Éclats dorés au bris du cachet de cire
-  useEffect(() => {
-    if (envelopePhase !== 'unsealing' || !burstRef.current) return undefined
-
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const items = burstRef.current.querySelectorAll('[data-burst]')
-      items.forEach((el, idx) => {
-        const cfg = BURST_PARTICLES[idx]
-        if (!cfg) return
-        const rad = (cfg.angle * Math.PI) / 180
-        const tx = Math.cos(rad) * cfg.dist
-        const ty = Math.sin(rad) * cfg.dist
-
-        gsap.fromTo(
-          el,
-          { x: 0, y: 0, scale: 0.25, opacity: 1, rotation: 0 },
-          {
-            x: tx,
-            y: ty,
-            scale: 1.05,
-            opacity: 0,
-            rotation: idx % 2 === 0 ? 140 : -140,
-            duration: 0.6,
-            ease: 'power3.out',
-          }
-        )
-      })
-    })
-
-    return () => mm.revert()
-  }, [envelopePhase])
-
-  // Étoiles festives sur la carte révélée
-  useEffect(() => {
-    if (envelopePhase !== 'revealed' || !sparklesRef.current) return undefined
-
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const stars = sparklesRef.current.querySelectorAll('[data-sparkle]')
-      gsap.fromTo(
-        stars,
-        { scale: 0, opacity: 0, rotation: -30 },
-        {
-          scale: 1,
-          opacity: 1,
-          rotation: 0,
-          duration: 0.5,
-          stagger: 0.08,
-          ease: 'back.out(2)',
-          delay: 0.15,
-        }
-      )
-
-      gsap.to(stars, {
-        y: -4,
-        rotation: 10,
-        duration: 1.8,
-        stagger: 0.15,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        delay: 0.7,
-      })
-    })
-
-    return () => mm.revert()
-  }, [envelopePhase])
 
   const isSealBroken = envelopePhase !== 'sealed'
   const isFlapOpen = envelopePhase === 'opening' || envelopePhase === 'revealed'
@@ -357,36 +286,69 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
                     }}
                     className="pointer-events-auto flex w-11/12 flex-col items-center rounded-card border-2 border-pine bg-surface px-6 pb-16 pt-6 text-center shadow-card-soft sm:px-8 sm:pb-20 sm:pt-7"
                   >
-                    {/* Étoiles festives animées par GSAP */}
+                    {/* Étoiles festives animées par Motion */}
                     <div
-                      ref={sparklesRef}
                       aria-hidden="true"
                       className="mb-2 flex items-center gap-3 text-gold"
                     >
-                      <svg
-                        data-sparkle
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="size-5"
-                      >
-                        <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
-                      </svg>
-                      <svg
-                        data-sparkle
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="size-7 text-cranberry"
-                      >
-                        <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
-                      </svg>
-                      <svg
-                        data-sparkle
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="size-5"
-                      >
-                        <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
-                      </svg>
+                      {[
+                        { id: 'left', sizeClass: 'size-5' },
+                        { id: 'center', sizeClass: 'size-7 text-cranberry' },
+                        { id: 'right', sizeClass: 'size-5' },
+                      ].map((star, idx) => (
+                        <motion.svg
+                          key={star.id}
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          className={star.sizeClass}
+                          initial={
+                            shouldReduceMotion
+                              ? { scale: 1, opacity: 1, y: 0, rotate: 0 }
+                              : { scale: 0, opacity: 0, y: 0, rotate: -30 }
+                          }
+                          animate={
+                            !isCardOut
+                              ? { scale: 0, opacity: 0, y: 0, rotate: -30 }
+                              : shouldReduceMotion
+                                ? { scale: 1, opacity: 1, y: 0, rotate: 0 }
+                                : {
+                                    scale: 1,
+                                    opacity: 1,
+                                    y: [0, -4, 0],
+                                    rotate: [0, 10, 0],
+                                  }
+                          }
+                          transition={
+                            shouldReduceMotion
+                              ? { duration: 0 }
+                              : {
+                                  scale: {
+                                    duration: 0.5,
+                                    delay: 0.15 + idx * 0.08,
+                                    ease: [0.34, 1.56, 0.64, 1],
+                                  },
+                                  opacity: {
+                                    duration: 0.35,
+                                    delay: 0.15 + idx * 0.08,
+                                  },
+                                  y: {
+                                    duration: 3.6,
+                                    delay: 0.7 + idx * 0.15,
+                                    repeat: Infinity,
+                                    ease: 'easeInOut',
+                                  },
+                                  rotate: {
+                                    duration: 3.6,
+                                    delay: 0.7 + idx * 0.15,
+                                    repeat: Infinity,
+                                    ease: 'easeInOut',
+                                  },
+                                }
+                          }
+                        >
+                          <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
+                        </motion.svg>
+                      ))}
                     </div>
 
                     <p className="text-xs font-bold uppercase tracking-eyebrow text-pine/75">
@@ -442,21 +404,36 @@ export default function EnvelopeReveal({ giver, receiver, onCancel, onComplete }
 
                 {/* Éclats du cachet de cire */}
                 <div
-                  ref={burstRef}
                   aria-hidden="true"
                   className="pointer-events-none absolute left-1/2 top-32 z-50 -translate-x-1/2 -translate-y-1/2 sm:top-36"
                 >
-                  {BURST_PARTICLES.map((particle) => (
-                    <svg
-                      key={particle.id}
-                      data-burst
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className={`absolute -left-2 -top-2 opacity-0 ${particle.sizeClass} ${particle.colorClass}`}
-                    >
-                      <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
-                    </svg>
-                  ))}
+                  {isSealBroken &&
+                    !shouldReduceMotion &&
+                    BURST_PARTICLES.map((particle, idx) => {
+                      const rad = (particle.angle * Math.PI) / 180
+                      const tx = Math.cos(rad) * particle.dist
+                      const ty = Math.sin(rad) * particle.dist
+
+                      return (
+                        <motion.svg
+                          key={particle.id}
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          initial={{ x: 0, y: 0, scale: 0.25, opacity: 1, rotate: 0 }}
+                          animate={{
+                            x: tx,
+                            y: ty,
+                            scale: 1.05,
+                            opacity: 0,
+                            rotate: idx % 2 === 0 ? 140 : -140,
+                          }}
+                          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                          className={`absolute -left-2 -top-2 ${particle.sizeClass} ${particle.colorClass}`}
+                        >
+                          <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
+                        </motion.svg>
+                      )
+                    })}
                 </div>
 
                 {/* Cachet de cire doré (bien visible dès l'apparition et cliquable) */}

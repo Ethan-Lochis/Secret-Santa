@@ -1,5 +1,4 @@
-import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
+import { motion, useReducedMotion } from 'motion/react'
 
 const BULBS = [
   { id: 0, bgClass: 'bg-cranberry', glowClass: 'bulb-glow-cranberry', group: 'even' },
@@ -23,48 +22,10 @@ const BULBS = [
  * Chaque ampoule est fixée sur un feston de fil continu en SVG.
  */
 export default function FairyLights({ enabled = true }) {
-  const containerRef = useRef(null)
-
-  useEffect(() => {
-    if (!enabled || !containerRef.current) return undefined
-
-    const mm = gsap.matchMedia()
-
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const evenBulbs = containerRef.current.querySelectorAll('[data-bulb-group="even"]')
-      const oddBulbs = containerRef.current.querySelectorAll('[data-bulb-group="odd"]')
-
-      gsap.to(evenBulbs, {
-        opacity: 0.42,
-        scale: 0.9,
-        duration: 0.75,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        stagger: 0.08,
-      })
-
-      gsap.fromTo(
-        oddBulbs,
-        { opacity: 0.42, scale: 0.9 },
-        {
-          opacity: 1,
-          scale: 1.08,
-          duration: 0.75,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-          stagger: 0.08,
-        }
-      )
-    })
-
-    return () => mm.revert()
-  }, [enabled])
+  const shouldReduceMotion = useReducedMotion()
 
   return (
     <div
-      ref={containerRef}
       aria-hidden="true"
       className="pointer-events-none relative z-10 flex w-full items-start overflow-hidden"
     >
@@ -91,12 +52,28 @@ export default function FairyLights({ enabled = true }) {
           {/* Douille + ampoule fixées au creux du fil */}
           <div className="absolute left-1/2 top-3 flex -translate-x-1/2 flex-col items-center">
             <span className="h-2 w-2.5 rounded-t-xs border border-pine bg-pine" />
-            <span
-              data-bulb-group={bulb.group}
-              className={`h-4 w-3 rounded-b-full rounded-t-sm border-2 border-pine transition-opacity ${
-                enabled
-                  ? `${bulb.bgClass} ${bulb.glowClass} opacity-100`
-                  : 'bg-sand opacity-45'
+            <motion.span
+              animate={
+                !enabled
+                  ? { opacity: 0.45, scale: 1 }
+                  : shouldReduceMotion
+                    ? { opacity: 1, scale: 1 }
+                    : bulb.group === 'even'
+                      ? { opacity: [1, 0.42, 1], scale: [1, 0.9, 1] }
+                      : { opacity: [0.42, 1, 0.42], scale: [0.9, 1.08, 0.9] }
+              }
+              transition={
+                enabled && !shouldReduceMotion
+                  ? {
+                      duration: 1.5,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                      delay: idx * 0.08,
+                    }
+                  : { duration: 0.2 }
+              }
+              className={`h-4 w-3 rounded-b-full rounded-t-sm border-2 border-pine ${
+                enabled ? `${bulb.bgClass} ${bulb.glowClass}` : 'bg-sand'
               }`}
             />
           </div>
